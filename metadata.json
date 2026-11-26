@@ -1,0 +1,6 @@
+{
+  "name": "ChronoPaie",
+  "description": "Calculateur d'heures de travail (35h, heures supplémentaires +25%/+50%), convertisseur en centièmes d'heure et calculatrice de durées avec export CSV.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

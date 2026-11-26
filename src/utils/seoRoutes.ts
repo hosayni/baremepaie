@@ -1,0 +1,604 @@
+export type TrustTab = 'a-propos' | 'mentions-legales' | 'politique-confidentialite';
+
+export type ActiveTab =
+  | 'week'
+  | 'heures-sup'
+  | 'brut-net'
+  | 'conges-rtt'
+  | 'rtt'
+  | 'rupture-solde'
+  | 'rupture-conventionnelle'
+  | 'licenciement'
+  | 'solde-tout-compte'
+  | 'solde-cdd'
+  | 'preavis-demission'
+  | 'preavis-licenciement'
+  | 'chomage-are'
+  | 'salaire-interim'
+  | 'tjm-freelance'
+  | 'centiemes'
+  | 'durations'
+  | 'jours-ouvres'
+  | TrustTab;
+
+export function isTrustTab(tab: ActiveTab): tab is TrustTab {
+  return (
+    tab === 'a-propos' ||
+    tab === 'mentions-legales' ||
+    tab === 'politique-confidentialite'
+  );
+}
+
+export interface RouteFaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface RouteSeoConfig {
+  tab: ActiveTab;
+  path: string;
+  navLabel: string;
+  title: string;
+  description: string;
+  h1: string;
+  subtitleParts: string[];
+  geoSummary: string;
+  routeFaqs: RouteFaqItem[];
+  relatedTabs: ActiveTab[];
+}
+
+export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
+  week: {
+    tab: 'week',
+    path: '/',
+    navLabel: 'Heures 35h',
+    title: "ChronoPaie – Calculateur d'heures de travail et 35h (France)",
+    description:
+      'Calculez vos heures de travail (35h, heures sup +25%/+50%), convertissez en centièmes et exportez votre feuille en CSV.',
+    h1: "Calculateur d'heures de travail et centièmes",
+    subtitleParts: [
+      'Code du travail France (Art. L3121-27)',
+      'Majoration +25% et +50%',
+      'Export Excel & PDF',
+    ],
+    geoSummary:
+      'En France, la durée légale hebdomadaire est de 35 heures (151,67 h/mois). Les 8 premières heures supplémentaires (36e–43e) sont majorées à +25%, puis +50% dès la 44e heure.',
+    routeFaqs: [
+      {
+        question: 'Comment calculer ses heures travaillées par semaine sur base 35h ?',
+        answer:
+          'Soustrayez vos pauses non rémunérées à votre amplitude quotidienne (heure de fin moins heure de début), additionnez les 5 à 7 jours de la semaine, puis comparez le total au seuil légal de 35 heures (151,67 heures mensuelles).',
+      },
+    ],
+    relatedTabs: ['heures-sup', 'salaire-interim', 'brut-net', 'centiemes'],
+  },
+  'heures-sup': {
+    tab: 'heures-sup',
+    path: '/calculateur-heures-supplementaires',
+    navLabel: 'Heures sup',
+    title: 'ChronoPaie – Calculateur d’heures supplémentaires (+25% et +50%) France',
+    description:
+      'Calculez gratuitement vos heures supplémentaires hebdomadaires (+25% de la 36e à la 43e heure, +50% dès la 44e heure) et leur montant brut et net en France.',
+    h1: 'Calculateur d’heures supplémentaires (+25% et +50%)',
+    subtitleParts: [
+      'Code du travail Art. L3121-36',
+      '+25% (36e–43e h) · +50% (≥ 44e h)',
+      'Conversion centièmes & CSV',
+    ],
+    geoSummary:
+      'Selon l’article L3121-36 du Code du travail français, au-delà de 35 heures par semaine, les 8 premières heures supplémentaires (36e à 43e heure) sont majorées de +25 %, et les suivantes (à partir de la 44e heure) de +50 %.',
+    routeFaqs: [
+      {
+        question: 'À partir de quelle heure s’appliquent les majorations +25% et +50% ?',
+        answer:
+          'Sur une base légale de 35h hebdomadaires (à défaut d’accord de branche), les heures effectuées de la 36e à la 43e heure sont majorées à +25 %, et toutes les heures à partir de la 44e heure sont majorées à +50 %.',
+      },
+    ],
+    relatedTabs: ['week', 'salaire-interim', 'brut-net', 'rtt'],
+  },
+  'brut-net': {
+    tab: 'brut-net',
+    path: '/calculateur-brut-net',
+    navLabel: 'Brut ↔ Net',
+    title: 'ChronoPaie – Calculateur salaire Brut en Net 2026 (France)',
+    description:
+      'Convertissez instantanément votre salaire brut en net en France (barème 2026, SMIC 1 867,02 €, non-cadre, cadre, fonction publique et impôt PAS).',
+    h1: 'Convertisseur salaire Brut ↔ Net (France 2026)',
+    subtitleParts: [
+      'SMIC juin 2026 : 12,31 €/h',
+      'Non-cadre · Cadre · Public',
+      'Prélèvement à la source (PAS)',
+    ],
+    geoSummary:
+      'En France (2026), le SMIC horaire brut est de 12,31 € (1 867,02 €/mois pour 35h). Le passage brut → net avant impôt déduit en moyenne 22% (non-cadre), 25% (cadre) ou 15% (fonction publique).',
+    routeFaqs: [
+      {
+        question: 'Quelle différence entre salaire net avant impôt et net après impôt (PAS) ?',
+        answer:
+          'Le salaire net avant impôt correspond au brut diminué des cotisations salariales (~22% non-cadre, ~25% cadre). Le net versé sur votre compte bancaire déduit ensuite votre taux de prélèvement à la source (PAS).',
+      },
+    ],
+    relatedTabs: ['tjm-freelance', 'salaire-interim', 'chomage-are', 'solde-tout-compte'],
+  },
+  'conges-rtt': {
+    tab: 'conges-rtt',
+    path: '/calculateur-conges-payes',
+    navLabel: 'Congés & RTT',
+    title: 'ChronoPaie – Calculateur indemnité congés payés (1/10e ou maintien) 2026',
+    description:
+      'Simulez vos droits aux congés payés (2,5 jours/mois), comparez l’indemnité au 1/10e et au maintien de salaire (Art. L3141-24) et calculez vos jours RTT 2026–2027.',
+    h1: 'Calculateur d’indemnité de congés payés (1/10e vs maintien)',
+    subtitleParts: [
+      'Règle du 1/10e vs Maintien (L3141-24)',
+      '2,5 jours ouvrables / mois',
+      'Simulateur RTT 2026–2027 inclus',
+    ],
+    geoSummary:
+      'En France, un salarié acquiert 2,5 jours ouvrables de congés payés par mois (30 jours/an). L’indemnité de congés payés retient automatiquement le montant le plus favorable entre le 1/10e de la rémunération brute de référence et le maintien de salaire.',
+    routeFaqs: [
+      {
+        question: 'Comment choisir entre la règle du 1/10e et le maintien de salaire pour les congés payés ?',
+        answer:
+          'L’article L3141-24 du Code du travail impose à l’employeur de calculer les deux méthodes et de verser la plus élevée. Le 1/10e est souvent plus favorable après des primes ou heures sup ; le maintien est souvent meilleur après une augmentation récente.',
+      },
+      {
+        question: 'Combien de jours de congés payés acquiert-on par mois en France ?',
+        answer:
+          'Vous acquérez 2,5 jours ouvrables (lundi à samedi) par mois de travail effectif, soit 30 jours ouvrables par an (5 semaines), ou 2,08 jours ouvrés (lundi à vendredi) soit 25 jours ouvrés par an.',
+      },
+    ],
+    relatedTabs: ['rtt', 'preavis-demission', 'solde-tout-compte', 'jours-ouvres'],
+  },
+  rtt: {
+    tab: 'rtt',
+    path: '/calculateur-rtt',
+    navLabel: 'Calculateur RTT',
+    title: 'ChronoPaie – Calculateur RTT 2026 et 2027 (Forfait jours & 39h)',
+    description:
+      'Calculez le nombre exact de jours RTT en 2026 et 2027 en France (forfait 218 jours, forfait réduit, ou contrat 39h/semaine), avec jours fériés officiels et Alsace-Moselle.',
+    h1: 'Calculateur RTT 2026–2027 (Forfait jours et 39h)',
+    subtitleParts: [
+      'Forfait 218 jours & 39h/semaine',
+      'Jours fériés 2026–2027 exacts',
+      'Option Alsace-Moselle',
+    ],
+    geoSummary:
+      'En 2026 en France métropolitaine (hors journée de solidarité travaillée), un salarié au forfait 218 jours bénéficie de 9 jours de RTT (365 jours − 104 week-ends − 25 congés payés − 9 jours fériés en semaine − 218 jours travaillés = 9 RTT).',
+    routeFaqs: [
+      {
+        question: 'Combien de jours de RTT en 2026 pour un forfait 218 jours ?',
+        answer:
+          'En 2026, l’année compte 365 jours, 104 samedis et dimanches, 9 jours fériés tombant un jour de semaine (lundi–vendredi) et 25 jours de congés payés ouvrés, soit 227 jours travaillables. Pour un forfait de 218 jours, cela donne 9 jours de RTT (ou 10 jours si la journée de solidarité est travaillée un férié).',
+      },
+      {
+        question: 'Comment calculer ses RTT à 39h par semaine ?',
+        answer:
+          'Un contrat à 39h génère 4 heures supplémentaires/semaine (39h − 35h) converties en jours de repos. Sur environ 45 semaines effectivement travaillées (hors 5 semaines de CP et fériés), cela représente environ 23 jours de RTT par an selon votre accord collectif.',
+      },
+    ],
+    relatedTabs: ['conges-rtt', 'jours-ouvres', 'heures-sup', 'week'],
+  },
+  'rupture-solde': {
+    tab: 'rupture-solde',
+    path: '/calculateur-rupture-solde',
+    navLabel: 'Rupture & Solde',
+    title: 'ChronoPaie – Calculateur rupture conventionnelle, licenciement et solde de tout compte',
+    description:
+      'Estimez votre indemnité de rupture conventionnelle ou licenciement (barème légal 1/4 et 1/3), la prime de précarité CDD (10%) et votre solde de tout compte complet.',
+    h1: 'Calculateur rupture conventionnelle, licenciement et solde de tout compte',
+    subtitleParts: [
+      'Barème légal 1/4 et 1/3 (R1234-2)',
+      'Prime de précarité CDD (10%)',
+      'Solde de tout compte & ICCP',
+    ],
+    geoSummary:
+      'En France (Art. R1234-2), l’indemnité légale de licenciement et le plancher de rupture conventionnelle s’élèvent à 1/4 de mois de salaire par année d’ancienneté jusqu’à 10 ans, puis 1/3 de mois au-delà, calculés sur la moyenne la plus favorable des 12 ou 3 derniers mois.',
+    routeFaqs: [
+      {
+        question: 'Quelle différence entre rupture conventionnelle et licenciement pour le calcul de l’indemnité ?',
+        answer:
+          'La formule légale (1/4 de mois par an jusqu’à 10 ans, puis 1/3 au-delà) est identique, mais la rupture conventionnelle s’applique sans condition d’ancienneté minimale (dès le 1er mois) alors que l’indemnité légale de licenciement exige 8 mois d’ancienneté (Art. L1234-9).',
+      },
+    ],
+    relatedTabs: [
+      'rupture-conventionnelle',
+      'chomage-are',
+      'preavis-licenciement',
+      'solde-tout-compte',
+    ],
+  },
+  'rupture-conventionnelle': {
+    tab: 'rupture-conventionnelle',
+    path: '/calculateur-rupture-conventionnelle',
+    navLabel: 'Rupture conventionnelle',
+    title: 'ChronoPaie – Calculateur indemnité rupture conventionnelle 2026 (France)',
+    description:
+      'Calculez instantanément votre indemnité spécifique de rupture conventionnelle selon le barème légal français (1/4 et 1/3 par année d’ancienneté, moyenne 12 ou 3 mois) + solde de tout compte.',
+    h1: 'Calculateur d’indemnité de rupture conventionnelle',
+    subtitleParts: [
+      'Plancher légal Art. L1237-13 & R1234-2',
+      'Sans ancienneté minimale (0 mois)',
+      'Comparatif 12 mois vs 3 mois',
+    ],
+    geoSummary:
+      'L’indemnité spécifique de rupture conventionnelle ne peut pas être inférieure à l’indemnité légale de licenciement (1/4 de mois par an jusqu’à 10 ans, puis 1/3 au-delà), sans condition d’ancienneté minimale de 8 mois.',
+    routeFaqs: [
+      {
+        question: 'Comment calculer le montant minimum de l’indemnité de rupture conventionnelle ?',
+        answer:
+          'Prenez le salaire de référence le plus élevé entre la moyenne des 12 derniers mois et celle des 3 derniers mois. Multipliez-le par 1/4 (0,25) pour chaque année jusqu’à 10 ans, puis par 1/3 (0,3333) pour chaque année au-delà de 10 ans (avec prorata des mois complets ÷ 12).',
+      },
+      {
+        question: 'Faut-il 8 mois d’ancienneté pour toucher une indemnité de rupture conventionnelle ?',
+        answer:
+          'Non. Contrairement au licenciement, la rupture conventionnelle ouvre droit à une indemnité dès le premier mois d’ancienneté dans l’entreprise, calculée au prorata du nombre de mois travaillés.',
+      },
+    ],
+    relatedTabs: ['chomage-are', 'solde-tout-compte', 'licenciement', 'preavis-demission'],
+  },
+  licenciement: {
+    tab: 'licenciement',
+    path: '/calculateur-indemnite-licenciement',
+    navLabel: 'Licenciement (CDI)',
+    title: 'ChronoPaie – Calculateur indemnité de licenciement 2026 (Barème légal)',
+    description:
+      'Simulez votre indemnité légale de licenciement en CDI (Art. R1234-2 : 1/4 mois jusqu’à 10 ans, 1/3 mois au-delà, seuil 8 mois d’ancienneté) et votre solde de tout compte.',
+    h1: 'Calculateur d’indemnité légale de licenciement (CDI)',
+    subtitleParts: [
+      'Code du travail Art. L1234-9 & R1234-2',
+      'Seuil 8 mois d’ancienneté',
+      '1/4 mois (≤10 ans) · 1/3 mois (>10 ans)',
+    ],
+    geoSummary:
+      'En France (Art. L1234-9 et R1234-2), tout salarié en CDI licencié (hors faute grave ou lourde) justifiant d’au moins 8 mois d’ancienneté perçoit une indemnité légale de 1/4 de mois par an jusqu’à 10 ans, puis 1/3 de mois par an au-delà.',
+    routeFaqs: [
+      {
+        question: 'Quelle est la formule légale de l’indemnité de licenciement ?',
+        answer:
+          'À partir de 8 mois d’ancienneté ininterrompue, l’indemnité légale égale 1/4 de mois de salaire brut par année d’ancienneté pour les 10 premières années, plus 1/3 de mois par année à partir de la 11e année (avec prorata des mois complets).',
+      },
+      {
+        question: 'Quel salaire de référence sert de base au calcul du licenciement ?',
+        answer:
+          'Selon l’article R1234-4 du Code du travail, l’employeur retient la formule la plus avantageuse entre la moyenne mensuelle brute des 12 derniers mois et celle des 3 derniers mois (primes annuelles proratisées incluses).',
+      },
+    ],
+    relatedTabs: ['preavis-licenciement', 'chomage-are', 'solde-tout-compte', 'rupture-conventionnelle'],
+  },
+  'solde-tout-compte': {
+    tab: 'solde-tout-compte',
+    path: '/calculateur-solde-de-tout-compte',
+    navLabel: 'Solde tout compte',
+    title: 'ChronoPaie – Calculateur solde de tout compte CDI et CDD (2026)',
+    description:
+      'Calculez gratuitement votre solde de tout compte complet : prorata du dernier salaire, indemnité compensatrice de congés payés (ICCP) et indemnité de rupture ou précarité.',
+    h1: 'Calculateur de solde de tout compte (CDI & Fin de contrat)',
+    subtitleParts: [
+      'Dernier salaire proratisé',
+      'Congés payés non pris (ICCP)',
+      'Indemnité rupture / licenciement / CDD',
+    ],
+    geoSummary:
+      'Le solde de tout compte regroupe le salaire proratisé des jours travaillés sur le dernier mois, l’indemnité compensatrice de congés payés (ICCP) non pris, et selon le motif de départ, l’indemnité de rupture/licenciement ou la prime de précarité CDD (10%).',
+    routeFaqs: [
+      {
+        question: 'Que contient exactement le calcul du solde de tout compte ?',
+        answer:
+          'Il additionne : 1) le dernier salaire au prorata des jours ouvrés travaillés (salaire × jours travaillés ÷ 21,67), 2) l’indemnité compensatrice de congés payés acquis non pris (ICCP), 3) les éventuelles indemnités de rupture, licenciement ou précarité CDD (10%).',
+      },
+      {
+        question: 'Comment vérifier son solde de tout compte en cas de démission ?',
+        answer:
+          'En cas de démission, vous n’avez pas d’indemnité de rupture légale : sélectionnez le motif « Démission » pour calculer uniquement le prorata du dernier mois travaillé et le paiement de vos jours de congés payés restants (ICCP).',
+      },
+    ],
+    relatedTabs: ['solde-cdd', 'preavis-demission', 'chomage-are', 'rupture-conventionnelle'],
+  },
+  'solde-cdd': {
+    tab: 'solde-cdd',
+    path: '/calculateur-solde-de-tout-compte-cdd',
+    navLabel: 'Solde tout compte CDD',
+    title: 'ChronoPaie – Calculateur solde de tout compte CDD et prime de précarité (10%)',
+    description:
+      'Calculez votre solde de tout compte en fin de CDD ou intérim : prime de précarité (10% ou 6%), indemnité compensatrice de congés payés (ICCP) et prorata du dernier mois.',
+    h1: 'Calculateur solde de tout compte CDD et prime de précarité',
+    subtitleParts: [
+      'Prime de précarité 10% (Art. L1243-8)',
+      'ICCP congés payés non pris',
+      'Prorata du dernier mois CDD',
+    ],
+    geoSummary:
+      'À la fin d’un CDD en France (Art. L1243-8), le salarié perçoit dans son solde de tout compte une prime de précarité égale à 10 % de la rémunération brute totale versée pendant le contrat (6 % en cas d’accord de branche avec formation), en plus de l’ICCP et du dernier salaire.',
+    routeFaqs: [
+      {
+        question: 'Comment calculer la prime de précarité et l’ICCP en fin de CDD ?',
+        answer:
+          'La prime de précarité représente 10 % de l’ensemble des salaires bruts perçus sur la durée du CDD (primes comprises, hors ICCP). S’y ajoutent ensuite l’indemnité compensatrice de congés payés (ICCP) pour les jours non pris et le salaire du dernier mois.',
+      },
+      {
+        question: 'Dans quels cas la prime de précarité CDD est-elle réduite à 6 % ou non due ?',
+        answer:
+          'Le taux peut être ramené à 6 % par convention ou accord collectif si l’employeur propose un accès privilégié à la formation professionnelle. La prime n’est pas due en cas d’embauche immédiate en CDI, de rupture anticipée à l’initiative du salarié ou de contrat saisonnier.',
+      },
+    ],
+    relatedTabs: ['salaire-interim', 'solde-tout-compte', 'chomage-are', 'conges-rtt'],
+  },
+  'preavis-demission': {
+    tab: 'preavis-demission',
+    path: '/calculateur-preavis-demission',
+    navLabel: 'Préavis démission',
+    title: 'ChronoPaie – Calculateur préavis de démission (Date de fin exacte)',
+    description:
+      'Calculez la date de fin exacte de votre préavis de démission en France (1, 2 ou 3 mois de date à date), avec impact des congés payés posés avant ou après notification.',
+    h1: 'Calculateur de date de fin de préavis de démission',
+    subtitleParts: [
+      'Décompte de date à date (France)',
+      'Report congés payés avant notification',
+      'Jours calendaires & jours ouvrés',
+    ],
+    geoSummary:
+      'En France, le préavis de démission démarre le jour de la remise en main propre ou de la première présentation de la lettre recommandée (LRAR) et s’achève la veille de la date anniversaire (ex. 15 mars + 1 mois = 14 avril au soir). Seuls les congés payés validés avant la notification reportent la date de fin.',
+    routeFaqs: [
+      {
+        question: 'Comment se calcule la date de fin d’un préavis de démission en mois ?',
+        answer:
+          'Le préavis en mois se compte de date à date et se termine la veille du quantième anniversaire. Par exemple, un préavis d’un mois notifié le 15 mars s’achève le 14 avril au soir ; un préavis notifié le 31 janvier s’achève le 28 ou 29 février au soir.',
+      },
+      {
+        question: 'Les congés payés ou un arrêt maladie prolongent-ils le préavis de démission ?',
+        answer:
+          'Seuls les congés payés validés avant la notification de la démission suspendent et prolongent le préavis d’autant de jours. Les congés demandés après la notification et un arrêt maladie ordinaire ne décalent pas la date de fin du contrat.',
+      },
+    ],
+    relatedTabs: ['preavis-licenciement', 'solde-tout-compte', 'conges-rtt', 'jours-ouvres'],
+  },
+  'preavis-licenciement': {
+    tab: 'preavis-licenciement',
+    path: '/calculateur-preavis-licenciement',
+    navLabel: 'Préavis licenciement',
+    title: 'ChronoPaie – Calculateur préavis de licenciement CDI (Art. L1234-1)',
+    description:
+      'Calculez la durée légale (1 mois de 6m à 2 ans, 2 mois dès 2 ans) et la date de fin exacte de votre préavis de licenciement en France, avec report congés payés.',
+    h1: 'Calculateur de préavis de licenciement (CDI France)',
+    subtitleParts: [
+      'Code du travail Art. L1234-1',
+      '1 mois (6m–2a) · 2 mois (≥ 2 ans)',
+      'Date exacte de fin de contrat',
+    ],
+    geoSummary:
+      'Selon l’article L1234-1 du Code du travail, le préavis légal minimum de licenciement (hors faute grave ou lourde) est de 1 mois entre 6 mois et 2 ans d’ancienneté, et de 2 mois à partir de 2 ans (souvent 3 mois pour les cadres selon convention). Il démarre à la première présentation de la LRAR.',
+    routeFaqs: [
+      {
+        question: 'Quelle est la durée légale du préavis de licenciement en France ?',
+        answer:
+          'Hors faute grave ou lourde, l’article L1234-1 fixe un préavis minimal de 1 mois pour une ancienneté comprise entre 6 mois et moins de 2 ans, et de 2 mois à partir de 2 ans d’ancienneté. Une convention collective ou un contrat peut prévoir plus (ex. 3 mois cadre).',
+      },
+      {
+        question: 'À quelle date commence à courir le préavis de licenciement ?',
+        answer:
+          'Le préavis débute le jour de la première présentation par La Poste de la lettre recommandée avec accusé de réception (LRAR) notifiant le licenciement, même si le salarié ne la retire que plusieurs jours plus tard.',
+      },
+    ],
+    relatedTabs: ['licenciement', 'chomage-are', 'solde-tout-compte', 'preavis-demission'],
+  },
+  'chomage-are': {
+    tab: 'chomage-are',
+    path: '/calculateur-chomage-are',
+    navLabel: 'Chômage ARE',
+    title: 'ChronoPaie – Simulateur chômage ARE 2026 (France Travail & Différés)',
+    description:
+      'Calculez votre allocation chômage ARE 2026 (France Travail / Unédic) : SJR, montant brut et net sur 30 jours, durée (18 / 22,5 / 27 mois) et différés ICCP + supra-légal.',
+    h1: 'Simulateur allocation chômage ARE (France Travail 2026)',
+    subtitleParts: [
+      'Barème Unédic 2026 (min 32,13 €/j)',
+      'Mensualisation fixe 30 jours',
+      'Durée & différés (7 j + ICCP + supra-légal)',
+    ],
+    geoSummary:
+      'En 2026, l’ARE journalière brute (France Travail) est égale au plus élevé entre 40,4 % du SJR + 13,18 € et 57 % du SJR (plancher 32,13 €/j, plafond 75 % du SJR et 294,21 €/j), versée sur une base mensuelle fixe de 30 jours, pour une durée maximale de 18 mois (< 55 ans), 22,5 mois (55–56 ans) ou 27 mois (≥ 57 ans).',
+    routeFaqs: [
+      {
+        question: 'Comment calculer le montant mensuel de son allocation chômage ARE en 2026 ?',
+        answer:
+          'France Travail calcule d’abord votre SJR (salaires bruts de référence ÷ jours calendaires), puis retient le montant le plus élevé entre 40,4 % du SJR + 13,18 € et 57 % du SJR (minimum 32,13 €/j, maximum 75 % du SJR). Depuis la réforme d’avril 2025, chaque mois complet est indemnisé sur une base fixe de 30 jours.',
+      },
+      {
+        question: 'Comment se calculent les différés d’indemnisation (carence) avant le premier versement ?',
+        answer:
+          'Trois délais s’additionnent après la fin du contrat : le délai d’attente incompressible de 7 jours, le différé congés payés (ICCP ÷ SJR, plafonné à 30 jours) et le différé spécifique lié aux indemnités supra-légales (montant au-delà du minimum légal ÷ 109,6 €, plafonné à 150 jours ou 75 jours en licenciement économique).',
+      },
+    ],
+    relatedTabs: ['rupture-conventionnelle', 'licenciement', 'solde-tout-compte', 'brut-net'],
+  },
+  'salaire-interim': {
+    tab: 'salaire-interim',
+    path: '/calculateur-salaire-interim',
+    navLabel: 'Salaire Intérim',
+    title: 'ChronoPaie – Calculateur salaire Intérim 2026 (IFM 10% + ICP 10% = +21%)',
+    description:
+      'Calculez votre salaire brut et net en intérim en France : taux horaire, heures sup +25%/+50%, IFM 10% et ICP 10% en cascade (+21% exact) selon le Code du travail.',
+    h1: 'Calculateur de salaire Intérim (IFM 10% + ICP 10% en cascade)',
+    subtitleParts: [
+      'IFM 10% (L1251-32) + ICP 10% (L1251-19)',
+      'Effet cascade exact : +21% sur le brut',
+      'Heures sup & conversion brut → net',
+    ],
+    geoSummary:
+      'En intérim en France, l’Indemnité de Fin de Mission (IFM) représente 10 % du salaire brut de base, et l’Indemnité Compensatrice de Congés Payés (ICP) représente 10 % du total (salaire brut + IFM), soit 11 % du brut de base et exactement +21 % d’indemnités cumulées.',
+    routeFaqs: [
+      {
+        question: 'Pourquoi les primes d’intérim IFM + ICP représentent-elles +21 % et non +20 % ?',
+        answer:
+          'Parce que l’article L1251-19 du Code du travail impose d’inclure l’IFM (10 %) dans l’assiette de calcul de l’ICP (10 %). Ainsi, sur 1 000 € brut de base : l’IFM vaut 100 €, l’ICP vaut 10 % × (1 000 + 100) = 110 €, soit 1 210 € brut au total (+21 %).',
+      },
+      {
+        question: 'Quand l’IFM de 10 % n’est-elle pas versée en fin de mission d’intérim ?',
+        answer:
+          'L’IFM n’est pas due en cas d’embauche immédiate en CDI dans l’entreprise utilisatrice, de rupture anticipée à l’initiative de l’intérimaire, de faute grave ou de contrat saisonnier / d’usage sans IFM. L’ICP de 10 % reste en revanche toujours due.',
+      },
+    ],
+    relatedTabs: ['solde-cdd', 'heures-sup', 'brut-net', 'week'],
+  },
+  'tjm-freelance': {
+    tab: 'tjm-freelance',
+    path: '/calculateur-tjm-freelance',
+    navLabel: 'TJM Freelance',
+    title: 'ChronoPaie – Simulateur TJM Freelance & Micro-entrepreneur (URSSAF 2026)',
+    description:
+      'Calculez votre revenu net mensuel à partir de votre TJM (ou le TJM nécessaire) avec les taux URSSAF 2026 (BNC 25,6%, BIC 21,2%, plafond 83 600 €, ACRE 2026 et VL).',
+    h1: 'Simulateur TJM Freelance & Micro-entrepreneur (URSSAF 2026)',
+    subtitleParts: [
+      'URSSAF 2026 : BNC 25,6% · BIC 21,2%',
+      'Plafond CA 2026 : 83 600 €',
+      'ACRE (-25% / -50%) & Versement libératoire',
+    ],
+    geoSummary:
+      'En 2026, les cotisations URSSAF micro-entreprise s’élèvent à 25,6 % en prestation de services BNC (plafond 83 600 €), 21,2 % en services BIC (83 600 €) et 12,3 % en vente de marchandises (203 100 €), hors CFP (0,1–0,2 %) et versement libératoire (1,0–2,2 %). L’ACRE ouvre une réduction de 25 % pour les créations à partir du 1er juillet 2026.',
+    routeFaqs: [
+      {
+        question: 'Quels sont les taux URSSAF et plafonds micro-entrepreneur en France en 2026 ?',
+        answer:
+          'En 2026, le taux URSSAF est de 25,6 % pour les prestations de services libérales BNC (revalorisé pour la retraite complémentaire), 21,2 % pour les services commerciaux BIC et 12,3 % pour l’achat/revente. Les plafonds de chiffre d’affaires 2026–2028 sont fixés à 83 600 € (services) et 203 100 € (vente).',
+      },
+      {
+        question: 'Comment calculer le TJM idéal pour atteindre un revenu net cible en freelance ?',
+        answer:
+          'Additionnez votre revenu net mensuel souhaité et vos frais professionnels mensuels, divisez le tout par le taux de conservation après URSSAF/CFP/impôt (ex. 1 − 0,28 = 0,72 en BNC avec versement libératoire), puis divisez par votre nombre moyen de jours facturés par mois (souvent 17 à 19 jours).',
+      },
+    ],
+    relatedTabs: ['brut-net', 'jours-ouvres', 'chomage-are', 'salaire-interim'],
+  },
+  centiemes: {
+    tab: 'centiemes',
+    path: '/convertisseur-heures-centiemes',
+    navLabel: 'Centièmes',
+    title: 'ChronoPaie – Convertisseur heures en centièmes (paie France)',
+    description:
+      'Convertissez instantanément vos heures et minutes (base 60) en centièmes d’heure (base 100) pour vos fiches de paie françaises.',
+    h1: 'Convertisseur heures et minutes en centièmes',
+    subtitleParts: [
+      'Base 60 ↔ Base 100',
+      'Barème minutes → centièmes',
+      'Format bulletin de paie',
+    ],
+    geoSummary:
+      'Pour convertir des minutes en centièmes d’heure sur un bulletin de paie français, divisez les minutes par 60 : 15 min = 0,25 h, 30 min = 0,50 h, 45 min = 0,75 h, et 151h40 = 151,67 h.',
+    routeFaqs: [],
+    relatedTabs: ['week', 'durations', 'heures-sup', 'salaire-interim'],
+  },
+  durations: {
+    tab: 'durations',
+    path: '/calculateur-duree',
+    navLabel: 'Durées',
+    title: 'ChronoPaie – Calculatrice de durée et addition d’heures',
+    description:
+      'Calculez la durée entre deux heures (avec passage minuit) et additionnez ou soustrayez plusieurs plages horaires.',
+    h1: 'Calculatrice de durée entre deux heures',
+    subtitleParts: [
+      'Écart horaire avec pauses',
+      'Poste de nuit (+1 jour)',
+      'Addition et soustraction de durées',
+    ],
+    geoSummary:
+      'Calcule l’amplitude horaire nette entre une heure de début et une heure de fin (y compris les horaires de nuit traversant minuit) puis convertit automatiquement le résultat en centièmes.',
+    routeFaqs: [],
+    relatedTabs: ['week', 'centiemes', 'heures-sup', 'jours-ouvres'],
+  },
+  'jours-ouvres': {
+    tab: 'jours-ouvres',
+    path: '/calculateur-jours-ouvres',
+    navLabel: 'Jours ouvrés',
+    title: 'ChronoPaie – Calculateur jours ouvrés et fériés (France 2026–2027)',
+    description:
+      'Calculez le nombre de jours ouvrés, ouvrables et calendaires en France (2026–2027) avec jours fériés officiels et option Alsace-Moselle.',
+    h1: 'Calculateur de jours ouvrés et ouvrables',
+    subtitleParts: [
+      '11 jours fériés France (L3133-1)',
+      'Option Alsace-Moselle (13 jours)',
+      'Équivalent heures travaillées',
+    ],
+    geoSummary:
+      'En France, les jours ouvrés couvrent les 5 jours travaillés (lundi–vendredi) hors fériés chômés, soit 17 à 23 jours/mois. Les jours ouvrables couvrent 6 jours (lundi–samedi) pour le décompte des congés payés.',
+    routeFaqs: [],
+    relatedTabs: ['preavis-demission', 'rtt', 'tjm-freelance', 'conges-rtt'],
+  },
+  'a-propos': {
+    tab: 'a-propos',
+    path: '/a-propos',
+    navLabel: 'À propos & Méthodologie',
+    title: 'À propos de ChronoPaie – Méthodologie & Sources 2026 (France)',
+    description:
+      'Découvrez la méthodologie de ChronoPaie, nos sources officielles françaises 2026 (Code du travail, SMIC, URSSAF, Unédic) et notre engagement 100 % local sans collecte.',
+    h1: 'À propos de ChronoPaie & Méthodologie 2026',
+    subtitleParts: [
+      'Sources officielles France 2026',
+      'Code du travail · URSSAF · France Travail',
+      '100 % local & gratuit',
+    ],
+    geoSummary:
+      'ChronoPaie est une suite française gratuite de 18 pages de simulation de paie et droit du travail basées sur les barèmes officiels 2026 (Légifrance, URSSAF, Unédic, SMIC 12,31 €/h), exécutées localement dans le navigateur.',
+    routeFaqs: [],
+    relatedTabs: ['week', 'brut-net', 'chomage-are', 'tjm-freelance'],
+  },
+  'mentions-legales': {
+    tab: 'mentions-legales',
+    path: '/mentions-legales',
+    navLabel: 'Mentions légales',
+    title: 'Mentions légales – ChronoPaie (LCEN France)',
+    description:
+      'Mentions légales obligatoires du site ChronoPaie (LCEN) : éditeur, hébergement Cloudflare Pages, propriété intellectuelle et caractère indicatif des simulations.',
+    h1: 'Mentions légales',
+    subtitleParts: [
+      'Loi LCEN (France)',
+      'Hébergement Cloudflare Pages',
+      'Simulations à titre indicatif',
+    ],
+    geoSummary:
+      'Mentions légales de ChronoPaie conformes à la loi française LCEN, précisant l’hébergement sur Cloudflare Pages et le caractère purement indicatif des calculateurs de paie.',
+    routeFaqs: [],
+    relatedTabs: ['a-propos', 'politique-confidentialite', 'week', 'brut-net'],
+  },
+  'politique-confidentialite': {
+    tab: 'politique-confidentialite',
+    path: '/politique-confidentialite',
+    navLabel: 'Politique de confidentialité',
+    title: 'Politique de confidentialité & RGPD – ChronoPaie',
+    description:
+      'Politique de confidentialité RGPD de ChronoPaie : calculs 100 % locaux dans votre navigateur, gestion du localStorage, absence de serveur distant et droits CNIL.',
+    h1: 'Politique de confidentialité (RGPD)',
+    subtitleParts: [
+      'Zéro serveur · 100 % navigateur',
+      'Gestion du localStorage',
+      'Conformité RGPD & CNIL',
+    ],
+    geoSummary:
+      'ChronoPaie exécute l’ensemble des calculs localement dans votre navigateur sans transmettre vos salaires ou horaires à un serveur externe, et vous permet d’effacer votre localStorage en un clic.',
+    routeFaqs: [],
+    relatedTabs: ['a-propos', 'mentions-legales', 'week', 'brut-net'],
+  },
+};
+
+export function resolveTabFromPath(pathname: string): ActiveTab {
+  const normalized = pathname.replace(/\/+$/, '') || '/';
+  if (normalized === '/calculateur-heures-supplementaires') return 'heures-sup';
+  if (normalized === '/calculateur-brut-net') return 'brut-net';
+  if (normalized === '/calculateur-conges-payes') return 'conges-rtt';
+  if (normalized === '/calculateur-rtt') return 'rtt';
+  if (normalized === '/calculateur-rupture-solde') return 'rupture-solde';
+  if (normalized === '/calculateur-rupture-conventionnelle') return 'rupture-conventionnelle';
+  if (normalized === '/calculateur-indemnite-licenciement') return 'licenciement';
+  if (normalized === '/calculateur-solde-de-tout-compte') return 'solde-tout-compte';
+  if (normalized === '/calculateur-solde-de-tout-compte-cdd') return 'solde-cdd';
+  if (normalized === '/calculateur-preavis-demission') return 'preavis-demission';
+  if (normalized === '/calculateur-preavis-licenciement') return 'preavis-licenciement';
+  if (normalized === '/calculateur-chomage-are') return 'chomage-are';
+  if (normalized === '/calculateur-salaire-interim') return 'salaire-interim';
+  if (normalized === '/calculateur-tjm-freelance') return 'tjm-freelance';
+  if (normalized === '/convertisseur-heures-centiemes') return 'centiemes';
+  if (normalized === '/calculateur-duree') return 'durations';
+  if (normalized === '/calculateur-jours-ouvres') return 'jours-ouvres';
+  if (normalized === '/a-propos') return 'a-propos';
+  if (normalized === '/mentions-legales') return 'mentions-legales';
+  if (normalized === '/politique-confidentialite') return 'politique-confidentialite';
+  return 'week';
+}

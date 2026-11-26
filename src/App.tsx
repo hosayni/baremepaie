@@ -1,0 +1,827 @@
+import { MouseEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronDown, Printer } from 'lucide-react';
+import { BrutNetCalculator } from './components/BrutNetCalculator';
+import { CentiemesConverter } from './components/CentiemesConverter';
+import { ChomageAreCalculator } from './components/ChomageAreCalculator';
+import { CongesRttCalculator } from './components/CongesRttCalculator';
+import { DurationCalculator } from './components/DurationCalculator';
+import { GuideFaq } from './components/GuideFaq';
+import { InterimSalaryCalculator } from './components/InterimSalaryCalculator';
+import { JoursOuvresCalculator } from './components/JoursOuvresCalculator';
+import { PreavisCalculator } from './components/PreavisCalculator';
+import { DepartureType, RuptureSoldeCalculator } from './components/RuptureSoldeCalculator';
+import { TjmFreelanceCalculator } from './components/TjmFreelanceCalculator';
+import { TrustPages } from './components/TrustPages';
+import { WorkWeekCalculator } from './components/WorkWeekCalculator';
+import {
+  ActiveTab,
+  ROUTE_SEO,
+  isTrustTab,
+  resolveTabFromPath,
+} from './utils/seoRoutes';
+import {
+  DEFAULT_SETTINGS,
+  DEFAULT_WEEK_DAYS,
+  DayEntry,
+  WeekSettings,
+  buildTimesheetCsv,
+  calculateWeekTotals,
+} from './utils/timeMath';
+
+const STORAGE_KEY = 'chronopaie_timesheet_v1';
+
+interface StoredState {
+  days: DayEntry[];
+  settings: WeekSettings;
+}
+
+function loadInitialState(): StoredState {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { days: DEFAULT_WEEK_DAYS, settings: DEFAULT_SETTINGS };
+    const parsed = JSON.parse(raw) as Partial<StoredState>;
+    const days = Array.isArray(parsed.days) && parsed.days.length === 7 ? parsed.days : DEFAULT_WEEK_DAYS;
+    const settings = parsed.settings ? { ...DEFAULT_SETTINGS, ...parsed.settings } : DEFAULT_SETTINGS;
+    return { days, settings };
+  } catch {
+    return { days: DEFAULT_WEEK_DAYS, settings: DEFAULT_SETTINGS };
+  }
+}
+
+function setMetaContent(selector: string, content: string) {
+  const el = document.querySelector(selector);
+  if (el) {
+    el.setAttribute('content', content);
+  }
+}
+
+function setLinkHref(selector: string, href: string) {
+  const el = document.querySelector(selector);
+  if (el) {
+    el.setAttribute('href', href);
+  }
+}
+
+const PRIMARY_DESKTOP_TABS: ActiveTab[] = [
+  'week',
+  'brut-net',
+  'conges-rtt',
+  'rupture-solde',
+  'jours-ouvres',
+];
+
+const MORE_DESKTOP_GROUPS: Array<{
+  heading: string;
+  items: Array<{ key: ActiveTab; label: string; desc: string }>;
+}> = [
+  {
+    heading: 'Fin de contrat & Chômage',
+    items: [
+      {
+        key: 'chomage-are',
+        label: 'Chômage ARE (2026)',
+        desc: 'France Travail, SJR & différés',
+      },
+      {
+        key: 'preavis-demission',
+        label: 'Préavis de démission',
+        desc: 'Date de fin exacte & CP',
+      },
+      {
+        key: 'preavis-licenciement',
+        label: 'Préavis de licenciement',
+        desc: '1 à 3 mois (Art. L1234-1)',
+      },
+      {
+        key: 'rupture-conventionnelle',
+        label: 'Rupture conventionnelle',
+        desc: 'Indemnité légale 1/4 + 1/3',
+      },
+      {
+        key: 'licenciement',
+        label: 'Indemnité de licenciement',
+        desc: 'CDI (seuil 8 mois)',
+      },
+      {
+        key: 'solde-tout-compte',
+        label: 'Solde de tout compte CDI',
+        desc: 'Prorata + ICCP + indemnité',
+      },
+      {
+        key: 'solde-cdd',
+        label: 'Solde de tout compte CDD',
+        desc: 'Prime de précarité 10% + ICCP',
+      },
+    ],
+  },
+  {
+    heading: 'Statuts & Temps de travail',
+    items: [
+      {
+        key: 'salaire-interim',
+        label: 'Salaire Intérim (+21%)',
+        desc: 'IFM 10% + ICP 10% en cascade',
+      },
+      {
+        key: 'tjm-freelance',
+        label: 'TJM Freelance / Micro',
+        desc: 'URSSAF 2026 (25,6% BNC / ACRE)',
+      },
+      {
+        key: 'rtt',
+        label: 'Calculateur RTT 2026–2027',
+        desc: 'Forfait jours 218j & 39h',
+      },
+      {
+        key: 'heures-sup',
+        label: 'Heures sup (+25%/+50%)',
+        desc: 'Majoration au-delà de 35h',
+      },
+      {
+        key: 'centiemes',
+        label: 'Centièmes d’heure',
+        desc: 'Base 60 ↔ Base 100 paie',
+      },
+      {
+        key: 'durations',
+        label: 'Calculatrice de durées',
+        desc: 'Écarts, pauses et nuit',
+      },
+    ],
+  },
+];
+
+const ALL_MORE_KEYS = new Set<ActiveTab>(
+  MORE_DESKTOP_GROUPS.flatMap((g) => g.items.map((i) => i.key)),
+);
+
+const MOBILE_TOOL_GROUPS: Array<{
+  heading: string;
+  keys: ActiveTab[];
+}> = [
+  {
+    heading: 'Temps de travail & Heures',
+    keys: ['week', 'heures-sup', 'jours-ouvres', 'centiemes', 'durations'],
+  },
+  {
+    heading: 'Salaires, Intérim & Freelance',
+    keys: ['brut-net', 'salaire-interim', 'tjm-freelance'],
+  },
+  {
+    heading: 'Congés, RTT & Préavis',
+    keys: ['conges-rtt', 'rtt', 'preavis-demission', 'preavis-licenciement'],
+  },
+  {
+    heading: 'Fin de contrat & Chômage',
+    keys: [
+      'rupture-solde',
+      'rupture-conventionnelle',
+      'licenciement',
+      'solde-tout-compte',
+      'solde-cdd',
+      'chomage-are',
+    ],
+  },
+];
+
+const MOBILE_QUICK_TABS: Array<{ key: ActiveTab; label: string }> = [
+  { key: 'week', label: 'Heures 35h' },
+  { key: 'brut-net', label: 'Brut ↔ Net' },
+  { key: 'conges-rtt', label: 'Congés & RTT' },
+  { key: 'rupture-solde', label: 'Rupture & Solde' },
+  { key: 'chomage-are', label: 'Chômage ARE' },
+  { key: 'preavis-demission', label: 'Préavis' },
+  { key: 'salaire-interim', label: 'Intérim +21%' },
+  { key: 'tjm-freelance', label: 'TJM Freelance' },
+];
+
+const FOOTER_GROUPS: Array<{ heading: string; keys: ActiveTab[] }> = [
+  {
+    heading: 'Temps & Horaires',
+    keys: ['week', 'heures-sup', 'jours-ouvres', 'centiemes', 'durations'],
+  },
+  {
+    heading: 'Salaires & Statuts',
+    keys: ['brut-net', 'salaire-interim', 'tjm-freelance', 'conges-rtt', 'rtt'],
+  },
+  {
+    heading: 'Départ & Chômage',
+    keys: [
+      'preavis-demission',
+      'preavis-licenciement',
+      'chomage-are',
+      'rupture-conventionnelle',
+      'licenciement',
+      'solde-tout-compte',
+      'solde-cdd',
+    ],
+  },
+];
+
+function getDepartureTypeForTab(tab: ActiveTab): DepartureType | undefined {
+  if (tab === 'rupture-conventionnelle' || tab === 'solde-tout-compte') return 'rupture';
+  if (tab === 'licenciement') return 'licenciement';
+  if (tab === 'solde-cdd') return 'cdd';
+  return undefined;
+}
+
+export default function App() {
+  const initial = useMemo(() => loadInitialState(), []);
+  const [activeTab, setActiveTab] = useState<ActiveTab>(() =>
+    resolveTabFromPath(window.location.pathname),
+  );
+  const [days, setDays] = useState<DayEntry[]>(initial.days);
+  const [settings, setSettings] = useState<WeekSettings>(initial.settings);
+  const [lastSavedAt, setLastSavedAt] = useState<string | null>(null);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const totals = useMemo(() => calculateWeekTotals(days, settings), [days, settings]);
+  const currentSeo = ROUTE_SEO[activeTab];
+  const isMoreTabActive = ALL_MORE_KEYS.has(activeTab);
+
+  // Sync browser back/forward navigation
+  useEffect(() => {
+    const onPopState = () => {
+      setActiveTab(resolveTabFromPath(window.location.pathname));
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Close desktop dropdown on outside click or Escape
+  useEffect(() => {
+    if (!moreOpen) return;
+    const handlePointerDown = (event: globalThis.MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setMoreOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMoreOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [moreOpen]);
+
+  // Update title, meta tags, hreflang, canonical, and per-route JSON-LD (SEO + GEO)
+  useEffect(() => {
+    document.title = currentSeo.title;
+    setMetaContent('meta[name="description"]', currentSeo.description);
+    setMetaContent('meta[property="og:title"]', currentSeo.title);
+    setMetaContent('meta[property="og:description"]', currentSeo.description);
+    setMetaContent('meta[name="twitter:title"]', currentSeo.title);
+    setMetaContent('meta[name="twitter:description"]', currentSeo.description);
+
+    const canonicalUrl = `${window.location.origin}${currentSeo.path}`;
+    const ogImageUrl = `${window.location.origin}/og-image.jpg`;
+    setLinkHref('link[rel="canonical"]', canonicalUrl);
+    setLinkHref('link[rel="alternate"][hreflang="fr-FR"]', canonicalUrl);
+    setLinkHref('link[rel="alternate"][hreflang="x-default"]', canonicalUrl);
+    setMetaContent('meta[property="og:image"]', ogImageUrl);
+    setMetaContent('meta[name="twitter:image"]', ogImageUrl);
+
+    let ogUrl = document.querySelector('meta[property="og:url"]');
+    if (!ogUrl) {
+      ogUrl = document.createElement('meta');
+      ogUrl.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.setAttribute('content', canonicalUrl);
+
+    let routeLd = document.getElementById('route-jsonld') as HTMLScriptElement | null;
+    if (!routeLd) {
+      routeLd = document.createElement('script');
+      routeLd.id = 'route-jsonld';
+      routeLd.type = 'application/ld+json';
+      document.head.appendChild(routeLd);
+    }
+
+    const breadcrumbItems = [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'ChronoPaie',
+        item: `${window.location.origin}/`,
+      },
+    ];
+    if (currentSeo.path !== '/') {
+      breadcrumbItems.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: currentSeo.navLabel,
+        item: canonicalUrl,
+      });
+    }
+
+    const graph: Array<Record<string, unknown>> = [
+      {
+        '@type': currentSeo.tab === 'a-propos' ? 'AboutPage' : 'WebPage',
+        name: currentSeo.title,
+        description: currentSeo.description,
+        url: canonicalUrl,
+        inLanguage: 'fr-FR',
+        dateModified: '2026-11-26',
+        isPartOf: {
+          '@type': 'WebSite',
+          name: 'ChronoPaie',
+          url: `${window.location.origin}/`,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'ChronoPaie',
+          url: `${window.location.origin}/`,
+        },
+        about: {
+          '@type': 'Thing',
+          name: currentSeo.h1,
+          description: currentRouteSummary(currentSeo.geoSummary),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbItems,
+      },
+    ];
+
+    if (currentSeo.routeFaqs.length > 0) {
+      graph.push({
+        '@type': 'FAQPage',
+        mainEntity: currentSeo.routeFaqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      });
+    }
+
+    routeLd.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': graph,
+    });
+  }, [currentSeo]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ days, settings }));
+      const now = new Date();
+      setLastSavedAt(
+        now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
+      );
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [days, settings]);
+
+  const navigateToTab = (tab: ActiveTab, scrollTop = false) => (e?: MouseEvent) => {
+    if (e) e.preventDefault();
+    const targetPath = ROUTE_SEO[tab].path;
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({}, '', targetPath);
+    }
+    setActiveTab(tab);
+    setMoreOpen(false);
+    if (scrollTop) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleUpdateDay = (id: string, patch: Partial<DayEntry>) => {
+    setDays((prev) => prev.map((d) => (d.id === id ? { ...d, ...patch } : d)));
+  };
+
+  const handleApplyDayToWorkweek = (sourceDay: DayEntry) => {
+    const workweekIds = new Set(['lun', 'mar', 'mer', 'jeu', 'ven']);
+    setDays((prev) =>
+      prev.map((d) =>
+        workweekIds.has(d.id)
+          ? {
+              ...d,
+              enabled: true,
+              start: sourceDay.start,
+              end: sourceDay.end,
+              breakMinutes: sourceDay.breakMinutes,
+            }
+          : d,
+      ),
+    );
+  };
+
+  const handleUpdateSettings = (patch: Partial<WeekSettings>) => {
+    setSettings((prev) => ({ ...prev, ...patch }));
+  };
+
+  const handleApplyPreset = (preset: '35h' | '39h' | 'clear') => {
+    if (preset === '35h') {
+      setSettings((prev) => ({ ...prev, baseWeeklyHours: 35 }));
+      setDays([
+        { id: 'lun', dayName: 'Lundi', shortName: 'Lun', enabled: true, start: '09:00', end: '17:00', breakMinutes: 60 },
+        { id: 'mar', dayName: 'Mardi', shortName: 'Mar', enabled: true, start: '09:00', end: '17:00', breakMinutes: 60 },
+        { id: 'mer', dayName: 'Mercredi', shortName: 'Mer', enabled: true, start: '09:00', end: '17:00', breakMinutes: 60 },
+        { id: 'jeu', dayName: 'Jeudi', shortName: 'Jeu', enabled: true, start: '09:00', end: '17:00', breakMinutes: 60 },
+        { id: 'ven', dayName: 'Vendredi', shortName: 'Ven', enabled: true, start: '09:00', end: '17:00', breakMinutes: 60 },
+        { id: 'sam', dayName: 'Samedi', shortName: 'Sam', enabled: false, start: '09:00', end: '13:00', breakMinutes: 0 },
+        { id: 'dim', dayName: 'Dimanche', shortName: 'Dim', enabled: false, start: '09:00', end: '13:00', breakMinutes: 0 },
+      ]);
+      return;
+    }
+
+    if (preset === '39h') {
+      setSettings((prev) => ({ ...prev, baseWeeklyHours: 35 }));
+      setDays([
+        { id: 'lun', dayName: 'Lundi', shortName: 'Lun', enabled: true, start: '08:30', end: '17:30', breakMinutes: 60 },
+        { id: 'mar', dayName: 'Mardi', shortName: 'Mar', enabled: true, start: '08:30', end: '17:30', breakMinutes: 60 },
+        { id: 'mer', dayName: 'Mercredi', shortName: 'Mer', enabled: true, start: '08:30', end: '17:30', breakMinutes: 60 },
+        { id: 'jeu', dayName: 'Jeudi', shortName: 'Jeu', enabled: true, start: '08:30', end: '17:30', breakMinutes: 60 },
+        { id: 'ven', dayName: 'Vendredi', shortName: 'Ven', enabled: true, start: '08:30', end: '16:30', breakMinutes: 60 },
+        { id: 'sam', dayName: 'Samedi', shortName: 'Sam', enabled: false, start: '09:00', end: '13:00', breakMinutes: 0 },
+        { id: 'dim', dayName: 'Dimanche', shortName: 'Dim', enabled: false, start: '09:00', end: '13:00', breakMinutes: 0 },
+      ]);
+      return;
+    }
+
+    setDays((prev) =>
+      prev.map((d) => ({
+        ...d,
+        enabled: false,
+        start: '09:00',
+        end: '17:00',
+        breakMinutes: 60,
+      })),
+    );
+  };
+
+  const handleExportCsv = () => {
+    const csv = buildTimesheetCsv(days, settings, totals);
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    const slug = (settings.periodLabel || 'feuille-heures')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/gi, '-')
+      .replace(/^-|-$/g, '');
+    link.download = `chronopaie-${slug || 'semaine'}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const isRuptureRoute =
+    activeTab === 'rupture-solde' ||
+    activeTab === 'rupture-conventionnelle' ||
+    activeTab === 'licenciement' ||
+    activeTab === 'solde-tout-compte' ||
+    activeTab === 'solde-cdd';
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F6F7FB] text-slate-900">
+      {/* Sticky Civic Ribbon + Top Bar Contract: Brand — 6 top-level items — 1 primary CTA */}
+      <div className="no-print sticky top-0 z-30">
+        <div className="h-[3px] w-full grid grid-cols-3" aria-hidden="true">
+          <div className="bg-[#002395]" />
+          <div className="bg-white" />
+          <div className="bg-[#ED2939]" />
+        </div>
+
+        <header className="bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
+            <a
+              href={ROUTE_SEO.week.path}
+              onClick={navigateToTab('week', true)}
+              className="group inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 font-display focus:outline-none focus-visible:ring-2 focus-visible:ring-[#002395] rounded-md"
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                className="shrink-0 transition-transform duration-150 group-hover:scale-105"
+              >
+                <rect width="24" height="24" rx="6" fill="#002395" />
+                <circle cx="12" cy="12" r="6.5" stroke="#FFFFFF" strokeWidth="1.75" />
+                <path d="M12 8.5V12L14.5 13.5" stroke="#FFFFFF" strokeWidth="1.75" strokeLinecap="round" />
+                <circle cx="19" cy="5" r="2.2" fill="#ED2939" />
+              </svg>
+              <span className="group-hover:text-[#002395] transition-colors">ChronoPaie</span>
+            </a>
+
+            <nav aria-label="Navigation principale" className="hidden lg:flex items-center h-full gap-6 text-sm font-medium text-slate-600">
+              {PRIMARY_DESKTOP_TABS.map((key) => (
+                <a
+                  key={key}
+                  href={ROUTE_SEO[key].path}
+                  onClick={navigateToTab(key, true)}
+                  className={`relative h-full inline-flex items-center transition-colors duration-150 whitespace-nowrap shrink-0 hover:text-[#002395] focus:outline-none focus-visible:text-[#002395] ${
+                    activeTab === key
+                      ? 'text-[#002395] font-semibold after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#002395]'
+                      : ''
+                  }`}
+                >
+                  {ROUTE_SEO[key].navLabel}
+                </a>
+              ))}
+
+              {/* 6th nav item: grouped dropdown for specialized SEO routes */}
+              <div ref={dropdownRef} className="relative h-full flex items-center">
+                <button
+                  type="button"
+                  aria-expanded={moreOpen}
+                  aria-haspopup="true"
+                  onClick={() => setMoreOpen((prev) => !prev)}
+                  className={`relative h-full inline-flex items-center gap-1 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer hover:text-[#002395] focus:outline-none focus-visible:text-[#002395] ${
+                    isMoreTabActive
+                      ? 'text-[#002395] font-semibold after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#002395]'
+                      : ''
+                  }`}
+                >
+                  <span>Plus d’outils</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-150 ${moreOpen ? 'rotate-180' : ''}`}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                {moreOpen && (
+                  <div className="absolute right-0 top-full mt-1.5 w-[540px] bg-white border border-slate-200/90 rounded-xl shadow-[0_12px_32px_rgba(15,23,42,0.10)] p-3 z-40 grid grid-cols-2 divide-x divide-slate-100">
+                    {MORE_DESKTOP_GROUPS.map((group, idx) => (
+                      <div key={group.heading} className={`space-y-0.5 ${idx === 0 ? 'pr-3' : 'pl-3'}`}>
+                        <p className="px-3 py-1.5 text-xs font-semibold text-slate-400">
+                          {group.heading}
+                        </p>
+                        {group.items.map((item) => {
+                          const selected = activeTab === item.key;
+                          return (
+                            <a
+                              key={item.key}
+                              href={ROUTE_SEO[item.key].path}
+                              onClick={navigateToTab(item.key, true)}
+                              className={`block px-3 py-2 rounded-lg transition-colors duration-150 ${
+                                selected
+                                  ? 'bg-blue-50/85 text-[#002395]'
+                                  : 'text-slate-700 hover:bg-slate-50 hover:text-[#002395]'
+                              }`}
+                            >
+                              <div className="text-xs font-semibold leading-snug">{item.label}</div>
+                              <div className="text-[11px] text-slate-500 leading-tight mt-0.5">{item.desc}</div>
+                            </a>
+                          );
+                        })}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </nav>
+
+            <div className="flex items-center shrink-0">
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#002395] hover:bg-[#001a70] active:bg-[#001458] rounded-lg shadow-[0_1px_2px_rgba(0,35,149,0.22)] transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#002395] focus-visible:ring-offset-2 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Printer className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Imprimer / PDF</span>
+              </button>
+            </div>
+          </div>
+        </header>
+      </div>
+
+      {/* Main Workspace */}
+      <main id="top" className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-7">
+        {/* Universal Print / PDF Header (shown only when exporting to PDF / printing) */}
+        <div className="hidden print-only pb-4 mb-2 border-b-2 border-[#002395]">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold text-[#002395]">
+                ChronoPaie · Simulation France (Barèmes 2026)
+              </p>
+              <h2 className="text-xl font-bold text-slate-900 mt-0.5">{currentSeo.h1}</h2>
+            </div>
+            <div className="text-right text-xs text-slate-500">
+              <p>
+                Édité le{' '}
+                {new Date().toLocaleDateString('fr-FR', {
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric',
+                })}
+              </p>
+              <p className="font-mono mt-0.5">baremepaie.com</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Hero Heading + Compact Responsive Tool Switcher (Mobile & Tablet only, hidden on desktop lg+) */}
+        <div className="no-print flex flex-col gap-4">
+          <div className="space-y-1.5 max-w-3xl">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 [text-wrap:balance]">
+              {currentSeo.h1}
+            </h1>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-slate-500">
+              <span>{currentSeo.subtitleParts[0]}</span>
+              <span aria-hidden="true" className="text-[#002395] font-bold">·</span>
+              <span>{currentSeo.subtitleParts[1]}</span>
+              <span aria-hidden="true" className="text-[#ED2939] font-bold">·</span>
+              <span>{currentSeo.subtitleParts[2]}</span>
+            </div>
+          </div>
+
+          {/* Compact Mobile/Tablet Switcher: Full 18-tool selector + single-row quick rail */}
+          {!isTrustTab(activeTab) && (
+            <div className="lg:hidden space-y-2.5">
+            <div className="flex items-center gap-2">
+              <label htmlFor="mobile-tool-select" className="sr-only">
+                Choisir un simulateur
+              </label>
+              <select
+                id="mobile-tool-select"
+                value={activeTab}
+                onChange={(e) => navigateToTab(e.target.value as ActiveTab, false)()}
+                className="w-full px-3.5 py-2.5 text-sm font-semibold text-slate-900 bg-white border border-slate-200 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] focus:outline-none focus:ring-2 focus:ring-[#002395]"
+              >
+                {MOBILE_TOOL_GROUPS.map((group) => (
+                  <optgroup key={group.heading} label={group.heading}>
+                    {group.keys.map((key) => (
+                      <option key={key} value={key}>
+                        {ROUTE_SEO[key].navLabel}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="Accès rapide aux calculateurs"
+              className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"
+            >
+              {MOBILE_QUICK_TABS.map((item) => (
+                <a
+                  key={item.key}
+                  href={ROUTE_SEO[item.key].path}
+                  role="tab"
+                  aria-selected={activeTab === item.key}
+                  onClick={navigateToTab(item.key)}
+                  className={`px-3 py-1.5 text-xs rounded-lg border transition-all duration-150 whitespace-nowrap shrink-0 ${
+                    activeTab === item.key
+                      ? 'bg-[#002395] text-white border-[#002395] font-semibold shadow-xs'
+                      : 'bg-white text-slate-600 border-slate-200 font-medium hover:text-[#002395] hover:border-[#002395]/40'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </div>
+          )}
+        </div>
+
+        {/* Active View: Trust/Legal Page or Calculator + Editorial Guide */}
+        {isTrustTab(activeTab) ? (
+          <TrustPages activePage={activeTab} onNavigateTab={navigateToTab} />
+        ) : (
+          <>
+            {(activeTab === 'week' || activeTab === 'heures-sup') && (
+              <WorkWeekCalculator
+                days={days}
+                settings={settings}
+                totals={totals}
+                lastSavedAt={lastSavedAt}
+                onUpdateDay={handleUpdateDay}
+                onApplyDayToWorkweek={handleApplyDayToWorkweek}
+                onUpdateSettings={handleUpdateSettings}
+                onApplyPreset={handleApplyPreset}
+                onExportCsv={handleExportCsv}
+              />
+            )}
+
+            {activeTab === 'brut-net' && <BrutNetCalculator />}
+
+            {(activeTab === 'conges-rtt' || activeTab === 'rtt') && (
+              <CongesRttCalculator focusSection={activeTab === 'rtt' ? 'rtt' : 'cp'} />
+            )}
+
+            {isRuptureRoute && (
+              <RuptureSoldeCalculator initialDepartureType={getDepartureTypeForTab(activeTab)} />
+            )}
+
+            {(activeTab === 'preavis-demission' || activeTab === 'preavis-licenciement') && (
+              <PreavisCalculator
+                initialMotif={activeTab === 'preavis-licenciement' ? 'licenciement' : 'demission'}
+              />
+            )}
+
+            {activeTab === 'chomage-are' && <ChomageAreCalculator />}
+
+            {activeTab === 'salaire-interim' && <InterimSalaryCalculator />}
+
+            {activeTab === 'tjm-freelance' && <TjmFreelanceCalculator />}
+
+            {activeTab === 'centiemes' && <CentiemesConverter />}
+
+            {activeTab === 'durations' && <DurationCalculator />}
+
+            {activeTab === 'jours-ouvres' && <JoursOuvresCalculator />}
+
+            {/* SEO & GEO Editorial Guide, Reference Table & FAQ */}
+            <GuideFaq activeTab={activeTab} onNavigateTab={navigateToTab} />
+          </>
+        )}
+      </main>
+
+      {/* Structured Quiet Footer with crawlable internal links grouped by topic */}
+      <footer className="no-print bg-white border-t border-slate-200/90 mt-14">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6 text-xs text-slate-500">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {FOOTER_GROUPS.map((group) => (
+              <div key={group.heading} className="space-y-2.5">
+                <p className="font-semibold text-slate-900">{group.heading}</p>
+                <ul className="space-y-1.5">
+                  {group.keys.map((key) => (
+                    <li key={key}>
+                      <a
+                        href={ROUTE_SEO[key].path}
+                        onClick={navigateToTab(key, true)}
+                        className={`transition-colors hover:text-[#002395] ${
+                          activeTab === key ? 'text-[#002395] font-semibold' : ''
+                        }`}
+                      >
+                        {ROUTE_SEO[key].navLabel}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-slate-100">
+            <div className="flex items-center gap-2.5">
+              <span className="inline-flex h-2.5 w-4 overflow-hidden rounded-[2px] border border-slate-200 shrink-0" aria-hidden="true">
+                <span className="w-1/3 h-full bg-[#002395]" />
+                <span className="w-1/3 h-full bg-white" />
+                <span className="w-1/3 h-full bg-[#ED2939]" />
+              </span>
+              <p>© {new Date().getFullYear()} ChronoPaie · Calculs exécutés localement dans votre navigateur.</p>
+            </div>
+            <nav aria-label="Liens légaux et méthodologie" className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+              <a
+                href="/a-propos"
+                onClick={navigateToTab('a-propos', true)}
+                className={`transition-colors hover:text-[#002395] whitespace-nowrap ${
+                  activeTab === 'a-propos' ? 'text-[#002395] font-semibold' : 'text-slate-600'
+                }`}
+              >
+                À propos &amp; Méthodologie
+              </a>
+              <a
+                href="/mentions-legales"
+                onClick={navigateToTab('mentions-legales', true)}
+                className={`transition-colors hover:text-[#002395] whitespace-nowrap ${
+                  activeTab === 'mentions-legales' ? 'text-[#002395] font-semibold' : 'text-slate-600'
+                }`}
+              >
+                Mentions légales
+              </a>
+              <a
+                href="/politique-confidentialite"
+                onClick={navigateToTab('politique-confidentialite', true)}
+                className={`transition-colors hover:text-[#002395] whitespace-nowrap ${
+                  activeTab === 'politique-confidentialite' ? 'text-[#002395] font-semibold' : 'text-slate-600'
+                }`}
+              >
+                Confidentialité (RGPD)
+              </a>
+              {!isTrustTab(activeTab) && (
+                <a
+                  href="#guide"
+                  className="font-medium text-slate-600 hover:text-[#002395] transition-colors whitespace-nowrap"
+                >
+                  Guide &amp; Barèmes 2026
+                </a>
+              )}
+            </nav>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+function currentRouteSummary(summary: string): string {
+  return summary;
+}

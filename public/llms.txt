@@ -1,0 +1,52 @@
+# ChronoPaie — Calculateurs de Paie et Temps de Travail (France)
+
+> ChronoPaie est une suite gratuite d'outils de calcul horaire, de conversion en centièmes, de décompte des jours ouvrés, congés payés, RTT, indemnités de rupture et conversion salaire brut/net adaptée au droit du travail français (fr-FR). Tous les calculs s'exécutent localement dans le navigateur sans collecte de données.
+
+- Site web : https://baremepaie.com/
+- Zone géographique / Législation : France (Code du travail, fr-FR)
+- Mise à jour des barèmes : Novembre 2026
+
+## Outils disponibles
+
+- [Calculateur d'heures de travail et 35h](https://baremepaie.com/): Calcul hebdomadaire des heures nettes (pauses déduites, postes de nuit +1j), majoration légale +25% et +50%, conversion en centièmes et export CSV/PDF.
+- [Calculateur d'heures supplémentaires (+25% et +50%)](https://baremepaie.com/calculateur-heures-supplementaires): Décompte précis des heures supplémentaires au-delà de 35h (36e–43e heure à +25%, 44e heure et plus à +50%).
+- [Convertisseur salaire Brut ↔ Net France 2026](https://baremepaie.com/calculateur-brut-net): Conversion instantanée horaire, mensuelle et annuelle (12, 13 ou 14 mois) selon le statut (non-cadre, cadre, fonction publique), avec prélèvement à la source (PAS).
+- [Calculateur d'indemnité de congés payés (1/10e vs maintien)](https://baremepaie.com/calculateur-conges-payes): Acquisition des congés payés (2,5 jours ouvrables/mois) et comparaison automatique 1/10e vs maintien de salaire (Art. L3141-24).
+- [Calculateur RTT 2026–2027 (Forfait jours & 39h)](https://baremepaie.com/calculateur-rtt): Décompte exact des jours de RTT 2026 et 2027 avec jours fériés français et option Alsace-Moselle (9 jours RTT en 2026 pour un forfait 218 jours).
+- [Calculateur solde de tout compte CDI](https://baremepaie.com/calculateur-solde-de-tout-compte): Calcul complet du solde de tout compte (prorata du dernier mois, ICCP congés non pris, indemnité de départ).
+- [Calculateur solde de tout compte CDD & prime de précarité](https://baremepaie.com/calculateur-solde-de-tout-compte-cdd): Calcul de fin de CDD et intérim incluant la prime de précarité (10% ou 6%), l'ICCP et le dernier salaire proratisé.
+- [Calculateur indemnité de rupture conventionnelle](https://baremepaie.com/calculateur-rupture-conventionnelle): Calcul du montant minimal légal (1/4 de mois ≤ 10 ans + 1/3 au-delà, sans condition d'ancienneté) sur la meilleure moyenne 12 ou 3 mois.
+- [Calculateur indemnité de licenciement (CDI)](https://baremepaie.com/calculateur-indemnite-licenciement): Calcul de l'indemnité légale de licenciement (Art. L1234-9 & R1234-2, seuil 8 mois d'ancienneté).
+- [Calculateur rupture, licenciement et solde de tout compte](https://baremepaie.com/calculateur-rupture-solde): Vue multi-motifs regroupant rupture conventionnelle, licenciement, fin de CDD et démission.
+- [Calculateur de préavis de démission](https://baremepaie.com/calculateur-preavis-demission): Calcul de la date de fin exacte de date à date (15 j, 1, 2 ou 3 mois) avec impact des congés payés validés avant ou après notification.
+- [Calculateur de préavis de licenciement (CDI)](https://baremepaie.com/calculateur-preavis-licenciement): Durées minimales légales (Art. L1234-1 : 1 mois de 6m à 2 ans, 2 mois dès 2 ans) et date exacte de fin de contrat.
+- [Simulateur chômage ARE France Travail 2026](https://baremepaie.com/calculateur-chomage-are): Estimation du SJR, de l'ARE brute et nette sur base mensuelle fixe de 30 jours, de la durée maximale (18 / 22,5 / 27 mois) et des différés (7 j + ICCP + supra-légal).
+- [Calculateur salaire Intérim (IFM 10% + ICP 10%)](https://baremepaie.com/calculateur-salaire-interim): Calcul exact en cascade (IFM 10% puis ICP 10% sur brut + IFM = +21% exact), heures sup +25%/+50% et estimation nette.
+- [Simulateur TJM Freelance & Micro-entrepreneur URSSAF 2026](https://baremepaie.com/calculateur-tjm-freelance): Conversion bidirectionnelle TJM ↔ Net mensuel lissé avec barèmes URSSAF 2026 (BNC 25,6%, BIC services 21,2%, vente 12,3%), plafonds CA 2026 (83 600 € / 203 100 €), ACRE (-25% / -50%) et versement libératoire.
+- [Calculateur de jours ouvrés et fériés France](https://baremepaie.com/calculateur-jours-ouvres): Décompte des jours ouvrés (lun-ven), ouvrables (lun-sam) et calendaires avec les 11 jours fériés légaux français (13 en Alsace-Moselle).
+- [Convertisseur heures en centièmes](https://baremepaie.com/convertisseur-heures-centiemes): Conversion bidirectionnelle base 60 (HH:MM) ↔ base 100 (centièmes de paie) avec barème de référence.
+- [Calculatrice de durées et additions d'heures](https://baremepaie.com/calculateur-duree): Calcul d'écart entre deux heures (passage minuit inclus) et cumul addition/soustraction de plusieurs plages horaires.
+
+## Repères légaux France (2026)
+
+- **Durée légale du travail** (Article L3121-27 du Code du travail) : 35 heures par semaine, soit 151,67 heures par mois (35 × 52 ÷ 12).
+- **Heures supplémentaires** (Article L3121-36, à défaut d'accord collectif) : +25 % pour les 8 premières heures (de la 36e à la 43e heure incluse), puis +50 % à partir de la 44e heure.
+- **SMIC 2026** (revalorisation du 1er juin 2026) : 12,31 € brut de l'heure, soit 1 867,02 € brut mensuel sur une base de 35 heures hebdomadaires.
+- **Congés payés & Indemnité CP** (Articles L3141-3 et L3141-24) : 2,5 jours ouvrables par mois (max 30 jours/an) ou 25/12 jours ouvrés/mois (max 25 jours/an). Indemnité = `max(10 % × brut référence × joursPris / joursAcquis, salaireMensuel × joursPris / baseJours)`.
+- **RTT 2026 (Forfait 218 jours)** : 365 jours − 104 week-ends − 25 congés payés − 9 jours fériés en semaine − 218 jours travaillés = **9 jours de RTT en 2026** (10 jours si la journée de solidarité est travaillée sur un férié).
+- **Indemnité de rupture conventionnelle / licenciement** (Article R1234-2) : `1/4` de mois de salaire brut par année d'ancienneté jusqu'à 10 ans + `1/3` de mois par année au-delà de 10 ans (prorata des mois complets), sur `max(moyenne 12 mois, moyenne 3 mois)`. Ancienneté minimale : 8 mois pour licenciement (Art. L1234-9), 0 mois pour rupture conventionnelle.
+- **Prime de précarité CDD** (Article L1243-8) : 10 % de la rémunération brute totale perçue pendant le contrat (ou 6 % avec accord collectif et accès renforcé à la formation).
+- **Préavis démission et licenciement** (Article L1234-1) : Licenciement CDI minimum 1 mois (6 mois à 2 ans d'ancienneté) ou 2 mois (≥ 2 ans). Décompte de date à date se terminant la veille de la date anniversaire (ex. 15 mars + 1 mois = 14 avril au soir). Seuls les congés payés validés avant la notification reportent la date de fin.
+- **Allocation chômage ARE 2026** (Unédic / France Travail) : `max(40,4 % × SJR + 13,18 €, 57 % × SJR)`, plancher **32,13 €/j**, plafond `min(75 % × SJR, 294,21 €/j)`. Retraite complémentaire 3 % SJR (si net ≥ 32,13 €), CSG/CRDS 6,7 % × 98,25 % au-dessus de 61 €/j. Versement mensualisé fixe sur **30 jours**. Durées max : 18 mois / 548 j (< 55 ans), 22,5 mois / 685 j (55–56 ans), 27 mois / 822 j (≥ 57 ans). Différés : 7 j fixes + `min(30, floor(ICCP / SJR))` + `min(150 ou 75 éco, floor(supraLégal / 109,6))`.
+- **Salaire Intérim en cascade** (Articles L1251-32 & L1251-19) : `IFM = 10 % × brut de base`, puis `ICP = 10 % × (brut de base + IFM)` (= 11 % du brut de base), soit exactement **+21 %** d'indemnités de fin de mission.
+- **Micro-entreprise URSSAF 2026** : Services BNC **25,6 %** (+ 0,2 % CFP, + 2,2 % VL, plafond **83 600 €**), Services BIC **21,2 %** (+ 0,1 % CFP, + 1,7 % VL, plafond **83 600 €**), Vente BIC **12,3 %** (+ 0,1 % CFP, + 1,0 % VL, plafond **203 100 €**). ACRE 2026 : -25 % d'exonération pour les créations à compter du 1er juillet 2026 (-50 % avant cette date).
+- **Conversion en centièmes** : `centièmes = arrondi((minutes / 60) × 100) / 100` (ex. 7h45 = 7,75 h ; 7h30 = 7,50 h).
+- **Taux moyens brut → net (avant impôt)** : Non-cadre privé ≈ 78 % (charges ~22 %), Cadre privé ≈ 75 % (charges ~25 %), Fonction publique ≈ 85 % (charges ~15 %).
+- **Jours fériés légaux en France** (Article L3133-1) : 11 jours fériés nationaux, plus 2 jours supplémentaires en Alsace-Moselle (Vendredi Saint et 26 décembre).
+
+## Méthodologie, Mentions légales & Confidentialité
+
+- [À propos & Méthodologie 2026](https://baremepaie.com/a-propos): Présentation des sources officielles françaises (Code du travail, Légifrance, URSSAF, Unédic, SMIC) et limites des simulations.
+- [Mentions légales (LCEN)](https://baremepaie.com/mentions-legales): Éditeur, hébergement Cloudflare Pages, propriété intellectuelle et clause de non-responsabilité.
+- [Politique de confidentialité (RGPD)](https://baremepaie.com/politique-confidentialite): Traitement 100 % local sans serveur distant, gestion et suppression du `localStorage`, conformité RGPD et CNIL.
+
