@@ -109,6 +109,48 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://baremepaie.com/guides</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://baremepaie.com/guides/salaire-brut-net-2026-grille-complete</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://baremepaie.com/guides/indemnite-rupture-conventionnelle-calcul-2026</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://baremepaie.com/guides/chomage-are-2026-calcul-sjr-differes</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://baremepaie.com/guides/jours-rtt-2026-2027-forfait-jours-218</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://baremepaie.com/guides/salaire-interim-ifm-icp-pourquoi-21-pourcent</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://baremepaie.com/guides/tjm-freelance-micro-entreprise-urssaf-2026</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://baremepaie.com/a-propos</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>yearly</changefreq>

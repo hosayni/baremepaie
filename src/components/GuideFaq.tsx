@@ -1,5 +1,6 @@
 import { MouseEvent, useEffect, useState } from 'react';
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, BookOpen, ChevronDown } from 'lucide-react';
+import { getGuidesForCalculator } from '../data/guidesData';
 import { ActiveTab, ROUTE_SEO, RouteFaqItem } from '../utils/seoRoutes';
 
 export const GENERAL_FAQ_ITEMS: RouteFaqItem[] = [
@@ -111,13 +112,16 @@ const REFERENCE_ROWS = [
 export function GuideFaq({
   activeTab,
   onNavigateTab,
+  onOpenGuide,
 }: {
   activeTab: ActiveTab;
   onNavigateTab: (tab: ActiveTab, scrollTop?: boolean) => (e?: MouseEvent) => void;
+  onOpenGuide: (slug: string | null, scrollTop?: boolean) => (e?: MouseEvent) => void;
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const currentRoute = ROUTE_SEO[activeTab];
   const combinedFaqs = [...currentRoute.routeFaqs, ...GENERAL_FAQ_ITEMS];
+  const matchingGuides = getGuidesForCalculator(activeTab);
 
   useEffect(() => {
     setOpenIndex(0);
@@ -150,6 +154,32 @@ export function GuideFaq({
               </a>
             );
           })}
+        </div>
+
+        <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            <span className="inline-flex items-center gap-1.5 font-medium text-slate-500">
+              <BookOpen className="w-3.5 h-3.5 text-[#002395]" aria-hidden="true" />
+              <span>Dossiers 2026 :</span>
+            </span>
+            {matchingGuides.map((guide) => (
+              <a
+                key={guide.slug}
+                href={`/guides/${guide.slug}`}
+                onClick={onOpenGuide(guide.slug, true)}
+                className="font-medium text-slate-700 hover:text-[#002395] hover:underline transition-colors"
+              >
+                {guide.title.split(':')[0].trim()}
+              </a>
+            ))}
+          </div>
+          <a
+            href="/guides"
+            onClick={onOpenGuide(null, true)}
+            className="font-semibold text-[#002395] hover:underline whitespace-nowrap"
+          >
+            Tous les guides →
+          </a>
         </div>
       </div>
 

@@ -19,6 +19,7 @@ export type ActiveTab =
   | 'centiemes'
   | 'durations'
   | 'jours-ouvres'
+  | 'guides'
   | TrustTab;
 
 export function isTrustTab(tab: ActiveTab): tab is TrustTab {
@@ -522,6 +523,24 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     routeFaqs: [],
     relatedTabs: ['preavis-demission', 'rtt', 'tjm-freelance', 'conges-rtt'],
   },
+  guides: {
+    tab: 'guides',
+    path: '/guides',
+    navLabel: 'Guides',
+    title: 'Guides pratiques Paie & Droit du travail 2026 (France) – BarèmePaie',
+    description:
+      'Dossiers pratiques 2026 vérifiés : grille salaire brut/net, calcul rupture conventionnelle, chômage ARE 30 jours, RTT 2026–2027, intérim +21 % et TJM URSSAF.',
+    h1: 'Guides pratiques & Barèmes Paie France 2026',
+    subtitleParts: [
+      'Dossiers chiffrés Code du travail & URSSAF',
+      'Barèmes officiels 2026 vérifiés',
+      'Exemples & simulateurs gratuits',
+    ],
+    geoSummary:
+      'Les guides pratiques BarèmePaie expliquent pas à pas les règles de paie françaises 2026 (SMIC, brut/net, rupture conventionnelle, chômage ARE, RTT, intérim +21 % et micro-entreprise URSSAF) avec tableaux de référence et exemples chiffrés.',
+    routeFaqs: [],
+    relatedTabs: ['brut-net', 'rupture-conventionnelle', 'chomage-are', 'tjm-freelance'],
+  },
   'a-propos': {
     tab: 'a-propos',
     path: '/a-propos',
@@ -600,5 +619,21 @@ export function resolveTabFromPath(pathname: string): ActiveTab {
   if (normalized === '/a-propos') return 'a-propos';
   if (normalized === '/mentions-legales') return 'mentions-legales';
   if (normalized === '/politique-confidentialite') return 'politique-confidentialite';
+  if (normalized === '/guides' || normalized.startsWith('/guides/')) return 'guides';
   return 'week';
+}
+
+export function resolveRouteFromPath(pathname: string): {
+  tab: ActiveTab;
+  guideSlug: string | null;
+} {
+  const normalized = pathname.replace(/\/+$/, '') || '/';
+  if (normalized === '/guides') {
+    return { tab: 'guides', guideSlug: null };
+  }
+  if (normalized.startsWith('/guides/')) {
+    const slug = decodeURIComponent(normalized.slice('/guides/'.length));
+    return { tab: 'guides', guideSlug: slug || null };
+  }
+  return { tab: resolveTabFromPath(normalized), guideSlug: null };
 }

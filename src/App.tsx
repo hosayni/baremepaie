@@ -6,6 +6,7 @@ import { ChomageAreCalculator } from './components/ChomageAreCalculator';
 import { CongesRttCalculator } from './components/CongesRttCalculator';
 import { DurationCalculator } from './components/DurationCalculator';
 import { GuideFaq } from './components/GuideFaq';
+import { GuidesHub } from './components/GuidesHub';
 import { InterimSalaryCalculator } from './components/InterimSalaryCalculator';
 import { JoursOuvresCalculator } from './components/JoursOuvresCalculator';
 import { PreavisCalculator } from './components/PreavisCalculator';
@@ -13,11 +14,12 @@ import { DepartureType, RuptureSoldeCalculator } from './components/RuptureSolde
 import { TjmFreelanceCalculator } from './components/TjmFreelanceCalculator';
 import { TrustPages } from './components/TrustPages';
 import { WorkWeekCalculator } from './components/WorkWeekCalculator';
+import { getGuideBySlug } from './data/guidesData';
 import {
   ActiveTab,
   ROUTE_SEO,
   isTrustTab,
-  resolveTabFromPath,
+  resolveRouteFromPath,
 } from './utils/seoRoutes';
 import {
   DEFAULT_SETTINGS,
@@ -67,7 +69,7 @@ const PRIMARY_DESKTOP_TABS: ActiveTab[] = [
   'brut-net',
   'conges-rtt',
   'rupture-solde',
-  'jours-ouvres',
+  'guides',
 ];
 
 const MORE_DESKTOP_GROUPS: Array<{
@@ -138,6 +140,11 @@ const MORE_DESKTOP_GROUPS: Array<{
         desc: 'Majoration au-delà de 35h',
       },
       {
+        key: 'jours-ouvres',
+        label: 'Jours ouvrés & fériés',
+        desc: '11 fériés France & Alsace-Moselle',
+      },
+      {
         key: 'centiemes',
         label: 'Centièmes d’heure',
         desc: 'Base 60 ↔ Base 100 paie',
@@ -193,6 +200,7 @@ const MOBILE_QUICK_TABS: Array<{ key: ActiveTab; label: string }> = [
   { key: 'preavis-demission', label: 'Préavis' },
   { key: 'salaire-interim', label: 'Intérim +21%' },
   { key: 'tjm-freelance', label: 'TJM Freelance' },
+  { key: 'guides', label: 'Guides 2026' },
 ];
 
 const FOOTER_GROUPS: Array<{ heading: string; keys: ActiveTab[] }> = [
@@ -227,9 +235,9 @@ function getDepartureTypeForTab(tab: ActiveTab): DepartureType | undefined {
 
 export default function App() {
   const initial = useMemo(() => loadInitialState(), []);
-  const [activeTab, setActiveTab] = useState<ActiveTab>(() =>
-    resolveTabFromPath(window.location.pathname),
-  );
+  const initialRoute = useMemo(() => resolveRouteFromPath(window.location.pathname), []);
+  const [activeTab, setActiveTab] = useState<ActiveTab>(initialRoute.tab);
+  const [guideSlug, setGuideSlug] = useState<string | null>(initialRoute.guideSlug);
   const [days, setDays] = useState<DayEntry[]>(initial.days);
   const [settings, setSettings] = useState<WeekSettings>(initial.settings);
   const [lastSavedAt, setLastSavedAt] = useState<string | null>(null);
@@ -238,12 +246,18 @@ export default function App() {
 
   const totals = useMemo(() => calculateWeekTotals(days, settings), [days, settings]);
   const currentSeo = ROUTE_SEO[activeTab];
+  const currentArticle = useMemo(
+    () => (activeTab === 'guides' ? getGuideBySlug(guideSlug) : undefined),
+    [activeTab, guideSlug],
+  );
   const isMoreTabActive = ALL_MORE_KEYS.has(activeTab);
 
   // Sync browser back/forward navigation
   useEffect(() => {
     const onPopState = () => {
-      setActiveTab(resolveTabFromPath(window.location.pathname));
+      const next = resolveRouteFromPath(window.location.pathname);
+      setActiveTab(next.tab);
+      setGuideSlug(next.guideSlug);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -270,17 +284,22 @@ export default function App() {
     };
   }, [moreOpen]);
 
-  // Update title, meta tags, hreflang, canonical, and per-route JSON-LD (SEO + GEO)
+  // Update title, meta tags, hreflang, canonical, and per-route JSON-LD (SEO + GEO + Article)
   useEffect(() => {
-    document.title = currentSeo.title;
-    setMetaContent('meta[name="description"]', currentSeo.description);
-    setMetaContent('meta[property="og:title"]', currentSeo.title);
-    setMetaContent('meta[property="og:description"]', currentSeo.description);
-    setMetaContent('meta[name="twitter:title"]', currentSeo.title);
-    setMetaContent('meta[name="twitter:description"]', currentSeo.description);
-
-    const canonicalUrl = `${window.location.origin}${currentSeo.path}`;
+    const pageTitle = currentArticle ? currentArticle.metaTitle : currentSeo.title;
+    const pageDescription = currentArticle ? currentArticle.metaDescription : currentSeo.description;
+    const pagePath = currentArticle ? `/guides/${currentArticle.slug}` : currentSeo.path;
+    const canonicalUrl = `${window.location.origin}${pagePath}`;
     const ogImageUrl = `${window.location.origin}/og-image.jpg`;
+
+    document.title = pageTitle;
+    setMetaContent('meta[name="description"]', pageDescription);
+    setMetaContent('meta[property="og:type"]', currentArticle ? 'article' : 'website');
+    setMetaContent('meta[property="og:title"]', pageTitle);
+    setMetaContent('meta[property="og:description"]', pageDescription);
+    setMetaContent('meta[name="twitter:title"]', pageTitle);
+    setMetaContent('meta[name="twitter:description"]', pageDescription);
+
     setLinkHref('link[rel="canonical"]', canonicalUrl);
     setLinkHref('link[rel="alternate"][hreflang="fr-FR"]', canonicalUrl);
     setLinkHref('link[rel="alternate"][hreflang="x-default"]', canonicalUrl);
@@ -311,7 +330,23 @@ export default function App() {
         item: `${window.location.origin}/`,
       },
     ];
-    if (currentSeo.path !== '/') {
+
+    if (currentArticle) {
+      breadcrumbItems.push(
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Guides pratiques',
+          item: `${window.location.origin}/guides`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: currentArticle.title,
+          item: canonicalUrl,
+        },
+      );
+    } else if (currentSeo.path !== '/') {
       breadcrumbItems.push({
         '@type': 'ListItem',
         position: 2,
@@ -320,40 +355,75 @@ export default function App() {
       });
     }
 
+    const primaryNode: Record<string, unknown> = currentArticle
+      ? {
+          '@type': 'Article',
+          headline: currentArticle.title,
+          description: currentArticle.metaDescription,
+          url: canonicalUrl,
+          mainEntityOfPage: canonicalUrl,
+          image: ogImageUrl,
+          inLanguage: 'fr-FR',
+          datePublished: currentArticle.publishedAt,
+          dateModified: currentArticle.updatedAt,
+          articleSection: currentArticle.category,
+          author: {
+            '@type': 'Organization',
+            name: 'BarèmePaie',
+            url: `${window.location.origin}/a-propos`,
+          },
+          publisher: {
+            '@type': 'Organization',
+            name: 'BarèmePaie',
+            url: `${window.location.origin}/`,
+            logo: {
+              '@type': 'ImageObject',
+              url: `${window.location.origin}/favicon.svg`,
+            },
+          },
+        }
+      : {
+          '@type':
+            currentSeo.tab === 'a-propos'
+              ? 'AboutPage'
+              : currentSeo.tab === 'guides'
+                ? 'CollectionPage'
+                : 'WebPage',
+          name: currentSeo.title,
+          description: currentSeo.description,
+          url: canonicalUrl,
+          inLanguage: 'fr-FR',
+          dateModified: '2026-11-26',
+          isPartOf: {
+            '@type': 'WebSite',
+            name: 'BarèmePaie',
+            url: `${window.location.origin}/`,
+          },
+          publisher: {
+            '@type': 'Organization',
+            name: 'BarèmePaie',
+            url: `${window.location.origin}/`,
+          },
+          about: {
+            '@type': 'Thing',
+            name: currentSeo.h1,
+            description: currentRouteSummary(currentSeo.geoSummary),
+          },
+        };
+
     const graph: Array<Record<string, unknown>> = [
-      {
-        '@type': currentSeo.tab === 'a-propos' ? 'AboutPage' : 'WebPage',
-        name: currentSeo.title,
-        description: currentSeo.description,
-        url: canonicalUrl,
-        inLanguage: 'fr-FR',
-        dateModified: '2026-11-26',
-        isPartOf: {
-          '@type': 'WebSite',
-          name: 'BarèmePaie',
-          url: `${window.location.origin}/`,
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: 'BarèmePaie',
-          url: `${window.location.origin}/`,
-        },
-        about: {
-          '@type': 'Thing',
-          name: currentSeo.h1,
-          description: currentRouteSummary(currentSeo.geoSummary),
-        },
-      },
+      primaryNode,
       {
         '@type': 'BreadcrumbList',
         itemListElement: breadcrumbItems,
       },
     ];
 
-    if (currentSeo.routeFaqs.length > 0) {
+    const faqsForSchema = currentArticle ? currentArticle.faqs : currentSeo.routeFaqs;
+    if (faqsForSchema.length > 0) {
       graph.push({
         '@type': 'FAQPage',
-        mainEntity: currentSeo.routeFaqs.map((faq) => ({
+        mainEntity: faqsForSchema.map((faq) => ({
           '@type': 'Question',
           name: faq.question,
           acceptedAnswer: {
@@ -368,7 +438,7 @@ export default function App() {
       '@context': 'https://schema.org',
       '@graph': graph,
     });
-  }, [currentSeo]);
+  }, [currentSeo, currentArticle]);
 
   useEffect(() => {
     try {
@@ -389,6 +459,21 @@ export default function App() {
       window.history.pushState({}, '', targetPath);
     }
     setActiveTab(tab);
+    setGuideSlug(null);
+    setMoreOpen(false);
+    if (scrollTop) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const openGuide = (slug: string | null, scrollTop = true) => (e?: MouseEvent) => {
+    if (e) e.preventDefault();
+    const targetPath = slug ? `/guides/${slug}` : '/guides';
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({}, '', targetPath);
+    }
+    setActiveTab('guides');
+    setGuideSlug(slug);
     setMoreOpen(false);
     if (scrollTop) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -608,7 +693,9 @@ export default function App() {
               <p className="text-xs font-semibold text-[#002395]">
                 BarèmePaie · Simulation France (Barèmes 2026)
               </p>
-              <h2 className="text-xl font-bold text-slate-900 mt-0.5">{currentSeo.h1}</h2>
+              <h2 className="text-xl font-bold text-slate-900 mt-0.5">
+                {currentArticle ? currentArticle.title : currentSeo.h1}
+              </h2>
             </div>
             <div className="text-right text-xs text-slate-500">
               <p>
@@ -628,19 +715,29 @@ export default function App() {
         <div className="no-print flex flex-col gap-4">
           <div className="space-y-1.5 max-w-3xl">
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 [text-wrap:balance]">
-              {currentSeo.h1}
+              {currentArticle ? currentArticle.title : currentSeo.h1}
             </h1>
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-slate-500">
-              <span>{currentSeo.subtitleParts[0]}</span>
-              <span aria-hidden="true" className="text-[#002395] font-bold">·</span>
-              <span>{currentSeo.subtitleParts[1]}</span>
-              <span aria-hidden="true" className="text-[#ED2939] font-bold">·</span>
-              <span>{currentSeo.subtitleParts[2]}</span>
-            </div>
+            {currentArticle ? (
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-slate-500">
+                <span>{currentArticle.category}</span>
+                <span aria-hidden="true" className="text-[#002395] font-bold">·</span>
+                <span>Barèmes officiels France 2026</span>
+                <span aria-hidden="true" className="text-[#ED2939] font-bold">·</span>
+                <span>{currentArticle.readingTimeMin} min de lecture</span>
+              </div>
+            ) : (
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-slate-500">
+                <span>{currentSeo.subtitleParts[0]}</span>
+                <span aria-hidden="true" className="text-[#002395] font-bold">·</span>
+                <span>{currentSeo.subtitleParts[1]}</span>
+                <span aria-hidden="true" className="text-[#ED2939] font-bold">·</span>
+                <span>{currentSeo.subtitleParts[2]}</span>
+              </div>
+            )}
           </div>
 
           {/* Compact Mobile/Tablet Switcher: Full 18-tool selector + single-row quick rail */}
-          {!isTrustTab(activeTab) && (
+          {!isTrustTab(activeTab) && activeTab !== 'guides' && (
             <div className="lg:hidden space-y-2.5">
             <div className="flex items-center gap-2">
               <label htmlFor="mobile-tool-select" className="sr-only">
@@ -690,9 +787,15 @@ export default function App() {
           )}
         </div>
 
-        {/* Active View: Trust/Legal Page or Calculator + Editorial Guide */}
+        {/* Active View: Trust/Legal Page, Guides Editorial Hub, or Calculator + Editorial Guide */}
         {isTrustTab(activeTab) ? (
           <TrustPages activePage={activeTab} onNavigateTab={navigateToTab} />
+        ) : activeTab === 'guides' ? (
+          <GuidesHub
+            guideSlug={guideSlug}
+            onOpenGuide={openGuide}
+            onNavigateTab={navigateToTab}
+          />
         ) : (
           <>
             {(activeTab === 'week' || activeTab === 'heures-sup') && (
@@ -738,7 +841,11 @@ export default function App() {
             {activeTab === 'jours-ouvres' && <JoursOuvresCalculator />}
 
             {/* SEO & GEO Editorial Guide, Reference Table & FAQ */}
-            <GuideFaq activeTab={activeTab} onNavigateTab={navigateToTab} />
+            <GuideFaq
+              activeTab={activeTab}
+              onNavigateTab={navigateToTab}
+              onOpenGuide={openGuide}
+            />
           </>
         )}
       </main>
@@ -780,6 +887,15 @@ export default function App() {
             </div>
             <nav aria-label="Liens légaux et méthodologie" className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
               <a
+                href="/guides"
+                onClick={openGuide(null, true)}
+                className={`transition-colors hover:text-[#002395] whitespace-nowrap ${
+                  activeTab === 'guides' ? 'text-[#002395] font-semibold' : 'text-slate-600'
+                }`}
+              >
+                Guides pratiques 2026
+              </a>
+              <a
                 href="/a-propos"
                 onClick={navigateToTab('a-propos', true)}
                 className={`transition-colors hover:text-[#002395] whitespace-nowrap ${
@@ -806,12 +922,12 @@ export default function App() {
               >
                 Confidentialité (RGPD)
               </a>
-              {!isTrustTab(activeTab) && (
+              {!isTrustTab(activeTab) && activeTab !== 'guides' && (
                 <a
                   href="#guide"
                   className="font-medium text-slate-600 hover:text-[#002395] transition-colors whitespace-nowrap"
                 >
-                  Guide &amp; Barèmes 2026
+                  Barèmes 2026
                 </a>
               )}
             </nav>
