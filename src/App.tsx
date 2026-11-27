@@ -378,7 +378,9 @@ export default function App() {
             url: `${window.location.origin}/`,
             logo: {
               '@type': 'ImageObject',
-              url: `${window.location.origin}/favicon.svg`,
+              url: `${window.location.origin}/logo.png`,
+              width: 512,
+              height: 512,
             },
           },
         }
@@ -586,19 +588,18 @@ export default function App() {
               onClick={navigateToTab('week', true)}
               className="group inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 font-display focus:outline-none focus-visible:ring-2 focus-visible:ring-[#002395] rounded-md"
             >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
-                className="shrink-0 transition-transform duration-150 group-hover:scale-105"
-              >
-                <rect width="24" height="24" rx="6" fill="#002395" />
-                <circle cx="12" cy="12" r="6.5" stroke="#FFFFFF" strokeWidth="1.75" />
-                <path d="M12 8.5V12L14.5 13.5" stroke="#FFFFFF" strokeWidth="1.75" strokeLinecap="round" />
-                <circle cx="19" cy="5" r="2.2" fill="#ED2939" />
-              </svg>
+              <picture className="shrink-0">
+                <source srcSet="/logo.webp" type="image/webp" />
+                <img
+                  src="/logo-128.png"
+                  alt="Logo BarèmePaie"
+                  width={28}
+                  height={28}
+                  decoding="async"
+                  fetchPriority="high"
+                  className="h-7 w-7 object-contain transition-transform duration-150 group-hover:scale-105"
+                />
+              </picture>
               <span className="group-hover:text-[#002395] transition-colors">BarèmePaie</span>
             </a>
 
@@ -878,11 +879,19 @@ export default function App() {
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-slate-100">
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-2.5 w-4 overflow-hidden rounded-[2px] border border-slate-200 shrink-0" aria-hidden="true">
-                <span className="w-1/3 h-full bg-[#002395]" />
-                <span className="w-1/3 h-full bg-white" />
-                <span className="w-1/3 h-full bg-[#ED2939]" />
-              </span>
+              <picture className="shrink-0">
+                <source srcSet="/logo.webp" type="image/webp" />
+                <img
+                  src="/logo-128.png"
+                  alt=""
+                  aria-hidden="true"
+                  width={20}
+                  height={20}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-5 w-5 object-contain"
+                />
+              </picture>
               <p>© {new Date().getFullYear()} BarèmePaie · Calculs exécutés localement dans votre navigateur.</p>
             </div>
             <nav aria-label="Liens légaux et méthodologie" className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
