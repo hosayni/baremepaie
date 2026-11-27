@@ -307,7 +307,7 @@ export default function App() {
       {
         '@type': 'ListItem',
         position: 1,
-        name: 'ChronoPaie',
+        name: 'BarèmePaie',
         item: `${window.location.origin}/`,
       },
     ];
@@ -330,12 +330,12 @@ export default function App() {
         dateModified: '2026-11-26',
         isPartOf: {
           '@type': 'WebSite',
-          name: 'ChronoPaie',
+          name: 'BarèmePaie',
           url: `${window.location.origin}/`,
         },
         publisher: {
           '@type': 'Organization',
-          name: 'ChronoPaie',
+          name: 'BarèmePaie',
           url: `${window.location.origin}/`,
         },
         about: {
@@ -470,7 +470,7 @@ export default function App() {
       .toLowerCase()
       .replace(/[^a-z0-9]+/gi, '-')
       .replace(/^-|-$/g, '');
-    link.download = `chronopaie-${slug || 'semaine'}.csv`;
+    link.download = `baremepaie-${slug || 'semaine'}.csv`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -514,7 +514,7 @@ export default function App() {
                 <path d="M12 8.5V12L14.5 13.5" stroke="#FFFFFF" strokeWidth="1.75" strokeLinecap="round" />
                 <circle cx="19" cy="5" r="2.2" fill="#ED2939" />
               </svg>
-              <span className="group-hover:text-[#002395] transition-colors">ChronoPaie</span>
+              <span className="group-hover:text-[#002395] transition-colors">BarèmePaie</span>
             </a>
 
             <nav aria-label="Navigation principale" className="hidden lg:flex items-center h-full gap-6 text-sm font-medium text-slate-600">
@@ -606,7 +606,7 @@ export default function App() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-xs font-semibold text-[#002395]">
-                ChronoPaie · Simulation France (Barèmes 2026)
+                BarèmePaie · Simulation France (Barèmes 2026)
               </p>
               <h2 className="text-xl font-bold text-slate-900 mt-0.5">{currentSeo.h1}</h2>
             </div>
@@ -776,7 +776,7 @@ export default function App() {
                 <span className="w-1/3 h-full bg-white" />
                 <span className="w-1/3 h-full bg-[#ED2939]" />
               </span>
-              <p>© {new Date().getFullYear()} ChronoPaie · Calculs exécutés localement dans votre navigateur.</p>
+              <p>© {new Date().getFullYear()} BarèmePaie · Calculs exécutés localement dans votre navigateur.</p>
             </div>
             <nav aria-label="Liens légaux et méthodologie" className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
               <a

@@ -52,7 +52,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'week',
     path: '/',
     navLabel: 'Heures 35h',
-    title: "ChronoPaie – Calculateur d'heures de travail et 35h (France)",
+    title: "BarèmePaie – Calculateur d'heures de travail et 35h (France)",
     description:
       'Calculez vos heures de travail (35h, heures sup +25%/+50%), convertissez en centièmes et exportez votre feuille en CSV.',
     h1: "Calculateur d'heures de travail et centièmes",
@@ -76,7 +76,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'heures-sup',
     path: '/calculateur-heures-supplementaires',
     navLabel: 'Heures sup',
-    title: 'ChronoPaie – Calculateur d’heures supplémentaires (+25% et +50%) France',
+    title: 'BarèmePaie – Calculateur d’heures supplémentaires (+25% et +50%) France',
     description:
       'Calculez gratuitement vos heures supplémentaires hebdomadaires (+25% de la 36e à la 43e heure, +50% dès la 44e heure) et leur montant brut et net en France.',
     h1: 'Calculateur d’heures supplémentaires (+25% et +50%)',
@@ -100,7 +100,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'brut-net',
     path: '/calculateur-brut-net',
     navLabel: 'Brut ↔ Net',
-    title: 'ChronoPaie – Calculateur salaire Brut en Net 2026 (France)',
+    title: 'BarèmePaie – Calculateur salaire Brut en Net 2026 (France)',
     description:
       'Convertissez instantanément votre salaire brut en net en France (barème 2026, SMIC 1 867,02 €, non-cadre, cadre, fonction publique et impôt PAS).',
     h1: 'Convertisseur salaire Brut ↔ Net (France 2026)',
@@ -124,7 +124,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'conges-rtt',
     path: '/calculateur-conges-payes',
     navLabel: 'Congés & RTT',
-    title: 'ChronoPaie – Calculateur indemnité congés payés (1/10e ou maintien) 2026',
+    title: 'BarèmePaie – Calculateur indemnité congés payés (1/10e ou maintien) 2026',
     description:
       'Simulez vos droits aux congés payés (2,5 jours/mois), comparez l’indemnité au 1/10e et au maintien de salaire (Art. L3141-24) et calculez vos jours RTT 2026–2027.',
     h1: 'Calculateur d’indemnité de congés payés (1/10e vs maintien)',
@@ -153,7 +153,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'rtt',
     path: '/calculateur-rtt',
     navLabel: 'Calculateur RTT',
-    title: 'ChronoPaie – Calculateur RTT 2026 et 2027 (Forfait jours & 39h)',
+    title: 'BarèmePaie – Calculateur RTT 2026 et 2027 (Forfait jours & 39h)',
     description:
       'Calculez le nombre exact de jours RTT en 2026 et 2027 en France (forfait 218 jours, forfait réduit, ou contrat 39h/semaine), avec jours fériés officiels et Alsace-Moselle.',
     h1: 'Calculateur RTT 2026–2027 (Forfait jours et 39h)',
@@ -182,7 +182,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'rupture-solde',
     path: '/calculateur-rupture-solde',
     navLabel: 'Rupture & Solde',
-    title: 'ChronoPaie – Calculateur rupture conventionnelle, licenciement et solde de tout compte',
+    title: 'BarèmePaie – Calculateur rupture conventionnelle, licenciement et solde de tout compte',
     description:
       'Estimez votre indemnité de rupture conventionnelle ou licenciement (barème légal 1/4 et 1/3), la prime de précarité CDD (10%) et votre solde de tout compte complet.',
     h1: 'Calculateur rupture conventionnelle, licenciement et solde de tout compte',
@@ -211,7 +211,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'rupture-conventionnelle',
     path: '/calculateur-rupture-conventionnelle',
     navLabel: 'Rupture conventionnelle',
-    title: 'ChronoPaie – Calculateur indemnité rupture conventionnelle 2026 (France)',
+    title: 'BarèmePaie – Calculateur indemnité rupture conventionnelle 2026 (France)',
     description:
       'Calculez instantanément votre indemnité spécifique de rupture conventionnelle selon le barème légal français (1/4 et 1/3 par année d’ancienneté, moyenne 12 ou 3 mois) + solde de tout compte.',
     h1: 'Calculateur d’indemnité de rupture conventionnelle',
@@ -240,7 +240,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'licenciement',
     path: '/calculateur-indemnite-licenciement',
     navLabel: 'Licenciement (CDI)',
-    title: 'ChronoPaie – Calculateur indemnité de licenciement 2026 (Barème légal)',
+    title: 'BarèmePaie – Calculateur indemnité de licenciement 2026 (Barème légal)',
     description:
       'Simulez votre indemnité légale de licenciement en CDI (Art. R1234-2 : 1/4 mois jusqu’à 10 ans, 1/3 mois au-delà, seuil 8 mois d’ancienneté) et votre solde de tout compte.',
     h1: 'Calculateur d’indemnité légale de licenciement (CDI)',
@@ -269,7 +269,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'solde-tout-compte',
     path: '/calculateur-solde-de-tout-compte',
     navLabel: 'Solde tout compte',
-    title: 'ChronoPaie – Calculateur solde de tout compte CDI et CDD (2026)',
+    title: 'BarèmePaie – Calculateur solde de tout compte CDI et CDD (2026)',
     description:
       'Calculez gratuitement votre solde de tout compte complet : prorata du dernier salaire, indemnité compensatrice de congés payés (ICCP) et indemnité de rupture ou précarité.',
     h1: 'Calculateur de solde de tout compte (CDI & Fin de contrat)',
@@ -298,7 +298,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'solde-cdd',
     path: '/calculateur-solde-de-tout-compte-cdd',
     navLabel: 'Solde tout compte CDD',
-    title: 'ChronoPaie – Calculateur solde de tout compte CDD et prime de précarité (10%)',
+    title: 'BarèmePaie – Calculateur solde de tout compte CDD et prime de précarité (10%)',
     description:
       'Calculez votre solde de tout compte en fin de CDD ou intérim : prime de précarité (10% ou 6%), indemnité compensatrice de congés payés (ICCP) et prorata du dernier mois.',
     h1: 'Calculateur solde de tout compte CDD et prime de précarité',
@@ -327,7 +327,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'preavis-demission',
     path: '/calculateur-preavis-demission',
     navLabel: 'Préavis démission',
-    title: 'ChronoPaie – Calculateur préavis de démission (Date de fin exacte)',
+    title: 'BarèmePaie – Calculateur préavis de démission (Date de fin exacte)',
     description:
       'Calculez la date de fin exacte de votre préavis de démission en France (1, 2 ou 3 mois de date à date), avec impact des congés payés posés avant ou après notification.',
     h1: 'Calculateur de date de fin de préavis de démission',
@@ -356,7 +356,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'preavis-licenciement',
     path: '/calculateur-preavis-licenciement',
     navLabel: 'Préavis licenciement',
-    title: 'ChronoPaie – Calculateur préavis de licenciement CDI (Art. L1234-1)',
+    title: 'BarèmePaie – Calculateur préavis de licenciement CDI (Art. L1234-1)',
     description:
       'Calculez la durée légale (1 mois de 6m à 2 ans, 2 mois dès 2 ans) et la date de fin exacte de votre préavis de licenciement en France, avec report congés payés.',
     h1: 'Calculateur de préavis de licenciement (CDI France)',
@@ -385,7 +385,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'chomage-are',
     path: '/calculateur-chomage-are',
     navLabel: 'Chômage ARE',
-    title: 'ChronoPaie – Simulateur chômage ARE 2026 (France Travail & Différés)',
+    title: 'BarèmePaie – Simulateur chômage ARE 2026 (France Travail & Différés)',
     description:
       'Calculez votre allocation chômage ARE 2026 (France Travail / Unédic) : SJR, montant brut et net sur 30 jours, durée (18 / 22,5 / 27 mois) et différés ICCP + supra-légal.',
     h1: 'Simulateur allocation chômage ARE (France Travail 2026)',
@@ -414,7 +414,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'salaire-interim',
     path: '/calculateur-salaire-interim',
     navLabel: 'Salaire Intérim',
-    title: 'ChronoPaie – Calculateur salaire Intérim 2026 (IFM 10% + ICP 10% = +21%)',
+    title: 'BarèmePaie – Calculateur salaire Intérim 2026 (IFM 10% + ICP 10% = +21%)',
     description:
       'Calculez votre salaire brut et net en intérim en France : taux horaire, heures sup +25%/+50%, IFM 10% et ICP 10% en cascade (+21% exact) selon le Code du travail.',
     h1: 'Calculateur de salaire Intérim (IFM 10% + ICP 10% en cascade)',
@@ -443,7 +443,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'tjm-freelance',
     path: '/calculateur-tjm-freelance',
     navLabel: 'TJM Freelance',
-    title: 'ChronoPaie – Simulateur TJM Freelance & Micro-entrepreneur (URSSAF 2026)',
+    title: 'BarèmePaie – Simulateur TJM Freelance & Micro-entrepreneur (URSSAF 2026)',
     description:
       'Calculez votre revenu net mensuel à partir de votre TJM (ou le TJM nécessaire) avec les taux URSSAF 2026 (BNC 25,6%, BIC 21,2%, plafond 83 600 €, ACRE 2026 et VL).',
     h1: 'Simulateur TJM Freelance & Micro-entrepreneur (URSSAF 2026)',
@@ -472,7 +472,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'centiemes',
     path: '/convertisseur-heures-centiemes',
     navLabel: 'Centièmes',
-    title: 'ChronoPaie – Convertisseur heures en centièmes (paie France)',
+    title: 'BarèmePaie – Convertisseur heures en centièmes (paie France)',
     description:
       'Convertissez instantanément vos heures et minutes (base 60) en centièmes d’heure (base 100) pour vos fiches de paie françaises.',
     h1: 'Convertisseur heures et minutes en centièmes',
@@ -490,7 +490,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'durations',
     path: '/calculateur-duree',
     navLabel: 'Durées',
-    title: 'ChronoPaie – Calculatrice de durée et addition d’heures',
+    title: 'BarèmePaie – Calculatrice de durée et addition d’heures',
     description:
       'Calculez la durée entre deux heures (avec passage minuit) et additionnez ou soustrayez plusieurs plages horaires.',
     h1: 'Calculatrice de durée entre deux heures',
@@ -508,7 +508,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'jours-ouvres',
     path: '/calculateur-jours-ouvres',
     navLabel: 'Jours ouvrés',
-    title: 'ChronoPaie – Calculateur jours ouvrés et fériés (France 2026–2027)',
+    title: 'BarèmePaie – Calculateur jours ouvrés et fériés (France 2026–2027)',
     description:
       'Calculez le nombre de jours ouvrés, ouvrables et calendaires en France (2026–2027) avec jours fériés officiels et option Alsace-Moselle.',
     h1: 'Calculateur de jours ouvrés et ouvrables',
@@ -526,17 +526,17 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'a-propos',
     path: '/a-propos',
     navLabel: 'À propos & Méthodologie',
-    title: 'À propos de ChronoPaie – Méthodologie & Sources 2026 (France)',
+    title: 'À propos de BarèmePaie – Méthodologie & Sources 2026 (France)',
     description:
-      'Découvrez la méthodologie de ChronoPaie, nos sources officielles françaises 2026 (Code du travail, SMIC, URSSAF, Unédic) et notre engagement 100 % local sans collecte.',
-    h1: 'À propos de ChronoPaie & Méthodologie 2026',
+      'Découvrez la méthodologie de BarèmePaie, nos sources officielles françaises 2026 (Code du travail, SMIC, URSSAF, Unédic) et notre engagement 100 % local sans collecte.',
+    h1: 'À propos de BarèmePaie & Méthodologie 2026',
     subtitleParts: [
       'Sources officielles France 2026',
       'Code du travail · URSSAF · France Travail',
       '100 % local & gratuit',
     ],
     geoSummary:
-      'ChronoPaie est une suite française gratuite de 18 pages de simulation de paie et droit du travail basées sur les barèmes officiels 2026 (Légifrance, URSSAF, Unédic, SMIC 12,31 €/h), exécutées localement dans le navigateur.',
+      'BarèmePaie est une suite française gratuite de 18 pages de simulation de paie et droit du travail basées sur les barèmes officiels 2026 (Légifrance, URSSAF, Unédic, SMIC 12,31 €/h), exécutées localement dans le navigateur.',
     routeFaqs: [],
     relatedTabs: ['week', 'brut-net', 'chomage-are', 'tjm-freelance'],
   },
@@ -544,9 +544,9 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'mentions-legales',
     path: '/mentions-legales',
     navLabel: 'Mentions légales',
-    title: 'Mentions légales – ChronoPaie (LCEN France)',
+    title: 'Mentions légales – BarèmePaie (LCEN France)',
     description:
-      'Mentions légales obligatoires du site ChronoPaie (LCEN) : éditeur, hébergement Cloudflare Pages, propriété intellectuelle et caractère indicatif des simulations.',
+      'Mentions légales obligatoires du site BarèmePaie (LCEN) : éditeur, hébergement Cloudflare Pages, propriété intellectuelle et caractère indicatif des simulations.',
     h1: 'Mentions légales',
     subtitleParts: [
       'Loi LCEN (France)',
@@ -554,7 +554,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
       'Simulations à titre indicatif',
     ],
     geoSummary:
-      'Mentions légales de ChronoPaie conformes à la loi française LCEN, précisant l’hébergement sur Cloudflare Pages et le caractère purement indicatif des calculateurs de paie.',
+      'Mentions légales de BarèmePaie conformes à la loi française LCEN, précisant l’hébergement sur Cloudflare Pages et le caractère purement indicatif des calculateurs de paie.',
     routeFaqs: [],
     relatedTabs: ['a-propos', 'politique-confidentialite', 'week', 'brut-net'],
   },
@@ -562,9 +562,9 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'politique-confidentialite',
     path: '/politique-confidentialite',
     navLabel: 'Politique de confidentialité',
-    title: 'Politique de confidentialité & RGPD – ChronoPaie',
+    title: 'Politique de confidentialité & RGPD – BarèmePaie',
     description:
-      'Politique de confidentialité RGPD de ChronoPaie : calculs 100 % locaux dans votre navigateur, gestion du localStorage, absence de serveur distant et droits CNIL.',
+      'Politique de confidentialité RGPD de BarèmePaie : calculs 100 % locaux dans votre navigateur, gestion du localStorage, absence de serveur distant et droits CNIL.',
     h1: 'Politique de confidentialité (RGPD)',
     subtitleParts: [
       'Zéro serveur · 100 % navigateur',
@@ -572,7 +572,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
       'Conformité RGPD & CNIL',
     ],
     geoSummary:
-      'ChronoPaie exécute l’ensemble des calculs localement dans votre navigateur sans transmettre vos salaires ou horaires à un serveur externe, et vous permet d’effacer votre localStorage en un clic.',
+      'BarèmePaie exécute l’ensemble des calculs localement dans votre navigateur sans transmettre vos salaires ou horaires à un serveur externe, et vous permet d’effacer votre localStorage en un clic.',
     routeFaqs: [],
     relatedTabs: ['a-propos', 'mentions-legales', 'week', 'brut-net'],
   },

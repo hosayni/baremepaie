@@ -102,7 +102,7 @@ export function TrustPages({ activePage, onNavigateTab }: TrustPagesProps) {
   };
 
   return (
-    <section aria-label="Informations institutionnelles et légales ChronoPaie" className="space-y-6">
+    <section aria-label="Informations institutionnelles et légales BarèmePaie" className="space-y-6">
       {/* Compact Trust Navigation Bar */}
       <div className="no-print flex flex-wrap items-center justify-between gap-3">
         <a
@@ -149,7 +149,7 @@ export function TrustPages({ activePage, onNavigateTab }: TrustPagesProps) {
                   </h2>
                 </div>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  <strong>ChronoPaie</strong> rassemble en un seul endroit les principaux calculateurs du
+                  <strong>BarèmePaie</strong> rassemble en un seul endroit les principaux calculateurs du
                   droit du travail et de la paie en France : suivi des heures 35h et heures supplémentaires,
                   conversion brut/net, congés payés et RTT, rupture conventionnelle, licenciement, solde de
                   tout compte, préavis, allocation chômage ARE, intérim (+21 %) et TJM freelance URSSAF.
@@ -199,7 +199,7 @@ export function TrustPages({ activePage, onNavigateTab }: TrustPagesProps) {
                   Limites des simulations &amp; conventions collectives
                 </h2>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  Les résultats fournis par ChronoPaie reposent sur les dispositions légales générales du Code
+                  Les résultats fournis par BarèmePaie reposent sur les dispositions légales générales du Code
                   du travail français. Votre convention collective (Syntec, Métallurgie, BTP, HCR, Commerce,
                   etc.), un accord d&apos;entreprise ou votre contrat individuel peuvent prévoir des règles plus
                   favorables (taux de majoration, durée de préavis, indemnités supra-légales ou jours de
@@ -212,7 +212,7 @@ export function TrustPages({ activePage, onNavigateTab }: TrustPagesProps) {
             {/* Right Column: Trust Pillars + Internal SEO Links */}
             <aside className="lg:col-span-4 space-y-6">
               <div className="bg-white border border-slate-200/90 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
-                <h3 className="text-sm font-semibold text-slate-900">Engagements ChronoPaie</h3>
+                <h3 className="text-sm font-semibold text-slate-900">Engagements BarèmePaie</h3>
                 <ul className="space-y-3 text-xs text-slate-600 leading-relaxed">
                   <li className="flex items-start gap-2.5">
                     <ShieldCheck className="w-4 h-4 text-[#002395] mt-0.5 shrink-0" aria-hidden="true" />
@@ -281,7 +281,7 @@ export function TrustPages({ activePage, onNavigateTab }: TrustPagesProps) {
             <section className="space-y-1.5">
               <h3 className="text-sm font-semibold text-slate-900">1. Éditeur du site</h3>
               <p>
-                Le présent site web (<strong>ChronoPaie</strong>) est édité à titre indépendant pour mettre
+                Le présent site web (<strong>BarèmePaie</strong>) est édité à titre indépendant pour mettre
                 à disposition du public des outils gratuits de simulation en matière de temps de travail et
                 de paie en France.
               </p>
@@ -310,7 +310,7 @@ export function TrustPages({ activePage, onNavigateTab }: TrustPagesProps) {
                 3. Nature indicative des calculs &amp; responsabilité
               </h3>
               <p>
-                Les calculateurs, barèmes, exemples et contenus éditoriaux proposés sur ChronoPaie sont
+                Les calculateurs, barèmes, exemples et contenus éditoriaux proposés sur BarèmePaie sont
                 fournis à titre strictement informatif et indicatif. Ils ne constituent en aucun cas un
                 conseil juridique, fiscal, social ou comptable personnalisé et ne sauraient se substituer
                 à un bulletin de paie officiel, une attestation France Travail, un expert-comptable ou un
@@ -375,7 +375,7 @@ export function TrustPages({ activePage, onNavigateTab }: TrustPagesProps) {
                 1. Aucune collecte serveur de vos données salariales
               </h3>
               <p>
-                ChronoPaie fonctionne entièrement côté client dans votre navigateur. Tous les montants et
+                BarèmePaie fonctionne entièrement côté client dans votre navigateur. Tous les montants et
                 informations que vous saisissez (salaires bruts ou nets, horaires de travail, ancienneté,
                 dates de préavis, indemnités, noms de projet ou de salarié) sont calculés localement sur
                 votre appareil. <strong>Aucune donnée saisie n&apos;est envoyée, enregistrée ou revendue sur
@@ -420,7 +420,7 @@ export function TrustPages({ activePage, onNavigateTab }: TrustPagesProps) {
                 3. Cookies, mesure d&apos;audience et partenaires techniques
               </h3>
               <p>
-                ChronoPaie ne requiert aucun compte utilisateur et ne dépose pas de cookie de suivi
+                BarèmePaie ne requiert aucun compte utilisateur et ne dépose pas de cookie de suivi
                 publicitaire sans votre consentement préalable. Si une mesure d&apos;audience agrégée sans
                 cookie (telle que Cloudflare Web Analytics) est activée, elle ne collecte aucune donnée
                 nominative ni empreinte individuelle, conformément à l&apos;exemption CNIL. En cas

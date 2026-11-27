@@ -230,7 +230,7 @@ export function DurationCalculator() {
 
   const handleCopyCumulative = async () => {
     const lines = [
-      'Cumul de durées ChronoPaie',
+      'Cumul de durées BarèmePaie',
       ...rows.map(
         (r) =>
           `${r.op} ${String(r.hours).padStart(2, '0')}h${String(r.minutes).padStart(2, '0')}${r.label ? ` (${r.label})` : ''}`,

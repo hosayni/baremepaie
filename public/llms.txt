@@ -1,6 +1,6 @@
-# ChronoPaie — Calculateurs de Paie et Temps de Travail (France)
+# BarèmePaie — Calculateurs de Paie et Temps de Travail (France)
 
-> ChronoPaie est une suite gratuite d'outils de calcul horaire, de conversion en centièmes, de décompte des jours ouvrés, congés payés, RTT, indemnités de rupture et conversion salaire brut/net adaptée au droit du travail français (fr-FR). Tous les calculs s'exécutent localement dans le navigateur sans collecte de données.
+> BarèmePaie est une suite gratuite d'outils de calcul horaire, de conversion en centièmes, de décompte des jours ouvrés, congés payés, RTT, indemnités de rupture et conversion salaire brut/net adaptée au droit du travail français (fr-FR). Tous les calculs s'exécutent localement dans le navigateur sans collecte de données.
 
 - Site web : https://baremepaie.com/
 - Zone géographique / Législation : France (Code du travail, fr-FR)
