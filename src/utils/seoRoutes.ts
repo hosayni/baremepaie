@@ -4,6 +4,7 @@ export type ActiveTab =
   | 'week'
   | 'heures-sup'
   | 'brut-net'
+  | 'prime-anciennete'
   | 'conges-rtt'
   | 'conges-assmat'
   | 'rtt'
@@ -635,12 +636,52 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     ],
     relatedTabs: ['conges-rtt', 'jours-ouvres', 'solde-tout-compte', 'brut-net'],
   },
+  'prime-anciennete': {
+    tab: 'prime-anciennete',
+    path: '/calculateur-prime-anciennete',
+    navLabel: 'Prime d’ancienneté',
+    title: 'Simulateur prime d’ancienneté 2026 (Métallurgie IDCC 3248, Pharmacie & CCN) – BarèmePaie',
+    description:
+      'Calculez gratuitement votre prime d’ancienneté 2026 : nouvelle convention Métallurgie (classes A1 à E10, valeur du point territorial et heures sup Art. 142), Pharmacie d’officine, Chimie et taux libre.',
+    h1: 'Calculateur de prime d’ancienneté 2026',
+    subtitleParts: [
+      'Nouvelle CCN Métallurgie (A1–E10 · Art. 142)',
+      'Majoration heures sup & temps partiel',
+      'Pharmacie, Chimie & taux conventionnel libre',
+    ],
+    geoSummary:
+      'En France, la prime d’ancienneté est fixée par convention collective. Dans la nouvelle convention nationale de la Métallurgie (IDCC 3248, Art. 142 & Annexe 7), elle concerne les non-cadres (classes A1 à E10) dès 3 ans d’ancienneté : Valeur du point territorial × taux de classe (1,45 % à 3,80 %) × 100 × années (max 15 ans), majorée en cas d’heures supplémentaires.',
+    routeFaqs: [
+      {
+        question: 'Comment calculer la prime d’ancienneté dans la nouvelle convention Métallurgie 2026 ?',
+        answer:
+          'Selon l’article 142 et l’annexe 7 de la CCN Métallurgie (IDCC 3248), la formule mensuelle base 35h est : (Valeur du point territorial × Taux de la classe d’emploi en %) × 100 × Nombre d’années d’ancienneté (de 3 ans à 15 ans maximum). Les taux vont de 1,45 % (A1) à 3,80 % (E10).',
+      },
+      {
+        question: 'Les cadres de la Métallurgie ont-ils droit à la prime d’ancienneté ?',
+        answer:
+          'Non. Dans la convention collective nationale de la Métallurgie (IDCC 3248), seuls les emplois non-cadres classés dans les groupes A à E (classes 1 à 10) bénéficient de la prime d’ancienneté conventionnelle. Les cadres (F11 à I18) n’y sont pas éligibles, sauf complément individuel transitoire.',
+      },
+      {
+        question: 'Les heures supplémentaires augmentent-elles la prime d’ancienneté Métallurgie ?',
+        answer:
+          'Oui. L’article 142.3 de la CCN Métallurgie prévoit que la prime d’ancienneté varie avec l’horaire de travail et supporte les majorations pour heures supplémentaires (+25 % ou +50 %). Elle est à l’inverse proratisée pour les salariés à temps partiel.',
+      },
+      {
+        question: 'Comment se calcule la prime d’ancienneté en pharmacie d’officine ?',
+        answer:
+          'Dans la convention collective de la pharmacie d’officine (IDCC 1996), la prime d’ancienneté évolue par paliers de 3 ans : 3 % dès 3 ans, 6 % à 6 ans, 9 % à 9 ans, 12 % à 12 ans et 15 % à partir de 15 ans, appliquée sur le salaire minimum conventionnel de l’emploi (ou le salaire de base selon usage).',
+      },
+    ],
+    relatedTabs: ['brut-net', 'heures-sup', 'conges-rtt', 'rupture-conventionnelle'],
+  },
 };
 
 export function resolveTabFromPath(pathname: string): ActiveTab {
   const normalized = pathname.replace(/\/+$/, '') || '/';
   if (normalized === '/calculateur-heures-supplementaires') return 'heures-sup';
   if (normalized === '/calculateur-brut-net') return 'brut-net';
+  if (normalized === '/calculateur-prime-anciennete') return 'prime-anciennete';
   if (normalized === '/calculateur-conges-payes') return 'conges-rtt';
   if (normalized === '/calculateur-conges-payes-assistante-maternelle') return 'conges-assmat';
   if (normalized === '/calculateur-rtt') return 'rtt';

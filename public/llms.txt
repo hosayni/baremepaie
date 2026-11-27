@@ -11,6 +11,7 @@
 - [Calculateur d'heures de travail et 35h](https://baremepaie.com/): Calcul hebdomadaire des heures nettes (pauses déduites, postes de nuit +1j), majoration légale +25% et +50%, conversion en centièmes et export CSV/PDF.
 - [Calculateur d'heures supplémentaires (+25% et +50%)](https://baremepaie.com/calculateur-heures-supplementaires): Décompte précis des heures supplémentaires au-delà de 35h (36e–43e heure à +25%, 44e heure et plus à +50%).
 - [Convertisseur salaire Brut ↔ Net France 2026](https://baremepaie.com/calculateur-brut-net): Conversion instantanée horaire, mensuelle et annuelle (12, 13 ou 14 mois) selon le statut (non-cadre, cadre, fonction publique), avec prélèvement à la source (PAS).
+- [Calculateur de prime d'ancienneté 2026 (Métallurgie IDCC 3248 & CCN)](https://baremepaie.com/calculateur-prime-anciennete): Nouvelle convention Métallurgie (classes A1 à E10 Annexe 7, valeur du point territorial, majoration heures sup Art. 142.3) + Pharmacie d'officine, Chimie et taux libre.
 - [Calculateur d'indemnité de congés payés (1/10e vs maintien)](https://baremepaie.com/calculateur-conges-payes): Acquisition des congés payés (2,5 jours ouvrables/mois) et comparaison automatique 1/10e vs maintien de salaire (Art. L3141-24).
 - [Calculateur congés payés Assistante Maternelle & Pajemploi 2026](https://baremepaie.com/calculateur-conges-payes-assistante-maternelle): Acquisition en année incomplète (2,5 j / 4 sem., arrondi supérieur + 2 j / enfant < 15 ans), comparaison 10 % vs maintien en brut/net (× 0,7812) et aide au remplissage Pajemploi.
 - [Calculateur RTT 2026–2027 (Forfait jours & 39h)](https://baremepaie.com/calculateur-rtt): Décompte exact des jours de RTT 2026 et 2027 avec jours fériés français et option Alsace-Moselle (9 jours RTT en 2026 pour un forfait 218 jours).
@@ -62,6 +63,7 @@
 - [Indemnité de licenciement 2026 (inaptitude, économique, 20 ans)](https://baremepaie.com/guides/indemnite-licenciement-inaptitude-economique-anciennete-2026): Licenciement économique, AGS liquidation, doublement inaptitude professionnelle (AT/MP) et exemple 20 ans d'ancienneté.
 - [Calcul du 13ème mois 2026 (prorata temporis, brut/net & arrêt maladie)](https://baremepaie.com/guides/calcul-13eme-mois-prorata-brut-net-2026): Conversion brut/net, calcul au prorata d'embauche ou départ, impact maladie et piège PAS de décembre.
 - [Congés payés assistante maternelle 2026 (année incomplète & Pajemploi)](https://baremepaie.com/guides/calcul-conges-payes-assistante-maternelle-pajemploi-2026): Règles CCN IDCC 3239, brut vs net (× 0,7812), 10 % vs maintien, 3 modes de paiement, case Pajemploi, jour férié et fin de contrat.
+- [Prime d'ancienneté 2026 (Nouvelle CCN Métallurgie A1–E10 & Conventions)](https://baremepaie.com/guides/calcul-prime-anciennete-metallurgie-conventions-2026): Formule officielle Art. 142 & Annexe 7 (1,45 % à 3,80 %), heures supplémentaires, cas des cadres F11–I18 et barèmes Pharmacie / Chimie.
 
 ## Méthodologie, Mentions légales & Confidentialité
 

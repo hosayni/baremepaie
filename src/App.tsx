@@ -11,6 +11,7 @@ import { GuidesHub } from './components/GuidesHub';
 import { InterimSalaryCalculator } from './components/InterimSalaryCalculator';
 import { JoursOuvresCalculator } from './components/JoursOuvresCalculator';
 import { PreavisCalculator } from './components/PreavisCalculator';
+import { PrimeAncienneteCalculator } from './components/PrimeAncienneteCalculator';
 import { DepartureType, RuptureSoldeCalculator } from './components/RuptureSoldeCalculator';
 import { TjmFreelanceCalculator } from './components/TjmFreelanceCalculator';
 import { TrustPages } from './components/TrustPages';
@@ -131,6 +132,11 @@ const MORE_DESKTOP_GROUPS: Array<{
         desc: 'URSSAF 2026 (25,6% BNC / ACRE)',
       },
       {
+        key: 'prime-anciennete',
+        label: 'Prime d’ancienneté',
+        desc: 'Métallurgie A1–E10 & conventions',
+      },
+      {
         key: 'conges-assmat',
         label: 'Congés payés Assmat',
         desc: 'Année incomplète, 10% & Pajemploi',
@@ -178,7 +184,7 @@ const MOBILE_TOOL_GROUPS: Array<{
   },
   {
     heading: 'Salaires, Intérim & Freelance',
-    keys: ['brut-net', 'salaire-interim', 'tjm-freelance'],
+    keys: ['brut-net', 'prime-anciennete', 'salaire-interim', 'tjm-freelance'],
   },
   {
     heading: 'Congés, RTT & Préavis',
@@ -216,7 +222,15 @@ const FOOTER_GROUPS: Array<{ heading: string; keys: ActiveTab[] }> = [
   },
   {
     heading: 'Salaires & Statuts',
-    keys: ['brut-net', 'salaire-interim', 'tjm-freelance', 'conges-rtt', 'conges-assmat', 'rtt'],
+    keys: [
+      'brut-net',
+      'prime-anciennete',
+      'salaire-interim',
+      'tjm-freelance',
+      'conges-rtt',
+      'conges-assmat',
+      'rtt',
+    ],
   },
   {
     heading: 'Départ & Chômage',
@@ -820,6 +834,8 @@ export default function App() {
             )}
 
             {activeTab === 'brut-net' && <BrutNetCalculator />}
+
+            {activeTab === 'prime-anciennete' && <PrimeAncienneteCalculator />}
 
             {(activeTab === 'conges-rtt' || activeTab === 'rtt') && (
               <CongesRttCalculator focusSection={activeTab === 'rtt' ? 'rtt' : 'cp'} />

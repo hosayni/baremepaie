@@ -1350,6 +1350,102 @@ export const GUIDES_ARTICLES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: 'calcul-prime-anciennete-metallurgie-conventions-2026',
+    title: 'Prime d’ancienneté 2026 : calcul nouvelle convention Métallurgie (A1–E10), Pharmacie et conventions collectives',
+    metaTitle: 'Calcul prime d’ancienneté 2026 (Métallurgie A1–E10, valeur du point & CCN) | BarèmePaie',
+    metaDescription:
+      'Formule officielle 2026 de la prime d’ancienneté dans la nouvelle convention Métallurgie (Art. 142 & Annexe 7 A1–E10, heures sup, absences, cadres) et barèmes Pharmacie, Chimie, Immobilier.',
+    excerpt:
+      'Nouvelle formule Métallurgie (valeur du point × taux A1–E10 × années), majoration sur heures supplémentaires, cas des cadres F11–I18 et comparatif des grandes conventions.',
+    category: 'Salaires & Impôts',
+    readingTimeMin: 7,
+    publishedAt: '2026-11-27',
+    updatedAt: '2026-11-27',
+    updatedLabel: 'Novembre 2026',
+    keyBenchmark: 'CCN Métallurgie Art. 142 : A1 (1,45 %) à E10 (3,80 %) · Dès 3 ans, max 15 ans',
+    primaryKeyword: 'calcul prime d’ancienneté métallurgie',
+    primaryTool: {
+      tab: 'prime-anciennete',
+      label: 'Simuler ma prime d’ancienneté 2026',
+      description: 'Calculez votre prime Métallurgie (A1–E10 + heures sup) ou votre convention collective.',
+    },
+    relatedToolTabs: ['brut-net', 'heures-sup', 'conges-rtt'],
+    takeaway:
+      'La prime d’ancienneté n’est pas imposée par le Code du travail mais par votre convention collective. Dans la nouvelle CCN Métallurgie (IDCC 3248, Art. 142), elle est réservée aux non-cadres (classes A1 à E10) de 3 à 15 ans d’ancienneté : Valeur du point territorial × Taux Annexe 7 (1,45 % à 3,80 %) × 100 × années, majorée en cas d’heures supplémentaires.',
+    sections: [
+      {
+        id: 'formule-metallurgie-annexe-7',
+        number: '01.',
+        heading: 'Nouvelle convention Métallurgie (IDCC 3248) : la formule officielle Art. 142',
+        paragraphs: [
+          'Depuis l’entrée en vigueur de la convention collective nationale unique de la Métallurgie (IDCC 3248), les anciens coefficients territoriaux ont été remplacés par une classification nationale unique en 18 classes d’emplois. Seuls les salariés non-cadres classés dans les groupes A à E (classes 1 à 10) bénéficient de la prime d’ancienneté conventionnelle à partir de 3 ans révolus d’ancienneté dans l’entreprise, plafonnée à 15 ans (15 %).',
+          'La formule mensuelle pour un temps plein (35h / 151,67h) est : (Valeur du point territorial × Taux de classe d’emploi en %) × 100 × Nombre d’années d’ancienneté. La valeur du point reste négociée chaque année par territoire (Rhône, Région parisienne, Vendée, Loiret, etc., généralement située entre 5,20 € et 6,15 €).',
+        ],
+        table: {
+          caption: 'Taux officiels Annexe 7 (CCN Métallurgie IDCC 3248) — Exemple avec un point à 5,80 €',
+          headers: ['Classe d’emploi', 'Taux Annexe 7', 'Prime à 3 ans (35h)', 'Prime à 10 ans (35h)', 'Prime à 15 ans (max)'],
+          rows: [
+            ['A1 (Classe 1)', '1,45 %', '25,23 €', '84,10 €', '126,15 €'],
+            ['A2 (Classe 2)', '1,60 %', '27,84 €', '92,80 €', '139,20 €'],
+            ['B3 (Classe 3)', '1,75 %', '30,45 €', '101,50 €', '152,25 €'],
+            ['B4 (Classe 4)', '1,95 %', '33,93 €', '113,10 €', '169,65 €'],
+            ['C5 (Classe 5)', '2,20 %', '38,28 €', '127,60 €', '191,40 €'],
+            ['C6 (Classe 6)', '2,45 %', '42,63 €', '142,10 €', '213,15 €'],
+            ['D7 (Classe 7)', '2,60 %', '45,24 €', '150,80 €', '226,20 €'],
+            ['D8 (Classe 8)', '2,90 %', '50,46 €', '168,20 €', '252,30 €'],
+            ['E9 (Classe 9)', '3,30 %', '57,42 €', '191,40 €', '287,10 €'],
+            ['E10 (Classe 10)', '3,80 %', '66,12 €', '220,40 €', '330,60 €'],
+          ],
+        },
+      },
+      {
+        id: 'heures-sup-absences-exemple',
+        number: '02.',
+        heading: 'Heures supplémentaires, temps partiel et absences en Métallurgie',
+        paragraphs: [
+          'Conformément à l’article 142.3 de la CCN Métallurgie, la prime d’ancienneté est directement liée à l’horaire de travail effectif du mois : elle est proratisée en cas de temps partiel ou d’absence non rémunérée (ex. congé sans solde ou arrêt maladie non maintenu), et inversement majorée aux mêmes taux (+25 % ou +50 %) lorsque vous réalisez des heures supplémentaires.',
+          'Elle doit impérativement figurer sur une ligne distincte du bulletin de paie et est soumise aux cotisations sociales habituelles ainsi qu’à l’impôt sur le revenu.',
+        ],
+        example: {
+          title: 'Exemple : salarié C6 (2,45 %), 10 ans d’ancienneté, point 5,80 € + 8 h sup à +25 %',
+          lines: [
+            'Prime de base 35h (151,67 h) : 5,80 € × 2,45 × 10 ans = 142,10 € brut',
+            'Taux horaire de la prime : 142,10 € ÷ 151,67 h = 0,9369 € / h',
+            'Majoration pour 8 h sup à +25 % : 8 × 0,9369 € × 1,25 = +9,37 € brut',
+            'Total prime d’ancienneté du mois : 142,10 € + 9,37 € = 151,47 € brut',
+          ],
+          result: 'Prime versée : 151,47 € brut (soit ≈ 118,15 € net avant impôt)',
+        },
+      },
+      {
+        id: 'cadres-autres-conventions',
+        number: '03.',
+        heading: 'Cas des cadres Métallurgie et barèmes Pharmacie, Chimie, Immobilier',
+        paragraphs: [
+          'Les salariés cadres de la Métallurgie (groupes F à I, classes F11 à I18) n’ont pas droit à la prime d’ancienneté conventionnelle. Toutefois, un salarié qui percevait déjà une prime d’ancienneté avant le 1er janvier 2024 et dont le nouveau calcul ferait baisser le montant bénéficie d’un complément individuel transitoire prévu par l’article 143.',
+          'Dans les autres secteurs, la prime d’ancienneté s’exprime le plus souvent en pourcentage du salaire minimum conventionnel ou du salaire brut de base : en Pharmacie d’officine (IDCC 1996), elle évolue par paliers de 3 ans (3 % à 3 ans, 6 % à 6 ans, 9 % à 9 ans, 12 % à 12 ans, 15 % à 15 ans) ; dans la Chimie (IDCC 0044), elle démarre à 3 % dès 3 ans puis augmente de +1 % par an jusqu’à 15 % ; dans l’Immobilier ou le Commerce de gros, des paliers spécifiques s’appliquent selon la grille de branche.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'La prime d’ancienneté est-elle obligatoire dans toutes les entreprises en France ?',
+        answer:
+          'Non. Le Code du travail n’impose aucune prime d’ancienneté générale. Elle n’est obligatoire que si votre convention collective de branche (Métallurgie, Pharmacie, Chimie, Immobilier, Commerce…), un accord d’entreprise, votre contrat de travail ou un usage d’entreprise la prévoit.',
+      },
+      {
+        question: 'Où trouver la valeur du point territorial de la Métallurgie en 2026 ?',
+        answer:
+          'La valeur du point est fixée chaque année par l’accord territorial de votre département ou bassin industriel (UIMM territoriale / syndicats). Elle figure généralement sur votre bulletin de paie, sur l’intranet RH ou sur Légifrance dans les avenants territoriaux de l’IDCC 3248.',
+      },
+      {
+        question: 'La prime d’ancienneté compte-t-elle pour les congés payés et le SMIC ?',
+        answer:
+          'La prime d’ancienneté entre bien dans l’assiette du 1/10e de l’indemnité de congés payés et dans le salaire de référence d’une rupture conventionnelle ou d’un licenciement. En revanche, elle est exclue de la vérification du respect du SMIC (le salaire de base hors prime d’ancienneté doit atteindre le SMIC).',
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string | null): GuideArticle | undefined {

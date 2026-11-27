@@ -55,6 +55,12 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://baremepaie.com/calculateur-prime-anciennete</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://baremepaie.com/calculateur-chomage-are</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -200,6 +206,12 @@
   </url>
   <url>
     <loc>https://baremepaie.com/guides/calcul-conges-payes-assistante-maternelle-pajemploi-2026</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://baremepaie.com/guides/calcul-prime-anciennete-metallurgie-conventions-2026</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
