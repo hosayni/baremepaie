@@ -1,5 +1,6 @@
 import { MouseEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, Printer } from 'lucide-react';
+import { AssmatCongesCalculator } from './components/AssmatCongesCalculator';
 import { BrutNetCalculator } from './components/BrutNetCalculator';
 import { CentiemesConverter } from './components/CentiemesConverter';
 import { ChomageAreCalculator } from './components/ChomageAreCalculator';
@@ -130,6 +131,11 @@ const MORE_DESKTOP_GROUPS: Array<{
         desc: 'URSSAF 2026 (25,6% BNC / ACRE)',
       },
       {
+        key: 'conges-assmat',
+        label: 'Congés payés Assmat',
+        desc: 'Année incomplète, 10% & Pajemploi',
+      },
+      {
         key: 'rtt',
         label: 'Calculateur RTT 2026–2027',
         desc: 'Forfait jours 218j & 39h',
@@ -176,7 +182,7 @@ const MOBILE_TOOL_GROUPS: Array<{
   },
   {
     heading: 'Congés, RTT & Préavis',
-    keys: ['conges-rtt', 'rtt', 'preavis-demission', 'preavis-licenciement'],
+    keys: ['conges-rtt', 'conges-assmat', 'rtt', 'preavis-demission', 'preavis-licenciement'],
   },
   {
     heading: 'Fin de contrat & Chômage',
@@ -210,7 +216,7 @@ const FOOTER_GROUPS: Array<{ heading: string; keys: ActiveTab[] }> = [
   },
   {
     heading: 'Salaires & Statuts',
-    keys: ['brut-net', 'salaire-interim', 'tjm-freelance', 'conges-rtt', 'rtt'],
+    keys: ['brut-net', 'salaire-interim', 'tjm-freelance', 'conges-rtt', 'conges-assmat', 'rtt'],
   },
   {
     heading: 'Départ & Chômage',
@@ -818,6 +824,8 @@ export default function App() {
             {(activeTab === 'conges-rtt' || activeTab === 'rtt') && (
               <CongesRttCalculator focusSection={activeTab === 'rtt' ? 'rtt' : 'cp'} />
             )}
+
+            {activeTab === 'conges-assmat' && <AssmatCongesCalculator />}
 
             {isRuptureRoute && (
               <RuptureSoldeCalculator initialDepartureType={getDepartureTypeForTab(activeTab)} />

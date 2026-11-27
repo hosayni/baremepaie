@@ -37,6 +37,12 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://baremepaie.com/calculateur-conges-payes-assistante-maternelle</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://baremepaie.com/calculateur-rtt</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -188,6 +194,12 @@
   </url>
   <url>
     <loc>https://baremepaie.com/guides/calcul-13eme-mois-prorata-brut-net-2026</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://baremepaie.com/guides/calcul-conges-payes-assistante-maternelle-pajemploi-2026</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>

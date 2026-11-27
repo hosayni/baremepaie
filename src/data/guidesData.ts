@@ -1246,6 +1246,110 @@ export const GUIDES_ARTICLES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: 'calcul-conges-payes-assistante-maternelle-pajemploi-2026',
+    title: 'Congés payés assistante maternelle 2026 : année incomplète, 10 % vs maintien et déclaration Pajemploi',
+    metaTitle: 'Calcul congés payés assistante maternelle 2026 (année incomplète & Pajemploi) | BarèmePaie',
+    metaDescription:
+      'Guide complet 2026 (CCN IDCC 3239) pour calculer les congés payés d’une assistante maternelle en année incomplète ou complète : brut ou net, 10 % vs maintien, déclaration Pajemploi et fin de contrat.',
+    excerpt:
+      'Première année incomplète, arrondi au jour supérieur, majoration enfants < 15 ans, brut vs net (× 0,7812), 3 modes de paiement légaux et case Pajemploi à remplir en juin.',
+    category: 'Congés, RTT & Temps',
+    readingTimeMin: 8,
+    publishedAt: '2026-11-27',
+    updatedAt: '2026-11-27',
+    updatedLabel: 'Novembre 2026',
+    keyBenchmark: 'Année incomplète : 2,5 j / 4 sem. (arrondi sup.) · Coeff. net Pajemploi 0,7812',
+    primaryKeyword: 'calcul congés payés assistante maternelle',
+    primaryTool: {
+      tab: 'conges-assmat',
+      label: 'Ouvrir le simulateur Congés Payés Assmat',
+      description: 'Calculez vos jours acquis, comparez 10 % vs maintien (brut/net) et préparez votre déclaration Pajemploi.',
+    },
+    relatedToolTabs: ['conges-rtt', 'jours-ouvres', 'solde-tout-compte'],
+    takeaway:
+      'En année incomplète (≤ 46 semaines), le point des congés payés se fait au 31 mai : 2,5 jours ouvrables par tranche de 4 semaines travaillées (arrondis à l’entier supérieur), majorés de 2 jours par enfant < 15 ans de l’assmat (max 30 j). Le parent employeur calcule toujours en brut la méthode du 10 % et le maintien de salaire, retient la plus élevée, puis convertit en net (× 0,7812) pour Pajemploi.',
+    sections: [
+      {
+        id: 'annee-incomplete-vs-complete',
+        number: '01.',
+        heading: 'Année incomplète vs année complète : comment acquiert-on les congés payés ?',
+        paragraphs: [
+          'La période de référence court du 1er juin de l’année précédente au 31 mai de l’année en cours (CCN IDCC 3239 des particuliers employeurs). En année complète (52 semaines = 47 semaines d’accueil + 5 semaines de congés), l’assistante maternelle acquiert 2,5 jours ouvrables par mois travaillé (max 30 jours/an) et ses congés acquis sont payés par maintien de la mensualisation lors de leur prise.',
+          'En année incomplète (46 semaines travaillées ou moins), les congés payés ne sont pas inclus dans la mensualisation : ils s’acquièrent au rythme de 2,5 jours ouvrables par période de 4 semaines travaillées ou assimilées, arrondis à l’entier supérieur (article 48-1-1-1). Même lors de la première année incomplète (contrat débuté en cours d’année), le calcul se fait au 31 mai sur le nombre exact de semaines réellement travaillées depuis l’embauche.',
+        ],
+        table: {
+          caption: 'Comparatif Année incomplète vs Année complète (Assistante maternelle 2026)',
+          headers: ['Critère', 'Année incomplète (≤ 46 sem.)', 'Année complète (52 sem.)'],
+          rows: [
+            ['Acquisition CP', '2,5 j ouvrables / 4 sem. (arrondi sup.)', '2,5 j ouvrables / mois (max 30 j)'],
+            ['Enfant < 15 ans de l’assmat', '+2 j ouvrables / enfant (plafonné à 30 j)', '+2 j ouvrables / enfant (plafonné à 30 j)'],
+            ['Inclus dans la mensualisation ?', 'Non (payés en plus au 31 mai)', 'Oui (maintien lors de la prise)'],
+            ['Case « Jours de CP » Pajemploi', 'Oui (remplie lors du paiement)', 'Non (laisser à 0, sauf fin de contrat)'],
+          ],
+        },
+      },
+      {
+        id: 'methode-10-vs-maintien-brut-net',
+        number: '02.',
+        heading: 'Méthode du 10 % vs maintien de salaire : brut ou net et exemple chiffré',
+        paragraphs: [
+          'L’article 48-1-1-5 de la convention collective oblige le parent employeur à comparer deux méthodes au 31 mai et à retenir la plus favorable à l’assistante maternelle : soit 10 % du total des salaires bruts perçus sur la période de référence (hors indemnités d’entretien, de repas et kilométriques, mais en incluant les CP payés l’année précédente), soit le maintien de salaire correspondant à la rémunération qu’elle aurait perçue en travaillant pendant ses congés.',
+          'Le calcul officiel se réalise toujours en brut, puis le montant gagnant est converti en net pour le virement et la déclaration Pajemploi en multipliant par 0,7812 (taux URSSAF/Pajemploi métropole ; 0,7682 en Alsace-Moselle).',
+        ],
+        example: {
+          title: 'Exemple : année incomplète de 38 sem. (40 h/sem. à 4,50 € brut/h, 1 enfant < 15 ans)',
+          lines: [
+            'Jours ouvrables de base : (38 ÷ 4) × 2,5 = 23,75 → arrondi supérieur = 24 jours ouvrables',
+            'Majoration 1 enfant < 15 ans : 24 + 2 = 26 jours ouvrables acquis (≤ 30 j)',
+            'Méthode 1 (10 % sur 7 200 € brut perçus hors entretien) : 720,00 € brut → 562,46 € net',
+            'Méthode 2 (Maintien) : (26 ÷ 6) × 40 h × 4,50 € = 780,00 € brut → 609,34 € net',
+          ],
+          result: 'Indemnité retenue (maintien > 10 %) : 780,00 € brut soit 609,34 € net Pajemploi (+46,88 € net)',
+        },
+      },
+      {
+        id: 'modes-paiement-declaration-pajemploi',
+        number: '03.',
+        heading: 'Les 3 modes de paiement légaux et comment remplir Pajemploi en juin',
+        paragraphs: [
+          'En année incomplète, la convention collective IDCC 3239 n’autorise plus que 3 modes de versement (à choisir au contrat) : en une seule fois avec le salaire de juin, lors de la prise principale des congés (souvent juillet ou août), ou au fur et à mesure de la prise des congés. Le paiement mensuel par 1/12e dès la signature du contrat a été supprimé pour les nouveaux contrats (et le versement anticipé de 10 % chaque mois dès le 1er mois est illégal).',
+          'Pour remplir votre déclaration Pajemploi au mois du paiement : conservez les heures normales mensualisées habituelles (ne convertissez jamais l’indemnité de CP en heures !), saisissez le nombre exact de jours ouvrables payés dans la case « Nombre de jours de congés payés », et ajoutez le montant net de l’indemnité CP dans la case « Salaire net total ».',
+        ],
+      },
+      {
+        id: 'jour-ferie-fin-de-contrat',
+        number: '04.',
+        heading: 'Jour férié pendant les congés payés et calcul en fin de contrat assmat',
+        paragraphs: [
+          'Si un jour férié habituellement chômé (ex. 14 juillet ou 15 août) tombe pendant une semaine de congés payés acquis (du lundi au samedi), ce jour n’est pas décompté comme un jour de congé payé : la semaine ne consomme que 5 jours ouvrables au lieu de 6.',
+          'En fin de contrat (retrait d’enfant, entrée à l’école ou démission), tous les congés payés acquis et non encore payés — y compris ceux en cours d’acquisition depuis le dernier 1er juin — doivent être soldés sous forme d’indemnité compensatrice de congés payés (ICCP) en appliquant exactement la même comparaison 10 % vs maintien. Attention : l’indemnité de rupture (1/80e des salaires bruts en CDI dès 9 mois d’ancienneté) n’entre pas dans le calcul des 10 % de CP.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Peut-on encore payer les congés payés d’une assistante maternelle par 1/12e chaque mois ?',
+        answer:
+          'Non pour les contrats signés depuis l’entrée en vigueur de la nouvelle convention collective (1er janvier 2022) : seuls 3 modes sont prévus en année incomplète (en une fois en juin, lors de la prise principale, ou au fur et à mesure de la prise). Seuls d’anciens contrats antérieurs à 2022 peuvent encore appliquer une clause au 1/12e.',
+      },
+      {
+        question: 'Comment calculer les congés payés d’une assistante maternelle en première année incomplète ?',
+        answer:
+          'Le calcul est strictement identique au 31 mai : comptez le nombre de semaines effectivement travaillées entre la date d’embauche et le 31 mai, divisez par 4, multipliez par 2,5 et arrondissez à l’entier supérieur. Comparez ensuite 10 % du total brut perçu sur ces mois avec le maintien de salaire correspondant à ces jours.',
+      },
+      {
+        question: 'Faut-il déclarer les jours de congés payés sur Pajemploi en année complète ?',
+        answer:
+          'Non. En année complète, les congés payés acquis sont déjà inclus dans le salaire mensuel mensualisé : vous devez laisser la case « Nombre de jours de congés payés » à zéro toute l’année, et ne la remplir qu’au dernier mois en cas d’indemnité compensatrice de fin de contrat.',
+      },
+      {
+        question: 'Les semaines de congés payés de l’année N-1 comptent-elles pour acquérir des CP l’année N ?',
+        answer:
+          'Oui. En année incomplète, les semaines de congés payés acquises et posées au titre de la période précédente sont assimilées à du temps de travail effectif et s’ajoutent donc aux semaines d’accueil effectives pour le calcul au 31 mai suivant.',
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string | null): GuideArticle | undefined {

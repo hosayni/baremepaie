@@ -5,6 +5,7 @@ export type ActiveTab =
   | 'heures-sup'
   | 'brut-net'
   | 'conges-rtt'
+  | 'conges-assmat'
   | 'rtt'
   | 'rupture-solde'
   | 'rupture-conventionnelle'
@@ -595,6 +596,45 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     routeFaqs: [],
     relatedTabs: ['a-propos', 'mentions-legales', 'week', 'brut-net'],
   },
+  'conges-assmat': {
+    tab: 'conges-assmat',
+    path: '/calculateur-conges-payes-assistante-maternelle',
+    navLabel: 'Congés payés Assmat',
+    title: 'Calcul congés payés assistante maternelle 2026 (année incomplète & Pajemploi) – BarèmePaie',
+    description:
+      'Simulateur gratuit de congés payés assistante maternelle et nounou (CCN IDCC 3239) : calcul jours acquis en année incomplète ou complète, comparaison 10 % vs maintien en brut/net et aide Pajemploi.',
+    h1: 'Calculateur congés payés assistante maternelle (2026)',
+    subtitleParts: [
+      'Année incomplète & complète (CCN IDCC 3239)',
+      'Comparaison 10 % vs maintien (Brut & Net)',
+      'Aide déclaration Pajemploi (juin)',
+    ],
+    geoSummary:
+      'En année incomplète, une assistante maternelle acquiert 2,5 jours ouvrables par tranche de 4 semaines travaillées (arrondis à l’entier supérieur, plus 2 jours par enfant à charge de moins de 15 ans dans la limite de 30 jours). Le parent employeur doit comparer la méthode du 10 % et le maintien de salaire en brut puis convertir en net Pajemploi (× 0,7812) et verser le montant le plus avantageux.',
+    routeFaqs: [
+      {
+        question: 'Comment calculer les congés payés d’une assistante maternelle en année incomplète ?',
+        answer:
+          'Comptez les semaines travaillées (ou assimilées) du 1er juin au 31 mai, divisez par 4 et multipliez par 2,5, puis arrondissez à l’entier supérieur (plafonné à 30 jours ouvrables). Comparez ensuite 10 % des salaires bruts perçus (hors indemnités d’entretien et de repas) avec le maintien de salaire ((jours acquis ÷ 6) × heures/semaine × taux horaire brut) et retenez le montant le plus élevé.',
+      },
+      {
+        question: 'Faut-il calculer les congés payés d’une assistante maternelle en brut ou en net ?',
+        answer:
+          'Le calcul légal s’effectue toujours en brut (10 % du total brut ou maintien en brut), puis l’indemnité retenue est convertie en net pour le paiement et la déclaration Pajemploi (en multipliant par 0,7812 hors Alsace-Moselle, ou 0,7682 en Alsace-Moselle).',
+      },
+      {
+        question: 'Quand et comment payer les congés payés en année incomplète (Pajemploi) ?',
+        answer:
+          'La convention collective IDCC 3239 prévoit 3 modalités au choix dans le contrat : en une seule fois au mois de juin, lors de la prise principale des congés, ou au fur et à mesure de la prise. Sur Pajemploi, indiquez le nombre de jours ouvrables payés dans la case dédiée et ajoutez l’indemnité nette au salaire net total, sans la convertir en heures.',
+      },
+      {
+        question: 'Les indemnités d’entretien et de repas entrent-elles dans le calcul des 10 % ?',
+        answer:
+          'Non. Les indemnités d’entretien, de repas et kilométriques sont des remboursements de frais et sont strictement exclues de l’assiette des 10 %. En revanche, l’indemnité de congés payés versée l’année précédente entre dans le brut de référence.',
+      },
+    ],
+    relatedTabs: ['conges-rtt', 'jours-ouvres', 'solde-tout-compte', 'brut-net'],
+  },
 };
 
 export function resolveTabFromPath(pathname: string): ActiveTab {
@@ -602,6 +642,7 @@ export function resolveTabFromPath(pathname: string): ActiveTab {
   if (normalized === '/calculateur-heures-supplementaires') return 'heures-sup';
   if (normalized === '/calculateur-brut-net') return 'brut-net';
   if (normalized === '/calculateur-conges-payes') return 'conges-rtt';
+  if (normalized === '/calculateur-conges-payes-assistante-maternelle') return 'conges-assmat';
   if (normalized === '/calculateur-rtt') return 'rtt';
   if (normalized === '/calculateur-rupture-solde') return 'rupture-solde';
   if (normalized === '/calculateur-rupture-conventionnelle') return 'rupture-conventionnelle';

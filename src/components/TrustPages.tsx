@@ -73,6 +73,7 @@ const LOCAL_STORAGE_KEYS = [
   'chronopaie_centiemes_v1',
   'chronopaie_durations_v1',
   'chronopaie_jours_ouvres_v1',
+  'baremepaie_conges_assmat_v1',
 ];
 
 const FEATURED_TOOLS: ActiveTab[] = [
