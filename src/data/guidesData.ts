@@ -656,6 +656,596 @@ export const GUIDES_ARTICLES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: 'solde-de-tout-compte-cdd-cdi-demission-2026',
+    title: 'Solde de tout compte 2026 (CDD, CDI, démission) : calcul exact et vérification',
+    metaTitle: 'Calcul solde de tout compte 2026 (CDD, CDI, démission) | BarèmePaie',
+    metaDescription:
+      'Comment calculer son solde de tout compte en 2026 en CDD (avec prime de précarité 10 % + ICCP), en CDI ou après démission ? Formules, exemple chiffré et délai de contestation.',
+    excerpt:
+      'Dernier salaire proratisé, indemnité compensatrice de congés payés (ICCP), prime de précarité CDD de 10 % et délai de 6 mois pour contester : toutes les lignes à vérifier.',
+    category: 'Fin de contrat & Chômage',
+    readingTimeMin: 7,
+    publishedAt: '2026-11-27',
+    updatedAt: '2026-11-27',
+    updatedLabel: 'Novembre 2026',
+    keyBenchmark: 'CDD : précarité 10 % + ICCP en cascade · Contestation 6 mois',
+    primaryKeyword: 'calcul solde de tout compte',
+    primaryTool: {
+      tab: 'solde-cdd',
+      label: 'Calculer mon solde de tout compte',
+      description: 'Estimez votre solde de tout compte CDD ou CDI (prorata, précarité 10 %, ICCP).',
+    },
+    relatedToolTabs: ['solde-tout-compte', 'conges-rtt', 'preavis-demission'],
+    takeaway:
+      'En fin de CDD, la prime de précarité de 10 % entre obligatoirement dans l’assiette des congés payés (ICCP). En CDI comme en CDD, vous n’êtes jamais obligé de signer le reçu : sans signature ou avec réserves, vous gardez 3 ans pour réclamer un rappel de salaire (contre 6 mois si signé sans réserve).',
+    sections: [
+      {
+        id: 'composantes-solde',
+        number: '01.',
+        heading: 'Que contient exactement un solde de tout compte ?',
+        paragraphs: [
+          'À la rupture de tout contrat de travail (CDD arrivé à terme, démission, licenciement ou rupture conventionnelle), l’employeur doit établir un reçu pour solde de tout compte (article L1234-20 du Code du travail) récapitulant l’intégralité des sommes versées au départ du salarié.',
+          'Sa composition dépend directement du motif de rupture : en démission, aucune indemnité de rupture n’est due (seuls le salaire du dernier mois, les congés non pris et les primes proratisées sont versés) ; en fin de CDD, la prime de précarité de 10 % s’ajoute avant le calcul des congés payés.',
+        ],
+        table: {
+          caption: 'Éléments inclus dans le solde de tout compte selon le motif de départ (2026)',
+          headers: ['Élément du solde', 'Fin de CDD', 'Démission CDI', 'Licenciement / RC'],
+          rows: [
+            ['Salaire du dernier mois (prorata)', 'Oui', 'Oui', 'Oui'],
+            ['ICCP (congés payés non pris)', 'Oui (min. 10 %)', 'Oui', 'Oui'],
+            ['Indemnité de RTT / heures sup dues', 'Oui', 'Oui', 'Oui'],
+            ['Prime de précarité (10 % ou 6 %)', 'Oui (sauf CDI / saison)', 'Non', 'Non'],
+            ['Indemnité légale de rupture', 'Non', 'Non', 'Oui (hors faute grave)'],
+          ],
+        },
+      },
+      {
+        id: 'exemple-cdd-precarite',
+        number: '02.',
+        heading: 'Calcul du solde de tout compte en fin de CDD : l’effet cascade',
+        paragraphs: [
+          'En fin de CDD, une erreur très fréquente consiste à calculer l’indemnité compensatrice de congés payés (ICCP) uniquement sur le salaire de base. Or, l’article L1242-16 impose d’inclure la prime de précarité de 10 % (article L1243-8) dans l’assiette de calcul des congés payés.',
+          'Concrètement, la prime de précarité et l’ICCP se calculent donc en cascade, exactement comme en intérim, ce qui augmente sensiblement le dernier bulletin.',
+        ],
+        example: {
+          title: 'Exemple : fin de CDD de 6 mois à 2 200 € brut/mois (0 jour de CP pris)',
+          lines: [
+            'Total brut perçu sur 6 mois (incluant le dernier mois de juin) : 6 × 2 200 € = 13 200,00 €',
+            'Prime de précarité (10 % × 13 200 €) : 1 320,00 € brut',
+            'ICCP 10 % sur (brut + précarité) : 10 % × (13 200 € + 1 320 €) = 1 452,00 € brut',
+            'Dernier bulletin de juin = 2 200 € + 1 320 € + 1 452 € = 4 972,00 € brut',
+          ],
+          result: 'Solde brut versé : 4 972,00 € (soit ≈ 3 878 € net avant impôt non-cadre)',
+        },
+      },
+      {
+        id: 'signature-contestation',
+        number: '03.',
+        heading: 'Signer ou ne pas signer le reçu : vos délais de contestation',
+        paragraphs: [
+          'Vous n’avez aucune obligation légale de signer le reçu pour solde de tout compte pour recevoir votre paiement ni vos documents de fin de contrat (certificat de travail et attestation France Travail).',
+          'Si vous le signez sans réserve, le reçu devient libératoire pour les sommes qui y figurent au bout de 6 mois (article L1234-20). Si vous ne le signez pas, ou si vous ajoutez la mention « sous réserve de mes droits », vous conservez 3 ans pour réclamer un rappel de salaire ou de congés payés, et 12 mois pour une contestation liée à la rupture.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Quand l’employeur doit-il verser le solde de tout compte ?',
+        answer:
+          'Le solde de tout compte est quérable (et non portable) à la date de fin effective du contrat de travail. En pratique, la majorité des entreprises le versent par virement à la date habituelle de paie de fin de mois, mais il ne peut pas être retardé au-delà de l’échéance normale du cycle de paie.',
+      },
+      {
+        question: 'La prime de précarité est-elle due si le CDD se poursuit en CDI ?',
+        answer:
+          'Non. Si le CDD débouche immédiatement sur un CDI sur le même poste (ou si le salarié refuse une proposition écrite de CDI à rémunération au moins équivalente), la prime de précarité de 10 % n’est pas versée. En revanche, les congés payés non pris restent dus ou sont transférés selon le cas.',
+      },
+    ],
+  },
+  {
+    slug: 'indemnite-conges-payes-calcul-fin-de-contrat-2026',
+    title: 'Calcul de l’indemnité de congés payés 2026 : règle du 1/10e vs maintien de salaire',
+    metaTitle: 'Calcul indemnité congés payés 2026 (1/10e vs maintien & fin de contrat) | BarèmePaie',
+    metaDescription:
+      'Formule légale Art. L3141-24 pour calculer votre indemnité de congés payés (ou ICCP en fin de contrat) en 2026 : tableau comparatif 1/10e vs maintien de salaire et exemple.',
+    excerpt:
+      'Deux méthodes obligatoires, une seule règle : l’employeur doit toujours verser la plus favorable. Découvrez comment comparer le 1/10e et le maintien sur votre fiche de paie.',
+    category: 'Congés, RTT & Temps',
+    readingTimeMin: 6,
+    publishedAt: '2026-11-27',
+    updatedAt: '2026-11-27',
+    updatedLabel: 'Novembre 2026',
+    keyBenchmark: 'Art. L3141-24 : max(règle du 1/10e, maintien de salaire)',
+    primaryKeyword: 'calcul indemnité congés payés',
+    primaryTool: {
+      tab: 'conges-rtt',
+      label: 'Simuler mon indemnité de congés payés',
+      description: 'Comparez automatiquement la règle du dixième et le maintien de salaire en euros.',
+    },
+    relatedToolTabs: ['solde-cdd', 'jours-ouvres', 'brut-net'],
+    takeaway:
+      'L’employeur doit obligatoirement comparer la règle du 1/10e (10 % du brut de référence) et le maintien de salaire, puis verser le montant le plus élevé. Si vous avez perçu des heures supplémentaires ou des primes variables dans l’année, la règle du 1/10e est presque toujours gagnante.',
+    sections: [
+      {
+        id: 'deux-methodes-legales',
+        number: '01.',
+        heading: 'La double méthode obligatoire (Article L3141-24 du Code du travail)',
+        paragraphs: [
+          'Chaque fois que vous prenez des congés payés — ou que vos congés restants vous sont payés en fin de contrat sous forme d’indemnité compensatrice (ICCP) — votre employeur a l’obligation légale de calculer deux montants distincts et d’appliquer le plus avantageux pour vous.',
+          'La règle du dixième correspond à 10 % de la rémunération brute totale perçue pendant la période de référence (en principe du 1er juin N-1 au 31 mai N), proratisée au nombre de jours pris sur le nombre de jours acquis. Le maintien de salaire correspond au salaire exact que vous auriez perçu si vous aviez travaillé durant vos congés.',
+        ],
+        table: {
+          caption: 'Quelle méthode est la plus avantageuse selon votre situation en 2026 ?',
+          headers: ['Situation du salarié', 'Méthode gagnante', 'Pourquoi ?'],
+          rows: [
+            ['Heures sup, commissions ou primes variables fréquentes', 'Règle du 1/10e', 'Intègre le brut variable de toute l’année'],
+            ['Augmentation de salaire récente ou passage à temps plein', 'Maintien de salaire', 'Basé sur le nouveau salaire mensuel plus élevé'],
+            ['Salaire fixe identique toute l’année (sans variable)', 'Équivalent (~1 % d’écart)', 'Varie légèrement selon le nombre de jours du mois'],
+            ['Fin de CDD ou licenciement avec solde de CP', 'Max(1/10e, Maintien)', 'Même double calcul obligatoire pour l’ICCP'],
+          ],
+        },
+      },
+      {
+        id: 'exemple-compare',
+        number: '02.',
+        heading: 'Exemple chiffré : 2 semaines de congés avec heures supplémentaires',
+        paragraphs: [
+          'Prenons un salarié payé 2 600 € brut/mois (non-cadre) qui a accumulé 33 000 € de rémunération brute sur la période de référence grâce à des heures supplémentaires et une prime d’objectif mensuelle, avec 30 jours ouvrables acquis.',
+        ],
+        example: {
+          title: 'Comparaison sur 12 jours ouvrables posés (mois de 26 jours ouvrables)',
+          lines: [
+            'Méthode du 1/10e : 33 000 € × 10 % × (12 ÷ 30) = 3 300 € × 0,40 = 1 320,00 € brut',
+            'Méthode du maintien : 2 600 € × (12 ÷ 26) = 1 200,00 € brut',
+            'Écart constaté : +120,00 € brut en faveur de la règle du dixième',
+          ],
+          result: 'Indemnité obligatoirement retenue : 1 320,00 € brut',
+        },
+      },
+      {
+        id: 'primes-incluses-exclues',
+        number: '03.',
+        heading: 'Quelles primes entrent dans le calcul du 1/10e ?',
+        paragraphs: [
+          'Entrent dans l’assiette du 1/10e : le salaire de base, les majorations d’heures supplémentaires, les primes d’ancienneté, les commissions commerciales, les avantages en nature (logement, véhicule) et l’indemnité de congés payés de l’année précédente.',
+          'En sont en revanche exclus : le 13e mois et la prime de vacances versés globalement pour l’année (périodes travaillées et congés confondus), l’intéressement, la participation, la prime de partage de la valeur (PPV) et les remboursements de frais professionnels.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'L’indemnité compensatrice de congés payés (ICCP) est-elle soumise aux cotisations ?',
+        answer:
+          'Oui. L’ICCP versée lors d’une démission, d’un licenciement, d’une rupture conventionnelle ou d’une fin de CDD a la nature juridique d’un salaire : elle supporte les cotisations sociales habituelles (environ 22 % non-cadre, 25 % cadre) et l’impôt sur le revenu (PAS).',
+      },
+      {
+        question: 'Comment calculer le solde de congés payés en cas de licenciement pour inaptitude ?',
+        answer:
+          'Un salarié licencié pour inaptitude (professionnelle ou non) perçoit intégralement son ICCP pour tous les jours de congés payés acquis et non pris avant son départ, y compris les congés acquis pendant son arrêt maladie (2 jours ouvrables par mois en maladie non professionnelle depuis la loi du 22 avril 2024, 2,5 jours en AT/MP).',
+      },
+    ],
+  },
+  {
+    slug: 'decompte-conges-payes-temps-partiel-jours-ouvrables',
+    title: 'Décompte des congés payés à temps partiel : jours ouvrables, mercredi et jours fériés',
+    metaTitle: 'Décompte congés payés temps partiel 2026 (mercredi, repos, férié) | BarèmePaie',
+    metaDescription:
+      'Pourquoi décompte-t-on le mercredi ou le samedi en congés payés à temps partiel ? Règles officielles en jours ouvrables et jours ouvrés, exemples et cas du jour férié.',
+    excerpt:
+      'Un salarié à 80 % acquiert 30 jours ouvrables comme un temps plein, mais son décompte suit une règle précise du premier jour d’absence jusqu’à la veille de sa reprise.',
+    category: 'Congés, RTT & Temps',
+    readingTimeMin: 6,
+    publishedAt: '2026-11-27',
+    updatedAt: '2026-11-27',
+    updatedLabel: 'Novembre 2026',
+    keyBenchmark: '30 j ouvrables/an même à 80 % · Décompte jusqu’à veille de reprise',
+    primaryKeyword: 'décompte congés payés temps partiel',
+    primaryTool: {
+      tab: 'jours-ouvres',
+      label: 'Compter mes jours ouvrables et ouvrés',
+      description: 'Décomptez exactement jours ouvrables, jours ouvrés et jours fériés entre deux dates.',
+    },
+    relatedToolTabs: ['conges-rtt', 'rtt'],
+    takeaway:
+      'Un salarié à temps partiel acquiert exactement 30 jours ouvrables par an (comme un temps plein). En contrepartie, le décompte démarre le 1er jour où il aurait dû travailler et inclut ses jours habituels de repos (comme le mercredi) jusqu’à la veille de sa reprise — hors jours fériés chômés.',
+    sections: [
+      {
+        id: 'principe-egalite-temps-partiel',
+        number: '01.',
+        heading: 'Pourquoi un temps partiel pose-t-il aussi ses jours habituellement non travaillés ?',
+        paragraphs: [
+          'C’est la source d’incompréhension numéro un sur les bulletins de paie : un salarié à temps partiel (par exemple à 80 % ne travaillant pas le mercredi) acquiert exactement le même volume de congés payés qu’un salarié à temps plein, soit 2,5 jours ouvrables par mois (30 jours par an) ou 25 jours ouvrés par an.',
+          'Pour assurer une stricte égalité de durée de vacances (5 semaines pour tous), la Cour de cassation impose une règle unique : le décompte démarre le 1er jour où le salarié aurait normalement dû travailler, et se poursuit jusqu’à la veille de sa reprise effective — tous les jours ouvrables intermédiaires (mercredi et samedi compris) sont donc décomptés.',
+        ],
+        table: {
+          caption: 'Exemples de décompte en jours ouvrables (salarié à 80 %, repos le mercredi)',
+          headers: ['Congés demandés', '1er jour décompté', 'Veille de reprise', 'Jours décomptés'],
+          rows: [
+            ['Mardi uniquement (retour jeudi)', 'Mardi', 'Mercredi', '2 jours (mar + mer)'],
+            ['Jeudi uniquement (retour vendredi)', 'Jeudi', 'Jeudi', '1 jour (jeu)'],
+            ['Vendredi uniquement (retour lundi)', 'Vendredi', 'Samedi', '2 jours (ven + sam)'],
+            ['Semaine complète (lundi à vendredi)', 'Lundi', 'Samedi', '6 jours ouvrables'],
+          ],
+        },
+      },
+      {
+        id: 'jours-ouvrables-vs-ouvres',
+        number: '02.',
+        heading: 'Jours ouvrables (30 j) vs jours ouvrés (25 j) : quelle différence ?',
+        paragraphs: [
+          'Les jours ouvrables couvrent les 6 jours de la semaine du lundi au samedi (hors dimanche et jours fériés chômés) : 1 semaine de vacances coûte 6 jours sur un compteur de 30 jours. Les jours ouvrés couvrent les 5 jours d’ouverture de l’entreprise (du lundi au vendredi) : 1 semaine coûte 5 jours sur un compteur de 25 jours.',
+          'À temps partiel, si l’entreprise compte en jours ouvrés (25 j/an), le mercredi non travaillé reste décompté lorsqu’il sépare un mardi posé d’une reprise le jeudi, mais le samedi n’est jamais décompté.',
+        ],
+        example: {
+          title: 'Vérifier une erreur fréquente : poser le lundi et le mardi à 80 %',
+          lines: [
+            'Salarié travaillant lun, mar, jeu, ven (repos mercredi). Il pose lun + mar et reprend jeudi.',
+            '1er jour où il aurait dû travailler : lundi.',
+            'Veille de la reprise (jeudi) : mercredi.',
+            'En jours ouvrables comme en jours ouvrés : lundi + mardi + mercredi = 3 jours décomptés.',
+          ],
+          result: 'Décompte exact : 3 jours (et non 2 jours)',
+        },
+      },
+      {
+        id: 'impact-jour-ferie',
+        number: '03.',
+        heading: 'Que se passe-t-il si un jour férié tombe pendant mes congés à temps partiel ?',
+        paragraphs: [
+          'Un jour férié habituellement chômé dans l’entreprise n’est jamais décompté comme un jour de congé payé, même s’il tombe un jour habituellement non travaillé (comme le mercredi de repos ou un samedi en régime de jours ouvrables).',
+          'Ainsi, si vous posez une semaine incluant le 14 juillet (chômé dans l’entreprise), vous ne consommez que 5 jours ouvrables au lieu de 6 (ou 4 jours ouvrés au lieu de 5).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Comment décompter les congés payés si je ne travaille pas le lundi et que je pose le mardi ?',
+        answer:
+          'Le décompte ne commence jamais avant le premier jour où vous auriez dû travailler. Si votre jour de repos habituel est le lundi et que vous posez du mardi au vendredi (reprise le mardi suivant), le premier lundi n’est pas décompté : le compteur démarre le mardi et s’arrête le samedi (5 jours ouvrables), le lundi suivant étant votre jour habituel avant reprise.',
+      },
+      {
+        question: 'Que faire en cas d’erreur de décompte de congés payés par l’employeur ?',
+        answer:
+          'Vérifiez d’abord si votre entreprise décompte en jours ouvrables (base 30) ou en jours ouvrés (base 25), puis comparez la date de premier jour d’absence et la veille de reprise. En cas de trop-décompté (par exemple un jour férié chômé retiré à tort), demandez une régularisation écrite au service paie : le délai de prescription est de 3 ans.',
+      },
+    ],
+  },
+  {
+    slug: 'preavis-demission-cdi-calcul-date-fin-conges-payes',
+    title: 'Préavis de démission CDI 2026 : calcul de la date de fin (1, 2 ou 3 mois) et congés payés',
+    metaTitle: 'Calcul préavis de démission CDI 2026 (1, 2, 3 mois & congés payés) | BarèmePaie',
+    metaDescription:
+      'Calculez la date exacte de fin de votre préavis de démission en CDI (15 jours, 1, 2 ou 3 mois) en jours calendaires, et vérifiez l’impact des congés payés ou d’un arrêt maladie.',
+    excerpt:
+      'Décompte de date à date en jours calendaires, règle de la veille de la date anniversaire et distinction entre congés validés avant ou après l’annonce de la démission.',
+    category: 'Fin de contrat & Chômage',
+    readingTimeMin: 6,
+    publishedAt: '2026-11-27',
+    updatedAt: '2026-11-27',
+    updatedLabel: 'Novembre 2026',
+    keyBenchmark: 'Décompte de date à date (jours calendaires) · CP validés avant = report',
+    primaryKeyword: 'calcul préavis démission',
+    primaryTool: {
+      tab: 'preavis-demission',
+      label: 'Calculer ma date de fin de préavis',
+      description: 'Obtenez votre dernier jour exact en CDI avec gestion automatique des congés payés.',
+    },
+    relatedToolTabs: ['rupture-solde', 'conges-rtt', 'jours-ouvres'],
+    takeaway:
+      'Un préavis de démission se compte de date à date en jours calendaires et expire la veille de la date anniversaire (week-ends inclus). Seuls les congés payés validés avant la notification reportent la date de fin — jamais les RTT ni un arrêt maladie classique.',
+    sections: [
+      {
+        id: 'regle-date-a-date',
+        number: '01.',
+        heading: 'Comment calculer la date exacte de fin de préavis en jours calendaires ?',
+        paragraphs: [
+          'En droit du travail français, un préavis exprimé en mois (1 mois, 2 mois ou 3 mois) se décompte toujours de date à date en jours calendaires — c’est-à-dire week-ends et jours fériés inclus — à compter du jour de réception de la lettre de démission (remise en main propre contre décharge ou 1re présentation d’une LRAR).',
+          'Il expire toujours la veille de la date anniversaire à minuit : par exemple, un préavis d’un mois notifié le 10 mars se termine le 9 avril au soir. Contrairement à une idée reçue, si cette date tombe un samedi, un dimanche ou un jour férié, elle n’est pas reportée au lundi suivant.',
+        ],
+        table: {
+          caption: 'Durées usuelles de préavis de démission en CDI (selon convention collective)',
+          headers: ['Catégorie professionnelle', 'Durée la plus courante', 'Point de départ'],
+          rows: [
+            ['Ouvrier / Employé', '15 jours à 1 mois', 'Réception de la lettre'],
+            ['Technicien / Agent de maîtrise (TAM)', '1 à 2 mois', 'Réception de la lettre'],
+            ['Cadre (Syntec, Métallurgie, Commerce…)', '3 mois', 'Réception de la lettre'],
+            ['Période d’essai (salarié)', '24 h (< 8 j) ou 48 h (≥ 8 j)', 'Notification à l’employeur'],
+          ],
+        },
+      },
+      {
+        id: 'impact-conges-maladie',
+        number: '02.',
+        heading: 'Congés payés, RTT et arrêt maladie : quand le préavis est-il reporté ?',
+        paragraphs: [
+          'Les congés payés validés par l’employeur avant la notification de la démission suspendent le préavis et reportent d’autant la date de fin du contrat. En revanche, des congés demandés et acceptés après l’annonce de la démission ne prolongent pas le préavis, sauf accord écrit exprès des deux parties.',
+          'Un arrêt maladie d’origine non professionnelle ne suspend jamais le préavis : votre contrat prend fin à la date initialement prévue. Seul un arrêt pour accident du travail ou maladie professionnelle survenu pendant le préavis en suspend l’exécution.',
+        ],
+        example: {
+          title: 'Exemple : démission cadre (3 mois) le 15 avril avec 1 semaine de CP déjà validée',
+          lines: [
+            'Remise en main propre contre signature : 15 avril 2026',
+            'Fin théorique de date à date (3 mois) : 14 juillet 2026 au soir',
+            'Congés payés validés en février (du lundi 11 au dimanche 17 mai) : +7 jours calendaires',
+            'Nouvelle date de fin après report : 14 juillet + 7 jours = 21 juillet 2026 au soir',
+          ],
+          result: 'Dernier jour du contrat CDI : mardi 21 juillet 2026 au soir',
+        },
+      },
+      {
+        id: 'dispense-reduction-preavis',
+        number: '03.',
+        heading: 'Réduire ou supprimer son préavis de démission : quels effets sur la paie ?',
+        paragraphs: [
+          'Si vous demandez par écrit à être dispensé de tout ou partie de votre préavis et que l’employeur accepte, le contrat s’arrête à la date convenue et la période non travaillée n’est pas rémunérée.',
+          'À l’inverse, si c’est l’employeur qui vous impose une dispense de préavis de sa propre initiative, il doit vous verser intégralement l’indemnité compensatrice de préavis (comme si vous aviez travaillé jusqu’au terme normal).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Un préavis de démission qui commence le 31 janvier d’une durée d’un mois finit quel jour ?',
+        answer:
+          'Lorsqu’il n’existe pas de quantième identique dans le mois d’arrivée, le préavis se termine le dernier jour de ce mois : un préavis d’un mois notifié le 31 janvier 2026 prend fin le 28 février 2026 au soir.',
+      },
+      {
+        question: 'Les RTT posés pendant un préavis reportent-ils la date de fin ?',
+        answer:
+          'Non. Contrairement aux congés payés validés avant la notification, la prise de jours de RTT pendant un préavis ne suspend pas et ne prolonge pas la durée du préavis.',
+      },
+    ],
+  },
+  {
+    slug: 'heures-supplementaires-complementaires-temps-partiel-2026',
+    title: 'Heures supplémentaires, heures complémentaires (temps partiel) et dimanche : barèmes 2026',
+    metaTitle: 'Calcul heures supplémentaires, complémentaires (temps partiel) et dimanche 2026 | BarèmePaie',
+    metaDescription:
+      'Tableau complet des majorations 2026 : heures supplémentaires (+25 % / +50 %), heures complémentaires temps partiel (+10 % / +25 %), exonération fiscale et majoration du dimanche.',
+    excerpt:
+      'Ne confondez plus heures supplémentaires (temps plein) et heures complémentaires (temps partiel) : taux légaux, plafonds hebdomadaires et exemple chiffré complet.',
+    category: 'Congés, RTT & Temps',
+    readingTimeMin: 7,
+    publishedAt: '2026-11-27',
+    updatedAt: '2026-11-27',
+    updatedLabel: 'Novembre 2026',
+    keyBenchmark: 'Temps plein : +25 % / +50 % · Temps partiel : +10 % / +25 %',
+    primaryKeyword: 'calcul heures supplémentaires',
+    primaryTool: {
+      tab: 'heures-sup',
+      label: 'Calculer mes heures supplémentaires',
+      description: 'Décomptez automatiquement vos tranches +25 % et +50 % et votre salaire majoré.',
+    },
+    relatedToolTabs: ['week', 'brut-net', 'centiemes'],
+    takeaway:
+      'Au-delà de 35 h, les heures supplémentaires sont majorées à +25 % (36e–43e h) puis +50 % (dès la 44e h). À temps partiel, les heures complémentaires sont majorées à +10 % jusqu’à 1/10e du contrat puis +25 % jusqu’à 1/3 (sans jamais atteindre 35 h), avec la même exonération fiscale jusqu’à 7 500 €/an.',
+    sections: [
+      {
+        id: 'sup-vs-complementaires',
+        number: '01.',
+        heading: 'Heures supplémentaires vs heures complémentaires : le tableau des taux 2026',
+        paragraphs: [
+          'En France, les heures effectuées au-delà de la durée contractuelle n’obéissent pas aux mêmes taux selon que vous êtes à temps plein (35 h) ou à temps partiel (< 35 h). Dans les deux cas, le décompte s’effectue par semaine civile (du lundi 0h au dimanche 24h), sauf accord d’annualisation.',
+          'À temps partiel, un salarié ne peut jamais atteindre 35 heures hebdomadaires par le biais d’heures complémentaires : à défaut, le contrat encourt une requalification en CDI à temps plein (article L3123-9).',
+        ],
+        table: {
+          caption: 'Barème légal des majorations horaires en 2026 (à défaut d’accord collectif spécifique)',
+          headers: ['Type d’heures', 'Tranche hebdomadaire', 'Majoration légale', 'Base Code du travail'],
+          rows: [
+            ['Heures supplémentaires (temps plein)', '36e à 43e heure (8 premières)', '+25 %', 'Art. L3121-36'],
+            ['Heures supplémentaires (temps plein)', 'À partir de la 44e heure', '+50 %', 'Art. L3121-36'],
+            ['Heures complémentaires (temps partiel)', 'Jusqu’à 1/10e du contrat', '+10 %', 'Art. L3123-21'],
+            ['Heures complémentaires (temps partiel)', 'De 1/10e à 1/3 (si accord)', '+25 %', 'Art. L3123-29'],
+            ['Dimanche (dérogation du maire)', 'Heures travaillées le dimanche', '+100 % min. + repos', 'Art. L3132-27'],
+          ],
+        },
+      },
+      {
+        id: 'exemple-temps-partiel',
+        number: '02.',
+        heading: 'Exemple chiffré : salarié à temps partiel 24h effectuant 28h',
+        paragraphs: [
+          'Prenons un salarié en contrat temps partiel de 24 heures par semaine, rémunéré 14,00 € brut de l’heure, qui réalise 28 heures sur une semaine (+4 heures complémentaires, dans une entreprise couverte par un accord autorisant jusqu’au 1/3).',
+        ],
+        example: {
+          title: 'Décompte de 4 heures complémentaires sur un contrat 24h à 14,00 €/h',
+          lines: [
+            'Plafond du 1/10e (à +10 %) : 24 h × 10 % = 2,40 h payées à 15,40 €/h → 36,96 € brut',
+            'Heures entre 1/10e et 1/3 (à +25 %) : 4,00 − 2,40 = 1,60 h payées à 17,50 €/h → 28,00 € brut',
+            'Salaire de base de la semaine : 24 h × 14,00 € = 336,00 € brut',
+          ],
+          result: 'Total heures complémentaires : +64,96 € brut (semaine totale : 400,96 € brut)',
+        },
+      },
+      {
+        id: 'dimanche-exoneration',
+        number: '03.',
+        heading: 'Majoration du dimanche et défiscalisation des heures supplémentaires',
+        paragraphs: [
+          'Contrairement à une idée répandue, le Code du travail ne prévoit pas de majoration automatique générale pour le travail du dimanche dans les secteurs bénéficiant d’une dérogation permanente (hôtellerie-restauration, boulangerie, santé) : la majoration (+20 %, +30 %, +50 % ou +100 %) dépend de votre convention collective. Seuls les « dimanches du maire » (commerces de détail) imposent légalement un salaire au moins doublé (+100 %) et un repos compensateur.',
+          'Par ailleurs, les heures supplémentaires et complémentaires bénéficient toutes deux d’une réduction de cotisations salariales vieillesse (jusqu’à 11,31 %) et d’une exonération d’impôt sur le revenu jusqu’à 7 500 € net par an.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Comment calculer un salaire à temps partiel en pourcentage (ex. 80 % ou 70 %) ?',
+        answer:
+          'Un temps partiel à 80 % correspond à 28 h/semaine (121,33 h/mois) et un 70 % à 24,5 h/semaine (106,17 h/mois). Le salaire brut est strictement proportionnel : salaire temps plein × pourcentage (ex. 2 500 € × 80 % = 2 000 € brut).',
+      },
+      {
+        question: 'Les heures supplémentaires sont-elles prises en compte pour les congés payés ?',
+        answer:
+          'Oui. Les heures supplémentaires majorées entrent intégralement dans le salaire brut de référence servant au calcul de la règle du 1/10e de votre indemnité de congés payés.',
+      },
+    ],
+  },
+  {
+    slug: 'indemnite-licenciement-inaptitude-economique-anciennete-2026',
+    title: 'Indemnité de licenciement 2026 : inaptitude, économique, liquidation et 20 ans d’ancienneté',
+    metaTitle: 'Calcul indemnité licenciement 2026 (inaptitude, économique, 20 ans) | BarèmePaie',
+    metaDescription:
+      'Calculez votre indemnité légale de licenciement en 2026 (économique, liquidation judiciaire, inaptitude pro doublée ou non pro) avec exemple détaillé pour 20 ans d’ancienneté.',
+    excerpt:
+      'Seuil des 8 mois, doublement obligatoire en inaptitude professionnelle (AT/MP), garantie AGS en liquidation judiciaire et exemple exact sur 20 ans d’ancienneté.',
+    category: 'Fin de contrat & Chômage',
+    readingTimeMin: 7,
+    publishedAt: '2026-11-27',
+    updatedAt: '2026-11-27',
+    updatedLabel: 'Novembre 2026',
+    keyBenchmark: '1/4 (≤ 10 ans) + 1/3 (> 10 ans) · Doublée (× 2) en inaptitude pro',
+    primaryKeyword: 'calcul indemnité licenciement',
+    primaryTool: {
+      tab: 'licenciement',
+      label: 'Calculer mon indemnité de licenciement',
+      description: 'Simulez l’indemnité légale (1/4 et 1/3) et comparez vos moyennes 12 mois / 3 mois.',
+    },
+    relatedToolTabs: ['rupture-conventionnelle', 'preavis-licenciement', 'chomage-are'],
+    takeaway:
+      'Hors faute grave, l’indemnité légale de licenciement est due dès 8 mois d’ancienneté (1/4 jusqu’à 10 ans, 1/3 au-delà). En cas d’inaptitude d’origine professionnelle (AT/MP), elle est automatiquement doublée sans condition d’ancienneté et s’ajoute à une indemnité égale au préavis.',
+    sections: [
+      {
+        id: 'regles-selon-motif',
+        number: '01.',
+        heading: 'Licenciement économique, inaptitude ou liquidation : quels droits en 2026 ?',
+        paragraphs: [
+          'En CDI, tout licenciement pour motif personnel (hors faute grave ou lourde), pour motif économique ou dans le cadre d’une liquidation judiciaire ouvre droit à l’indemnité légale de licenciement dès 8 mois d’ancienneté ininterrompue (article L1234-9) : 1/4 de mois par année jusqu’à 10 ans, puis 1/3 de mois par année au-delà (article R1234-2).',
+          'En cas de liquidation judiciaire, si l’entreprise ne dispose plus de trésorerie, l’AGS (Assurance de Garantie des Salaires) prend directement le relais pour payer l’indemnité de licenciement, les salaires impayés et l’ICCP dans la limite des plafonds légaux.',
+        ],
+        table: {
+          caption: 'Comparatif des indemnités de licenciement selon le motif en 2026',
+          headers: ['Motif du licenciement', 'Ancienneté min.', 'Montant légal', 'Préavis payé ?'],
+          rows: [
+            ['Personnel (hors faute grave) / Économique', '8 mois', '1/4 (≤ 10 ans) + 1/3 (> 10 ans)', 'Oui (ou CSP en éco)'],
+            ['Inaptitude non professionnelle', '8 mois', 'Indemnité légale simple (1/4 + 1/3)', 'Non (sauf convention)'],
+            ['Inaptitude professionnelle (AT / MP)', 'Aucune (0 mois)', 'Indemnité spéciale DOUBLÉE (× 2)', 'Oui (indemnité égale)'],
+            ['Faute grave ou faute lourde', '—', '0 € (ICCP reste due)', 'Non'],
+          ],
+        },
+      },
+      {
+        id: 'exemple-20-ans',
+        number: '02.',
+        heading: 'Exemple complet : licenciement avec 20 ans d’ancienneté (simple vs inaptitude pro)',
+        paragraphs: [
+          'Pour un salarié justifiant de 20 ans d’ancienneté (préavis inclus dans le décompte d’ancienneté) et d’un salaire de référence de 3 000 € brut/mois, voici la différence majeure entre un licenciement économique / inaptitude non professionnelle et une inaptitude d’origine professionnelle (article L1226-14).',
+        ],
+        example: {
+          title: 'Calcul sur 20 ans d’ancienneté à 3 000 € brut de référence',
+          lines: [
+            'Tranche 1 (années 1 à 10) : 10 × (1/4 × 3 000 €) = 10 × 750 € = 7 500,00 €',
+            'Tranche 2 (années 11 à 20) : 10 × (1/3 × 3 000 €) = 10 × 1 000 € = 10 000,00 €',
+            'Indemnité légale simple (économique, personnel, inaptitude non pro) : 17 500,00 €',
+            'Si inaptitude professionnelle (AT/MP) : 17 500 € × 2 = 35 000,00 € (+ 2 mois d’indemnité de préavis = 6 000 € brut)',
+          ],
+          result: '17 500,00 € (légal simple) · 35 000,00 € (inaptitude professionnelle)',
+        },
+      },
+      {
+        id: 'inaptitude-pieges',
+        number: '03.',
+        heading: 'Deux subtilités cruciales sur le licenciement pour inaptitude',
+        paragraphs: [
+          'En inaptitude non professionnelle, bien que le préavis ne puisse pas être exécuté ni rémunéré, l’article L1234-11 prévoit que la durée théorique du préavis est tout de même ajoutée à l’ancienneté pour calculer le montant de l’indemnité légale de licenciement.',
+          'Par ailleurs, si votre convention collective prévoit une indemnité conventionnelle supérieure à l’indemnité légale simple (cas fréquent dans la Métallurgie, la Chimie ou Syntec), elle s’applique automatiquement à la place du minimum légal (toutefois, en inaptitude professionnelle, on compare le double légal avec l’indemnité conventionnelle simple, sauf clause conventionnelle plus généreuse).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Quel salaire de référence retenir après un long arrêt maladie avant inaptitude ?',
+        answer:
+          'Selon la jurisprudence constante de la Cour de cassation, le salaire de référence est calculé sur les 12 ou les 3 derniers mois précédant l’arrêt de travail (et non sur les indemnités journalières réduites perçues pendant l’arrêt).',
+      },
+      {
+        question: 'L’indemnité légale de licenciement est-elle imposable ?',
+        answer:
+          'Non. L’indemnité légale ou conventionnelle de licenciement (y compris l’indemnité spéciale doublée d’inaptitude professionnelle) est totalement exonérée d’impôt sur le revenu, et exonérée de cotisations sociales et de CSG/CRDS dans la limite du montant légal ou conventionnel (plafonné à 2 PASS).',
+      },
+    ],
+  },
+  {
+    slug: 'calcul-13eme-mois-prorata-brut-net-2026',
+    title: 'Calcul du 13ème mois 2026 : prorata temporis, brut en net et impact d’un arrêt maladie',
+    metaTitle: 'Calcul 13ème mois 2026 (prorata temporis, brut/net & maladie) | BarèmePaie',
+    metaDescription:
+      'Comment calculer votre prime de 13ème mois en 2026 au prorata temporis (entrée ou départ en cours d’année), convertir le brut en net après PAS et connaître l’effet d’un arrêt maladie.',
+    excerpt:
+      'Entrée ou départ en cours d’année, cotisations identiques au salaire normal, effet sur le prélèvement à la source en décembre et règles en cas d’absence maladie.',
+    category: 'Salaires & Impôts',
+    readingTimeMin: 5,
+    publishedAt: '2026-11-27',
+    updatedAt: '2026-11-27',
+    updatedLabel: 'Novembre 2026',
+    keyBenchmark: 'Cotisations identiques au salaire (~75–78 % net avant PAS) · Prorata temporis',
+    primaryKeyword: 'calcul 13ème mois',
+    primaryTool: {
+      tab: 'brut-net',
+      label: 'Simuler mon 13ème mois brut en net',
+      description: 'Sélectionnez « 13 mois » dans notre convertisseur Brut/Net 2026 avec votre taux PAS.',
+    },
+    relatedToolTabs: ['solde-cdd', 'conges-rtt'],
+    takeaway:
+      'Le 13ème mois supporte les mêmes cotisations sociales qu’un salaire normal (~22 % non-cadre, ~25 % cadre) et le prélèvement à la source. En cas d’embauche ou de départ en cours d’année, il se calcule au prorata temporis sauf clause conventionnelle de présence au 31 décembre.',
+    sections: [
+      {
+        id: 'regles-13eme-mois',
+        number: '01.',
+        heading: 'Comment est calculée la prime de 13ème mois ?',
+        paragraphs: [
+          'Le 13ème mois n’est pas imposé par le Code du travail : il résulte de votre convention collective, d’un accord d’entreprise, de votre contrat de travail ou d’un usage. Selon les entreprises, il équivaut soit au salaire brut de base du mois de décembre, soit à 1/12e de la rémunération brute annuelle perçue entre janvier et décembre.',
+          'Il est soumis exactement aux mêmes cotisations sociales salariales qu’un salaire ordinaire (environ 22 % pour un non-cadre et 25 % pour un cadre) ainsi qu’au prélèvement à la source (PAS). Il ne s’agit donc jamais d’une prime « exonérée ».',
+        ],
+        table: {
+          caption: 'Estimation du 13ème mois brut → net avant impôt (taux moyens 2026)',
+          headers: ['13ème mois brut', 'Non-cadre (~78 %)', 'Cadre (~75 %)', 'Fonction publique (~85 %)'],
+          rows: [
+            ['1 867 € (SMIC)', '1 456 €', '1 400 €', '1 587 €'],
+            ['2 400 €', '1 872 €', '1 800 €', '2 040 €'],
+            ['3 000 €', '2 340 €', '2 250 €', '2 550 €'],
+            ['4 000 €', '3 120 €', '3 000 €', '3 400 €'],
+          ],
+        },
+      },
+      {
+        id: 'prorata-temporis',
+        number: '02.',
+        heading: 'Exemple de calcul du 13ème mois au prorata temporis (entrée ou départ)',
+        paragraphs: [
+          'En cas d’embauche ou de départ en cours d’année, le 13ème mois est calculé au prorata du temps de présence (prorata temporis), à condition qu’aucune clause d’ancienneté minimale ou de présence au 31 décembre ne figure dans l’accord collectif ou le contrat.',
+        ],
+        example: {
+          title: 'Embauche le 1er mai 2026 (8 mois sur 12) à 2 400 € brut/mois (non-cadre, PAS 5 %)',
+          lines: [
+            '13ème mois brut au prorata (8 ÷ 12) : 2 400 € × (8 ÷ 12) = 1 600,00 € brut',
+            'Net avant impôt estimé (~78 %) : 1 600 € × 0,78 = 1 248,00 € net avant PAS',
+            'Prélèvement à la source à 5 % (base imposable ≈ 1 296 €) : −64,80 €',
+          ],
+          result: 'Montant net estimé en poche : ≈ 1 183,20 €',
+        },
+      },
+      {
+        id: 'arret-maladie-pas',
+        number: '03.',
+        heading: 'Arrêt maladie et piège du prélèvement à la source en décembre',
+        paragraphs: [
+          'Un arrêt maladie d’origine non professionnelle suspend le contrat de travail : sauf disposition conventionnelle plus favorable assimilant la maladie à du temps de présence, les jours d’absence réduisent proportionnellement le 13ème mois. En revanche, les congés payés, le congé maternité/paternité et l’arrêt pour accident du travail ne le diminuent pas.',
+          'Enfin, si votre 13ème mois est versé en une seule fois sur la paie de décembre et que vous relevez du taux neutre (non personnalisé), le doublement ponctuel du salaire net imposable du mois peut temporairement vous faire passer dans une tranche PAS supérieure : l’excédent sera alors régularisé lors de la déclaration d’impôts au printemps suivant.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Le 13ème mois est-il dû en cas de démission en cours d’année ?',
+        answer:
+          'Cela dépend strictement de l’accord collectif ou du contrat qui l’institue. Si une condition de présence à l’effectif au 31 décembre est expressément prévue, un départ antérieur peut faire perdre le droit au prorata ; en l’absence de clause de présence, le prorata temporis est versé dans le solde de tout compte.',
+      },
+      {
+        question: 'Le 13ème mois compte-t-il dans l’indemnité de licenciement ou de rupture conventionnelle ?',
+        answer:
+          'Oui. Les primes annuelles comme le 13ème mois sont intégrées au salaire de référence des 12 derniers mois (pour leur totalité) et au prorata de 3/12e si la moyenne des 3 derniers mois est retenue.',
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string | null): GuideArticle | undefined {

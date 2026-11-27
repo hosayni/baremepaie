@@ -53,6 +53,13 @@
 - [Jours RTT 2026 et 2027 : forfait 218 jours et contrat 39h](https://baremepaie.com/guides/jours-rtt-2026-2027-forfait-jours-218): Décompte exact calendrier 2026 (9 RTT) vs 2027 (10 RTT), jours fériés et Alsace-Moselle.
 - [Salaire Intérim 2026 : pourquoi IFM + ICP font +21 %](https://baremepaie.com/guides/salaire-interim-ifm-icp-pourquoi-21-pourcent): Mécanisme légal en cascade (Art. L1251-32 & L1251-19), grille 151,67 h et exceptions IFM.
 - [TJM Freelance & Micro-entreprise URSSAF 2026](https://baremepaie.com/guides/tjm-freelance-micro-entreprise-urssaf-2026): Taux 2026 (BNC 25,6 %, BIC 21,2 %), plafonds CA 83 600 €, ACRE 2026 et grille TJM → net mensuel.
+- [Solde de tout compte 2026 (CDD, CDI, démission)](https://baremepaie.com/guides/solde-de-tout-compte-cdd-cdi-demission-2026): Composantes par motif, effet cascade prime de précarité 10 % + ICCP en fin de CDD et délai de contestation de 6 mois.
+- [Indemnité de congés payés 2026 (1/10e vs maintien)](https://baremepaie.com/guides/indemnite-conges-payes-calcul-fin-de-contrat-2026): Comparatif Art. L3141-24, primes incluses/exclues et calcul ICCP en fin de contrat.
+- [Décompte congés payés temps partiel (jours ouvrables, mercredi, férié)](https://baremepaie.com/guides/decompte-conges-payes-temps-partiel-jours-ouvrables): Règle du 1er jour d'absence à la veille de reprise à 80 %, jours ouvrables vs ouvrés et jours fériés chômés.
+- [Préavis de démission CDI 2026 (1, 2, 3 mois & congés payés)](https://baremepaie.com/guides/preavis-demission-cdi-calcul-date-fin-conges-payes): Calcul de date à date en jours calendaires, report par CP validés avant notification et cas maladie / dispense.
+- [Heures supplémentaires, complémentaires (temps partiel) et dimanche 2026](https://baremepaie.com/guides/heures-supplementaires-complementaires-temps-partiel-2026): Barèmes +25 %/+50 % vs +10 %/+25 % temps partiel, exemple chiffré et majoration dimanche.
+- [Indemnité de licenciement 2026 (inaptitude, économique, 20 ans)](https://baremepaie.com/guides/indemnite-licenciement-inaptitude-economique-anciennete-2026): Licenciement économique, AGS liquidation, doublement inaptitude professionnelle (AT/MP) et exemple 20 ans d'ancienneté.
+- [Calcul du 13ème mois 2026 (prorata temporis, brut/net & arrêt maladie)](https://baremepaie.com/guides/calcul-13eme-mois-prorata-brut-net-2026): Conversion brut/net, calcul au prorata d'embauche ou départ, impact maladie et piège PAS de décembre.
 
 ## Méthodologie, Mentions légales & Confidentialité
 
