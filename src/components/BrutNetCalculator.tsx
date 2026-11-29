@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertCircle, Check, Copy } from 'lucide-react';
+import { AlertCircle, Check, Copy, RotateCcw } from 'lucide-react';
 import {
   loadStoredJson,
   readFiniteNumber,
@@ -8,6 +8,7 @@ import {
 } from '../utils/storage';
 import { formatEuro, formatFrenchNumber } from '../utils/timeMath';
 import { validateDecimalRange } from '../utils/validation';
+import { MobileStickyResult } from './MobileStickyResult';
 
 const STORAGE_KEY = 'chronopaie_brut_net_v1';
 
@@ -224,8 +225,27 @@ export function BrutNetCalculator() {
     }
   };
 
+  const handleReset = () => {
+    setStatut('non-cadre');
+    setChargesPct(22);
+    setChargesInput('22');
+    setChargesError(null);
+    setMonthsPerYear(12);
+    setWorkTimePct(100);
+    setWorkTimeInput('100');
+    setWorkTimeError(null);
+    setPasPct(0);
+    setPasInput('0');
+    setPasError(null);
+    setAnnualGross(22404.24);
+    setActiveField(null);
+    setRawDraft('');
+    setAmountError(null);
+    setCopiedSummary(false);
+  };
+
   return (
-    <section aria-label="Convertisseur salaire brut en net France 2026" className="space-y-6">
+    <section aria-label="Convertisseur salaire brut en net France 2026" className="space-y-6 pb-24 lg:pb-0">
       {/* Top 4-column Summary Strip + Tricolore Breakdown Bar */}
       <div className="bg-white border border-slate-200/90 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
         <div className="grid grid-cols-2 lg:grid-cols-4 [&>*]:border-slate-200/80 [&>*:nth-child(odd)]:border-r lg:[&>*:not(:last-child)]:border-r [&>*:nth-child(-n+2)]:border-b lg:[&>*]:border-b-0">
@@ -457,23 +477,33 @@ export function BrutNetCalculator() {
               ))}
             </div>
 
-            <button
-              type="button"
-              onClick={handleCopySummary}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-[#002395]/40 hover:text-[#002395] rounded-md transition-colors cursor-pointer"
-            >
-              {copiedSummary ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
-                  <span className="text-emerald-700">Copié</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Copier le calcul</span>
-                </>
-              )}
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleCopySummary}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-[#002395]/40 hover:text-[#002395] rounded-md transition-colors cursor-pointer"
+              >
+                {copiedSummary ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+                    <span className="text-emerald-700">Copié</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Copier le calcul</span>
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={handleReset}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-[#002395]/40 hover:text-[#002395] rounded-md transition-colors cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Réinitialiser</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -680,6 +710,7 @@ export function BrutNetCalculator() {
           </div>
         </div>
       </div>
+      <MobileStickyResult label="Net après impôt (PAS)" value={formatEuro(monthlyNetAfterTax)} />
     </section>
   );
 }

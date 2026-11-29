@@ -340,6 +340,20 @@ function GuideArticleView({
             </p>
           </div>
 
+          <div className="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-blue-50/70 border border-[#002395]/15 rounded-xl px-4 py-3">
+            <p className="text-xs sm:text-sm text-slate-700">
+              Prêt à appliquer ce guide à votre situation ?
+            </p>
+            <a
+              href={ROUTE_SEO[article.primaryTool.tab].path}
+              onClick={onNavigateTab(article.primaryTool.tab, true)}
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#002395] hover:bg-[#001a70] rounded-lg transition-colors whitespace-nowrap"
+            >
+              <Calculator className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{article.primaryTool.label}</span>
+            </a>
+          </div>
+
           {/* Main Long-Form Editorial Body */}
           <div className="bg-white border border-slate-200/90 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] divide-y divide-slate-200/80">
             {article.sections.map((section) => (
@@ -439,14 +453,14 @@ function GuideArticleView({
                 {article.primaryTool.description}
               </p>
             </div>
-            <button
-              type="button"
+            <a
+              href={ROUTE_SEO[article.primaryTool.tab].path}
               onClick={onNavigateTab(article.primaryTool.tab, true)}
               className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-white bg-[#002395] hover:bg-[#001a70] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Calculator className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Calculer maintenant</span>
-            </button>
+            </a>
           </div>
 
           {/* Article-Specific FAQ Accordion */}

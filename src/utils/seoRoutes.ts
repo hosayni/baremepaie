@@ -417,14 +417,14 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'salaire-interim',
     path: '/calculateur-salaire-interim',
     navLabel: 'Salaire Intérim',
-    title: 'BarèmePaie – Calculateur salaire Intérim 2026 (IFM 10% + ICP 10% = +21%)',
+    title: 'Simulateur Salaire Intérim 2026 : Calcul Brut en Net (IFM + ICP +21%) – BarèmePaie',
     description:
-      'Calculez votre salaire brut et net en intérim en France : taux horaire, heures sup +25%/+50%, IFM 10% et ICP 10% en cascade (+21% exact) selon le Code du travail.',
-    h1: 'Calculateur de salaire Intérim (IFM 10% + ICP 10% en cascade)',
+      'Simulateur gratuit de salaire intérim 2026 : calculez votre net réel avec taux horaire, heures sup +25%/+50%, primes (panier, nuit, déplacement), CET et cascade IFM 10% + ICP 10% (+21%).',
+    h1: 'Simulateur Salaire Intérim 2026 : Calcul Brut en Net (IFM + ICP +21%)',
     subtitleParts: [
-      'IFM 10% (L1251-32) + ICP 10% (L1251-19)',
-      'Effet cascade exact : +21% sur le brut',
-      'Heures sup & conversion brut → net',
+      'IFM 10% (L1251-32) + ICP 10% (L1251-19) = +21%',
+      'Heures sup, primes panier/nuit & option CET',
+      'Export Excel (.csv) & PDF gratuit',
     ],
     geoSummary:
       'En intérim en France, l’Indemnité de Fin de Mission (IFM) représente 10 % du salaire brut de base, et l’Indemnité Compensatrice de Congés Payés (ICP) représente 10 % du total (salaire brut + IFM), soit 11 % du brut de base et exactement +21 % d’indemnités cumulées.',
@@ -438,6 +438,16 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
         question: 'Quand l’IFM de 10 % n’est-elle pas versée en fin de mission d’intérim ?',
         answer:
           'L’IFM n’est pas due en cas d’embauche immédiate en CDI dans l’entreprise utilisatrice, de rupture anticipée à l’initiative de l’intérimaire, de faute grave ou de contrat saisonnier / d’usage sans IFM. L’ICP de 10 % reste en revanche toujours due.',
+      },
+      {
+        question: 'Les primes de panier et de déplacement entrent-elles dans le calcul de l’IFM et de l’ICP ?',
+        answer:
+          'Non. Les indemnités de repas (panier), de petit déplacement et de transport sont des remboursements de frais professionnels exonérés de cotisations sociales dans les limites du barème URSSAF 2026 (7,50 €, 10,40 € ou 21,40 € par repas). Elles s’ajoutent directement à votre net à payer sans entrer dans l’assiette de l’IFM ni de l’ICP.',
+      },
+      {
+        question: 'Que se passe-t-il si je place mon IFM sur un Compte Épargne Temps (CET) ?',
+        answer:
+          'Si vous placez votre IFM (10 %) sur le CET de votre agence d’intérim (Adecco, Manpower, Randstad, Synergie…), elle n’est pas versée sur votre virement mensuel mais épargnée en brut (avec rémunération selon l’accord d’agence). L’ICP de 10 % reste néanmoins calculée sur la base Brut + IFM.',
       },
     ],
     relatedTabs: ['solde-cdd', 'heures-sup', 'brut-net', 'week'],
@@ -475,9 +485,9 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'centiemes',
     path: '/convertisseur-heures-centiemes',
     navLabel: 'Centièmes',
-    title: 'BarèmePaie – Convertisseur heures en centièmes (paie France)',
+    title: 'Convertisseur Heures en Centièmes 2026 (Tableau Minutes ↔ Base 100) – BarèmePaie',
     description:
-      'Convertissez instantanément vos heures et minutes (base 60) en centièmes d’heure (base 100) pour vos fiches de paie françaises.',
+      'Convertissez gratuitement vos heures et minutes en centièmes d’heure (base 100) pour vos fiches de paie françaises, feuilles d’heures intérim et déclarations Pajemploi.',
     h1: 'Convertisseur heures et minutes en centièmes',
     subtitleParts: [
       'Base 60 ↔ Base 100',
@@ -486,7 +496,23 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     ],
     geoSummary:
       'Pour convertir des minutes en centièmes d’heure sur un bulletin de paie français, divisez les minutes par 60 : 15 min = 0,25 h, 30 min = 0,50 h, 45 min = 0,75 h, et 151h40 = 151,67 h.',
-    routeFaqs: [],
+    routeFaqs: [
+      {
+        question: 'Comment convertir des minutes en centièmes d’heure sur une fiche de paie ?',
+        answer:
+          'Divisez le nombre de minutes par 60 puis arrondissez à deux décimales : 15 min = 0,25 h, 30 min = 0,50 h, 45 min = 0,75 h et 40 min = 0,67 h (d’où 151h40 = 151,67 h pour un temps plein 35h/semaine).',
+      },
+      {
+        question: 'Pourquoi les bulletins de paie français utilisent-ils les centièmes d’heure ?',
+        answer:
+          'Les logiciels de paie multiplient directement le nombre d’heures travaillées par le taux horaire brut en base décimale (base 100) afin d’éviter les erreurs d’arrondi liées à la base sexagésimale (60 minutes par heure).',
+      },
+      {
+        question: 'Comment convertir 7h30, 7h45 ou 35h30 en centièmes ?',
+        answer:
+          '7h30 correspond à 7,50 h, 7h45 correspond à 7,75 h et 35h30 correspond à 35,50 h. Pour une heure décimale vers minutes, multipliez la partie décimale par 60 (ex. 0,35 × 60 = 21 minutes).',
+      },
+    ],
     relatedTabs: ['week', 'durations', 'heures-sup', 'salaire-interim'],
   },
   durations: {

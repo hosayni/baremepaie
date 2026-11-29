@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertCircle, Check, Copy, Scale } from 'lucide-react';
+import { AlertCircle, Check, Copy, RotateCcw, Scale } from 'lucide-react';
 import {
   loadStoredJson,
   readFiniteNumber,
@@ -9,6 +9,7 @@ import {
 } from '../utils/storage';
 import { formatEuro, formatFrenchNumber } from '../utils/timeMath';
 import { validateDecimalRange, validateIntRange } from '../utils/validation';
+import { MobileStickyResult } from './MobileStickyResult';
 
 export type DepartureType = 'rupture' | 'licenciement' | 'cdd' | 'demission';
 
@@ -198,8 +199,35 @@ export function RuptureSoldeCalculator({
     }
   };
 
+  const handleReset = () => {
+    setDepartureType(initialDepartureType ?? 'rupture');
+    setAvg12(2600);
+    setAvg12Input('2600');
+    setAvg12Error(null);
+    setAvg3(2750);
+    setAvg3Input('2750');
+    setAvg3Error(null);
+    setYears(5);
+    setYearsInput('5');
+    setYearsError(null);
+    setMonths(6);
+    setMonthsInput('6');
+    setMonthsError(null);
+    setCddTotalGross(18000);
+    setCddInput('18000');
+    setCddError(null);
+    setPrecariteRate(10);
+    setWorkedDaysLastMonth(15);
+    setWorkedInput('15');
+    setWorkedError(null);
+    setUnusedCpDays(8);
+    setCpInput('8');
+    setCpError(null);
+    setCopiedSummary(false);
+  };
+
   return (
-    <section aria-label="Calculateur rupture conventionnelle, licenciement et solde de tout compte" className="space-y-6">
+    <section aria-label="Calculateur rupture conventionnelle, licenciement et solde de tout compte" className="space-y-6 pb-24 lg:pb-0">
       {/* Top 4-column Summary Strip */}
       <div className="bg-white border border-slate-200/90 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
         <div className="grid grid-cols-2 lg:grid-cols-4 [&>*]:border-slate-200/80 [&>*:nth-child(odd)]:border-r lg:[&>*:not(:last-child)]:border-r [&>*:nth-child(-n+2)]:border-b lg:[&>*]:border-b-0">
@@ -559,23 +587,33 @@ export function RuptureSoldeCalculator({
             <p className="text-xs text-slate-500">
               Salaire de référence retenu : <span className="font-mono font-semibold text-slate-900">{formatEuro(refSalary)}</span> (meilleur 3m/12m).
             </p>
-            <button
-              type="button"
-              onClick={handleCopySummary}
-              className="no-print inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-[#002395]/40 hover:text-[#002395] rounded-md transition-colors cursor-pointer"
-            >
-              {copiedSummary ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
-                  <span className="text-emerald-700">Copié</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Copier le solde</span>
-                </>
-              )}
-            </button>
+            <div className="no-print flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleCopySummary}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-[#002395]/40 hover:text-[#002395] rounded-md transition-colors cursor-pointer"
+              >
+                {copiedSummary ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+                    <span className="text-emerald-700">Copié</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Copier le solde</span>
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={handleReset}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-[#002395]/40 hover:text-[#002395] rounded-md transition-colors cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Réinitialiser</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -698,6 +736,7 @@ export function RuptureSoldeCalculator({
           </div>
         </div>
       </div>
+      <MobileStickyResult label="Solde brut estimé" value={formatEuro(totalSoldeBrut)} />
     </section>
   );
 }

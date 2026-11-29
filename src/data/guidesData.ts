@@ -1446,6 +1446,218 @@ export const GUIDES_ARTICLES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: 'prime-panier-nuit-deplacement-interim-2026',
+    title: 'Primes en intérim 2026 (panier, nuit, déplacement) : brut, net et exonération URSSAF',
+    metaTitle: 'Primes intérim 2026 : panier, nuit, déplacement (barème URSSAF) | BarèmePaie',
+    metaDescription:
+      'Quelles primes d’intérim sont exonérées de charges en 2026 ? Barème URSSAF panier repas (7,50 €, 10,40 €, 21,40 €), petit déplacement, prime de nuit et impact sur IFM/ICP.',
+    excerpt:
+      'En intérim, toutes les primes ne se calculent pas de la même façon : certaines sont versées en net sans cotisations (panier, déplacement), d’autres s’ajoutent au brut et augmentent votre IFM et votre ICP (+21 %).',
+    category: 'Intérim & Freelance',
+    readingTimeMin: 6,
+    publishedAt: '2026-11-29',
+    updatedAt: '2026-11-29',
+    updatedLabel: 'Novembre 2026',
+    keyBenchmark: 'Plafonds panier URSSAF 2026 : 7,50 € (site) · 10,40 € (chantier) · 21,40 € (restaurant)',
+    primaryKeyword: 'calcul salaire interim avec prime',
+    primaryTool: {
+      tab: 'salaire-interim',
+      label: 'Simuler mon salaire intérim avec primes',
+      description:
+        'Séparez vos primes soumises (nuit, équipe, rendement) et vos primes exonérées nettes (panier, trajet) pour obtenir votre net exact.',
+    },
+    relatedToolTabs: ['salaire-interim', 'heures-sup', 'brut-net'],
+    takeaway:
+      'En intérim en 2026, les remboursements de frais (panier repas jusqu’à 7,50 € sur site, 10,40 € hors locaux ou 21,40 € au restaurant, et indemnités de petit déplacement URSSAF) sont exonérés de cotisations et versés directement en net, sans entrer dans l’IFM ni l’ICP. À l’inverse, les primes de salaire (nuit, salissure, équipe, rendement, 13e mois) sont brutes et majorent votre IFM (+10 %) et votre ICP (+10 % en cascade).',
+    sections: [
+      {
+        id: 'primes-soumises-vs-exonerees',
+        number: '01.',
+        heading: 'Primes soumises (brut) vs primes exonérées (net) : la règle essentielle',
+        paragraphs: [
+          'Sur une fiche de paie d’intérim (Adecco, Manpower, Randstad, Synergie, Crit…), l’erreur la plus fréquente consiste à additionner toutes les primes au même endroit. En droit social français, le traitement dépend de la nature de la prime : remboursement de frais professionnels ou complément de salaire.',
+          'En vertu du principe d’égalité de traitement (Art. L1251-18 du Code du travail), un intérimaire a droit aux mêmes primes et accessoires de salaire que les salariés permanents de l’entreprise utilisatrice occupant le même poste.',
+        ],
+        bullets: [
+          'Primes soumises à cotisations (en haut de bulletin, dans le Brut) : majoration de nuit, prime d’équipe, prime de froid/salissure, prime de rendement ou d’habillage, 13e mois proratisé. Elles entrent dans l’assiette de l’IFM (10 %) et de l’ICP (10 %).',
+          'Primes exonérées de cotisations (en bas de bulletin, ajoutées au Net) : indemnité de panier repas, indemnité de petit ou grand déplacement, prise en charge à 50 % des transports en commun. Elles ne subissent pas de charges salariales dans les limites URSSAF et n’entrent pas dans le calcul de l’IFM/ICP.',
+          'Cas de dépassement du plafond URSSAF : si l’entreprise verse un panier de 9,50 € sur site (plafond 7,50 € en 2026), les 7,50 € restent exonérés en net et seuls les 2,00 € excédentaires sont réintégrés en brut soumis à cotisations.',
+        ],
+      },
+      {
+        id: 'bareme-urssaf-panier-2026',
+        number: '02.',
+        heading: 'Barème URSSAF 2026 des primes de panier repas en intérim',
+        paragraphs: [
+          'Au 1er janvier 2026, l’URSSAF a revalorisé les limites d’exonération des indemnités forfaitaires de repas. Tant que le montant versé par jour travaillé respecte ces plafonds et les conditions d’attribution (horaires décalés, travail posté, nuit ou déplacement), la prime est 100 % nette d’impôt et de charges.',
+        ],
+        table: {
+          caption: 'Plafonds officiels d’exonération URSSAF 2026 — Indemnités de repas (par repas)',
+          headers: ['Situation du salarié intérimaire', 'Plafond URSSAF 2026', 'Impact IFM / ICP'],
+          rows: [
+            ['Repas sur le lieu de travail (travail posté, équipe, nuit)', '7,50 € net / jour', 'Non inclus (frais pro)'],
+            ['Déplacement hors locaux / chantier (sans restaurant)', '10,40 € net / jour', 'Non inclus (frais pro)'],
+            ['Déplacement professionnel contraint au restaurant', '21,40 € net / jour', 'Non inclus (frais pro)'],
+          ],
+        },
+        legalNote:
+          'Source : barème officiel des frais professionnels URSSAF applicable au 1er janvier 2026 (urssaf.fr et entreprendre.service-public.gouv.fr).',
+      },
+      {
+        id: 'deplacement-et-nuit-interim',
+        number: '03.',
+        heading: 'Indemnités de petit déplacement et majoration de nuit',
+        paragraphs: [
+          'Dans le BTP, la logistique et l’industrie, les intérimaires en déplacement perçoivent souvent une indemnité de trajet/transport (petit déplacement) exonérée selon la distance aller-retour quotidienne (barème URSSAF 2026 : par exemple 12,10 €/jour pour 30 à 40 km A/R, 15,20 €/jour pour 40 à 50 km A/R, 18,20 €/jour pour 50 à 60 km A/R).',
+          'À l’inverse, la majoration des heures de nuit (souvent +10 % à +25 % entre 21h et 6h selon la convention collective de l’entreprise utilisatrice) constitue un élément de salaire brut à part entière : elle augmente automatiquement votre salaire brut de base, votre IFM de 10 % et votre ICP de 10 % en cascade.',
+        ],
+        example: {
+          title: 'Exemple chiffré 2026 : mission 151,67 h à 13,00 €/h + 150 € prime de nuit + 20 paniers à 7,50 €',
+          lines: [
+            'Salaire de base (151,67 h × 13,00 €) : 1 971,71 € brut',
+            'Prime de nuit soumise : + 150,00 € brut → Brut de base = 2 121,71 €',
+            'IFM (10 % sur 2 121,71 €) : + 212,17 € brut',
+            'ICP (10 % sur 2 121,71 + 212,17 €) : + 233,39 € brut → Total brut = 2 567,27 €',
+            'Net après cotisations (~22 %) : 2 002,47 €',
+            'Paniers repas exonérés (20 × 7,50 €) : + 150,00 € net (0 % charges)',
+          ],
+          result: 'Net total versé sur votre compte (avant PAS) : ≈ 2 152,47 €',
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: 'La prime de panier en intérim est-elle imposable ?',
+        answer:
+          'Non. Tant qu’elle respecte les conditions d’attribution et les plafonds URSSAF 2026 (7,50 € sur site, 10,40 € sur chantier/hors locaux ou 21,40 € au restaurant), la prime de panier est exonérée de cotisations sociales et d’impôt sur le revenu.',
+      },
+      {
+        question: 'Peut-on cumuler une prime de panier et des titres-restaurant le même jour ?',
+        answer:
+          'Non. Un même repas ne peut pas être indemnisé deux fois : vous percevez soit une indemnité de panier repas, soit un titre-restaurant pour une même journée travaillée.',
+      },
+      {
+        question: 'La prime de nuit ou d’équipe augmente-t-elle mon IFM de 10 % ?',
+        answer:
+          'Oui. Toutes les primes liées au travail effectif (nuit, équipe, dimanche, froid, salissure, rendement) s’ajoutent au salaire brut de base et augmentent donc mécaniquement l’IFM (10 %) et l’ICP (10 % en cascade).',
+      },
+      {
+        question: 'Où saisir mes paniers repas dans le simulateur salaire intérim BarèmePaie ?',
+        answer:
+          'Saisissez le total mensuel de vos paniers et indemnités de trajet dans le champ « Primes exonérées nettes » (ajoutées au net sans cotisations), et vos primes de nuit ou de rendement dans le champ « Primes soumises à IFM/ICP ».',
+      },
+    ],
+  },
+  {
+    slug: 'fiche-de-paie-interim-heures-sup-cet-2026',
+    title: 'Fiche de paie intérim 2026 (Adecco, Manpower, Randstad) : heures sup, CET et vérification du net',
+    metaTitle: 'Fiche de paie intérim 2026 : heures sup, CET et calcul net | BarèmePaie',
+    metaDescription:
+      'Comment lire et vérifier votre fiche de paie intérim en 2026 (Adecco, Manpower, Randstad, Synergie) : décompte des heures sup à la semaine, CET, IFM/ICP et net à payer.',
+    excerpt:
+      'Un bulletin de paie intérimaire comporte des règles propres : heures supplémentaires décomptées à la semaine civile, indemnités versées en fin de mission ou placées sur un CET, et taux de charges spécifique.',
+    category: 'Intérim & Freelance',
+    readingTimeMin: 6,
+    publishedAt: '2026-11-29',
+    updatedAt: '2026-11-29',
+    updatedLabel: 'Novembre 2026',
+    keyBenchmark: 'Heures sup intérim : calcul à la semaine (36e–43e h à +25 %, ≥44e h à +50 %)',
+    primaryKeyword: 'calculer un salaire interim',
+    primaryTool: {
+      tab: 'salaire-interim',
+      label: 'Vérifier ma fiche de paie intérim',
+      description:
+        'Comparez votre bulletin Adecco, Manpower ou Randstad ligne par ligne avec notre simulateur 2026 (heures sup, CET et IFM/ICP).',
+    },
+    relatedToolTabs: ['salaire-interim', 'heures-sup', 'centiemes'],
+    takeaway:
+      'En intérim, les heures supplémentaires se décomptent toujours à la semaine civile (du lundi 0h au dimanche 24h) et bénéficient des majorations +25 % puis +50 % ainsi que de l’exonération salariale sur heures supplémentaires. Si vous utilisez un Compte Épargne Temps (CET), votre IFM est épargnée en brut au lieu d’être virée chaque mois, mais votre ICP reste calculée sur Brut + IFM.',
+    sections: [
+      {
+        id: 'heures-sup-semaine-interim',
+        number: '01.',
+        heading: 'Heures supplémentaires en intérim : pourquoi le calcul se fait à la semaine',
+        paragraphs: [
+          'Contrairement à certains salariés mensualisés, les heures supplémentaires d’un intérimaire sont calculées semaine par semaine (du lundi au dimanche), même si votre fiche de paie est établie mensuellement autour du 10 ou du 12 du mois suivant.',
+          'Par exemple, si vous travaillez 40 heures la première semaine et 30 heures la deuxième semaine, la première semaine génère bien 5 heures supplémentaires majorées à +25 % (de la 36e à la 40e heure) : les deux semaines ne se compensent pas entre elles, sauf accord d’aménagement du temps de travail applicable dans l’entreprise utilisatrice.',
+        ],
+        table: {
+          caption: 'Barème légal des heures supplémentaires en intérim (base 35h — Art. L3121-36)',
+          headers: ['Tranche hebdomadaire', 'Majoration légale', 'Inclus dans IFM + ICP ?'],
+          rows: [
+            ['De la 1re à la 35e heure', 'Taux normal (100 %)', 'Oui (+21 % en cascade)'],
+            ['De la 36e à la 43e heure (8 premières HS)', '+25 % (taux × 1,25)', 'Oui (+21 % sur le montant majoré)'],
+            ['À partir de la 44e heure', '+50 % (taux × 1,50)', 'Oui (+21 % sur le montant majoré)'],
+          ],
+        },
+        legalNote:
+          'Astuce paie : sur vos bulletins Adecco, Manpower ou Randstad, les heures apparaissent en centièmes d’heure (ex. 38h30 = 38,50 h). Utilisez notre convertisseur heures ↔ centièmes pour vérifier vos relevés d’heures.',
+      },
+      {
+        id: 'fonctionnement-cet-interim',
+        number: '02.',
+        heading: 'Compte Épargne Temps (CET) : quel impact sur votre virement mensuel ?',
+        paragraphs: [
+          'La plupart des grandes agences d’intérim proposent un Compte Épargne Temps (CET) permettant de placer tout ou partie de vos IFM (10 %), de vos ICP ou de vos primes. Le capital épargné est souvent rémunéré à un taux fixé par l’accord de l’agence et reste déblocable sur demande.',
+          'Attention toutefois lors de la lecture de votre fiche de paie : lorsque vous placez votre IFM sur votre CET, son montant brut est mis de côté sur votre compte épargne au lieu d’être soumis immédiatement aux cotisations salariales et versé sur votre compte bancaire. Les cotisations sociales et l’impôt ne seront prélevés qu’au moment du déblocage en argent.',
+        ],
+        bullets: [
+          'Sans CET : votre IFM et votre ICP sont versées en fin de mission (ou chaque mois selon contrat) dans votre net à payer.',
+          'Avec CET sur l’IFM : votre virement mensuel est inférieur d’environ 7,8 % (part nette de l’IFM), mais vous constituez une épargne brute rémunérée à débloquer plus tard.',
+          'Calcul de l’ICP : même lorsque l’IFM est placée sur CET, l’ICP de 10 % continue de se calculer sur le total Brut de base + IFM.',
+        ],
+      },
+      {
+        id: 'checklist-verification-bulletin',
+        number: '03.',
+        heading: 'Checklist en 5 points pour vérifier sa fiche de paie intérim',
+        paragraphs: [
+          'Avant d’archiver votre bulletin mensuel, contrôlez systématiquement ces cinq éléments clés en les saisissant dans notre simulateur salaire intérim.',
+        ],
+        bullets: [
+          '1. Le total d’heures en centièmes : vérifiez que vos relevés hebdomadaires (signés par le chef d’équipe) correspondent aux heures normales et heures sup affichées.',
+          '2. Le taux horaire brut : il doit être au moins égal au SMIC 2026 (12,31 €/h) ou au salaire de référence du poste dans l’entreprise utilisatrice.',
+          '3. Le versement de l’IFM (10 %) et de l’ICP (10 %) : pour une mission terminée dans le mois (sans embauche immédiate en CDI), les deux lignes doivent apparaître.',
+          '4. Les frais exonérés en bas de bulletin : contrôlez le nombre exact de jours de paniers repas et d’indemnités de déplacement.',
+          '5. Les acomptes éventuels : si vous avez demandé un acompte en cours de mois, il est déduit tout en bas, juste avant le « Net payé ».',
+        ],
+        example: {
+          title: 'Exemple : 151,67 h normales + 8 h sup (+25 %) à 13,50 €/h — Comparaison Sans CET vs Avec CET (IFM)',
+          lines: [
+            'Heures normales (151,67 h × 13,50 €) : 2 047,55 € brut',
+            'Heures sup +25 % (8 h × 16,875 €) : 135,00 € brut → Brut de base = 2 182,55 €',
+            'IFM (10 %) : 218,26 € brut · ICP (10 % sur brut + IFM) : 240,08 € brut',
+            'Sans CET → Total brut = 2 640,89 € → Net estimé (~78 %) : 2 059,89 €',
+            'Avec IFM placée sur CET → Brut versé = 2 422,63 € → Net estimé : 1 889,65 € + 218,26 € brut sur CET',
+          ],
+          result: 'Écart de trésorerie immédiate : 170,24 € net placés en épargne CET (218,26 € brut)',
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: 'Les heures supplémentaires en intérim bénéficient-elles de la réduction de cotisations salariales ?',
+        answer:
+          'Oui. Comme tout salarié du privé, un intérimaire bénéficie de la réduction de cotisations salariales (jusqu’à 11,31 %) et de l’exonération d’impôt sur le revenu sur la rémunération des heures supplémentaires dans la limite annuelle légale.',
+      },
+      {
+        question: 'Quand reçoit-on l’IFM et l’ICP sur une mission qui dure plusieurs mois ?',
+        answer:
+          'En règle générale, l’IFM et l’ICP sont versées à l’issue de chaque contrat de mission (ou lors du renouvellement selon la pratique de l’agence). Certaines agences proposent le paiement mensuel sur demande ou le placement sur CET.',
+      },
+      {
+        question: 'Pourquoi mon net à payer intérim est-il différent entre deux agences pour le même taux horaire ?',
+        answer:
+          'L’écart provient généralement du placement éventuel sur CET, de la mutuelle intérimaire (Intérimaires Santé, obligatoire après 414 heures), du taux de prélèvement à la source (PAS) ou de la présence d’acomptes.',
+      },
+      {
+        question: 'L’IFM est-elle calculée sur les heures supplémentaires ?',
+        answer:
+          'Oui. L’IFM de 10 % s’applique sur la totalité de la rémunération brute totale perçue pendant la mission, ce qui inclut les heures normales, les heures supplémentaires majorées (+25 % / +50 %) et les primes soumises.',
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string | null): GuideArticle | undefined {
@@ -1454,9 +1666,7 @@ export function getGuideBySlug(slug: string | null): GuideArticle | undefined {
 }
 
 export function getGuidesForCalculator(tab: ActiveTab): GuideArticle[] {
-  const exact = GUIDES_ARTICLES.filter(
-    (a) => a.primaryTool.tab === tab || a.relatedToolTabs.includes(tab),
-  );
-  if (exact.length > 0) return exact.slice(0, 3);
-  return GUIDES_ARTICLES.slice(0, 2);
+  return GUIDES_ARTICLES.filter(
+    (article) => article.primaryTool.tab === tab || article.relatedToolTabs.includes(tab),
+  ).slice(0, 3);
 }

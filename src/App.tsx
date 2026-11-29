@@ -1,21 +1,9 @@
-import { MouseEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, Printer } from 'lucide-react';
-import { AssmatCongesCalculator } from './components/AssmatCongesCalculator';
-import { BrutNetCalculator } from './components/BrutNetCalculator';
-import { CentiemesConverter } from './components/CentiemesConverter';
-import { ChomageAreCalculator } from './components/ChomageAreCalculator';
-import { CongesRttCalculator } from './components/CongesRttCalculator';
-import { DurationCalculator } from './components/DurationCalculator';
+import { lazy, MouseEvent, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronDown, Printer, Search, X } from 'lucide-react';
+import type { DepartureType } from './components/RuptureSoldeCalculator';
 import { GuideFaq } from './components/GuideFaq';
 import { GuidesHub } from './components/GuidesHub';
-import { InterimSalaryCalculator } from './components/InterimSalaryCalculator';
-import { JoursOuvresCalculator } from './components/JoursOuvresCalculator';
-import { PreavisCalculator } from './components/PreavisCalculator';
-import { PrimeAncienneteCalculator } from './components/PrimeAncienneteCalculator';
-import { DepartureType, RuptureSoldeCalculator } from './components/RuptureSoldeCalculator';
-import { TjmFreelanceCalculator } from './components/TjmFreelanceCalculator';
 import { TrustPages } from './components/TrustPages';
-import { WorkWeekCalculator } from './components/WorkWeekCalculator';
 import { getGuideBySlug } from './data/guidesData';
 import {
   ActiveTab,
@@ -31,6 +19,72 @@ import {
   buildTimesheetCsv,
   calculateWeekTotals,
 } from './utils/timeMath';
+
+const AssmatCongesCalculator = lazy(() =>
+  import('./components/AssmatCongesCalculator').then((module) => ({
+    default: module.AssmatCongesCalculator,
+  })),
+);
+const BrutNetCalculator = lazy(() =>
+  import('./components/BrutNetCalculator').then((module) => ({
+    default: module.BrutNetCalculator,
+  })),
+);
+const CentiemesConverter = lazy(() =>
+  import('./components/CentiemesConverter').then((module) => ({
+    default: module.CentiemesConverter,
+  })),
+);
+const ChomageAreCalculator = lazy(() =>
+  import('./components/ChomageAreCalculator').then((module) => ({
+    default: module.ChomageAreCalculator,
+  })),
+);
+const CongesRttCalculator = lazy(() =>
+  import('./components/CongesRttCalculator').then((module) => ({
+    default: module.CongesRttCalculator,
+  })),
+);
+const DurationCalculator = lazy(() =>
+  import('./components/DurationCalculator').then((module) => ({
+    default: module.DurationCalculator,
+  })),
+);
+const InterimSalaryCalculator = lazy(() =>
+  import('./components/InterimSalaryCalculator').then((module) => ({
+    default: module.InterimSalaryCalculator,
+  })),
+);
+const JoursOuvresCalculator = lazy(() =>
+  import('./components/JoursOuvresCalculator').then((module) => ({
+    default: module.JoursOuvresCalculator,
+  })),
+);
+const PreavisCalculator = lazy(() =>
+  import('./components/PreavisCalculator').then((module) => ({
+    default: module.PreavisCalculator,
+  })),
+);
+const PrimeAncienneteCalculator = lazy(() =>
+  import('./components/PrimeAncienneteCalculator').then((module) => ({
+    default: module.PrimeAncienneteCalculator,
+  })),
+);
+const RuptureSoldeCalculator = lazy(() =>
+  import('./components/RuptureSoldeCalculator').then((module) => ({
+    default: module.RuptureSoldeCalculator,
+  })),
+);
+const TjmFreelanceCalculator = lazy(() =>
+  import('./components/TjmFreelanceCalculator').then((module) => ({
+    default: module.TjmFreelanceCalculator,
+  })),
+);
+const WorkWeekCalculator = lazy(() =>
+  import('./components/WorkWeekCalculator').then((module) => ({
+    default: module.WorkWeekCalculator,
+  })),
+);
 
 const STORAGE_KEY = 'chronopaie_timesheet_v1';
 
@@ -64,6 +118,24 @@ function setLinkHref(selector: string, href: string) {
   if (el) {
     el.setAttribute('href', href);
   }
+}
+
+function CalculatorSkeleton() {
+  return (
+    <section
+      role="status"
+      aria-label="Chargement du calculateur"
+      className="bg-white border border-slate-200/90 rounded-xl p-6 space-y-4"
+    >
+      <span className="sr-only">Chargement du calculateur…</span>
+      <div className="h-5 w-56 max-w-full rounded bg-slate-200 animate-pulse" />
+      <div className="h-24 rounded-lg bg-slate-100 animate-pulse" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="h-12 rounded-lg bg-slate-100 animate-pulse" />
+        <div className="h-12 rounded-lg bg-slate-100 animate-pulse" />
+      </div>
+    </section>
+  );
 }
 
 const PRIMARY_DESKTOP_TABS: ActiveTab[] = [
@@ -215,6 +287,45 @@ const MOBILE_QUICK_TABS: Array<{ key: ActiveTab; label: string }> = [
   { key: 'guides', label: 'Guides 2026' },
 ];
 
+const TOOL_SEARCH_GROUPS: Array<{ heading: string; keys: ActiveTab[] }> = [
+  {
+    heading: 'Temps & Horaires',
+    keys: ['week', 'heures-sup', 'jours-ouvres', 'centiemes', 'durations'],
+  },
+  {
+    heading: 'Salaires & Indépendants',
+    keys: ['brut-net', 'prime-anciennete', 'salaire-interim', 'tjm-freelance'],
+  },
+  {
+    heading: 'Fin de contrat & Chômage',
+    keys: [
+      'rupture-solde',
+      'rupture-conventionnelle',
+      'licenciement',
+      'solde-tout-compte',
+      'solde-cdd',
+      'preavis-demission',
+      'preavis-licenciement',
+      'chomage-are',
+    ],
+  },
+  {
+    heading: 'Aides CAF & Famille',
+    keys: ['conges-rtt', 'conges-assmat', 'rtt'],
+  },
+];
+
+const TOOL_SEARCH_TERMS: Partial<Record<ActiveTab, string>> = {
+  week: 'feuille de temps pointage horaires',
+  'heures-sup': 'majorations heures supplémentaires',
+  'brut-net': 'salaire net impôt prélèvement à la source',
+  'conges-assmat': 'nounou pajemploi assistante maternelle',
+  'chomage-are': 'allocation chômage france travail',
+  'salaire-interim': 'intérimaire ifm icp panier',
+  'tjm-freelance': 'micro entrepreneur urssaf revenu indépendant',
+  centiemes: 'base 60 base 100 minutes heures',
+};
+
 const FOOTER_GROUPS: Array<{ heading: string; keys: ActiveTab[] }> = [
   {
     heading: 'Temps & Horaires',
@@ -253,6 +364,13 @@ function getDepartureTypeForTab(tab: ActiveTab): DepartureType | undefined {
   return undefined;
 }
 
+function normalizeSearchText(value: string): string {
+  return value
+    .toLocaleLowerCase('fr-FR')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
 export default function App() {
   const initial = useMemo(() => loadInitialState(), []);
   const initialRoute = useMemo(() => resolveRouteFromPath(window.location.pathname), []);
@@ -262,7 +380,10 @@ export default function App() {
   const [settings, setSettings] = useState<WeekSettings>(initial.settings);
   const [lastSavedAt, setLastSavedAt] = useState<string | null>(null);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [toolSearchOpen, setToolSearchOpen] = useState(false);
+  const [toolSearchQuery, setToolSearchQuery] = useState('');
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const toolSearchInputRef = useRef<HTMLInputElement>(null);
 
   const totals = useMemo(() => calculateWeekTotals(days, settings), [days, settings]);
   const currentSeo = ROUTE_SEO[activeTab];
@@ -271,6 +392,26 @@ export default function App() {
     [activeTab, guideSlug],
   );
   const isMoreTabActive = ALL_MORE_KEYS.has(activeTab);
+  const filteredToolGroups = useMemo(() => {
+    const query = normalizeSearchText(toolSearchQuery.trim());
+    return TOOL_SEARCH_GROUPS.map((group) => ({
+      ...group,
+      keys: group.keys.filter((key) => {
+        const route = ROUTE_SEO[key];
+        const searchableText = normalizeSearchText(
+          [
+            route.navLabel,
+            route.title,
+            route.h1,
+            route.description,
+            route.geoSummary,
+            TOOL_SEARCH_TERMS[key] ?? '',
+          ].join(' '),
+        );
+        return !query || searchableText.includes(query);
+      }),
+    })).filter((group) => group.keys.length > 0);
+  }, [toolSearchQuery]);
 
   // Sync browser back/forward navigation
   useEffect(() => {
@@ -303,6 +444,16 @@ export default function App() {
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [moreOpen]);
+
+  useEffect(() => {
+    if (!toolSearchOpen) return;
+    toolSearchInputRef.current?.focus();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setToolSearchOpen(false);
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [toolSearchOpen]);
 
   // Update title, meta tags, hreflang, canonical, and per-route JSON-LD (SEO + GEO + Article)
   useEffect(() => {
@@ -483,6 +634,7 @@ export default function App() {
     setActiveTab(tab);
     setGuideSlug(null);
     setMoreOpen(false);
+    setToolSearchOpen(false);
     if (scrollTop) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -497,6 +649,7 @@ export default function App() {
     setActiveTab('guides');
     setGuideSlug(slug);
     setMoreOpen(false);
+    setToolSearchOpen(false);
     if (scrollTop) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -590,11 +743,16 @@ export default function App() {
     activeTab === 'licenciement' ||
     activeTab === 'solde-tout-compte' ||
     activeTab === 'solde-cdd';
+  const hasMobileStickyResult =
+    activeTab === 'salaire-interim' ||
+    activeTab === 'brut-net' ||
+    activeTab === 'tjm-freelance' ||
+    isRuptureRoute;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F7FB] text-slate-900">
       {/* Sticky Civic Ribbon + Top Bar Contract: Brand — 6 top-level items — 1 primary CTA */}
-      <div className="no-print sticky top-0 z-30">
+      <div className="no-print sticky top-0 z-30 relative">
         <div className="h-[3px] w-full grid grid-cols-3" aria-hidden="true">
           <div className="bg-[#002395]" />
           <div className="bg-white" />
@@ -691,22 +849,101 @@ export default function App() {
               </div>
             </nav>
 
-            <div className="flex items-center shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                aria-label={toolSearchOpen ? 'Fermer la recherche' : 'Rechercher un simulateur'}
+                aria-expanded={toolSearchOpen}
+                aria-controls="tool-search-panel"
+                onClick={() => {
+                  setToolSearchOpen((open) => !open);
+                  setMoreOpen(false);
+                }}
+                className="inline-flex items-center justify-center w-9 h-9 text-slate-600 hover:text-[#002395] hover:bg-blue-50 rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#002395]"
+              >
+                {toolSearchOpen ? (
+                  <X className="w-4 h-4" aria-hidden="true" />
+                ) : (
+                  <Search className="w-4 h-4" aria-hidden="true" />
+                )}
+              </button>
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#002395] hover:bg-[#001a70] active:bg-[#001458] rounded-lg shadow-[0_1px_2px_rgba(0,35,149,0.22)] transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#002395] focus-visible:ring-offset-2 whitespace-nowrap shrink-0 cursor-pointer"
+                aria-label="Imprimer ou enregistrer en PDF"
+                className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 text-xs font-semibold text-white bg-[#002395] hover:bg-[#001a70] active:bg-[#001458] rounded-lg shadow-[0_1px_2px_rgba(0,35,149,0.22)] transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#002395] focus-visible:ring-offset-2 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Imprimer / PDF</span>
+                <span className="hidden sm:inline">Imprimer / PDF</span>
               </button>
             </div>
           </div>
         </header>
+        {toolSearchOpen && (
+          <div
+            id="tool-search-panel"
+            className="absolute inset-x-0 top-full bg-white border-b border-slate-200 shadow-[0_12px_24px_rgba(15,23,42,0.10)]"
+          >
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 space-y-4">
+              <div className="relative">
+                <label htmlFor="tool-search" className="sr-only">
+                  Rechercher un simulateur
+                </label>
+                <Search
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"
+                  aria-hidden="true"
+                />
+                <input
+                  ref={toolSearchInputRef}
+                  id="tool-search"
+                  type="search"
+                  value={toolSearchQuery}
+                  onChange={(event) => setToolSearchQuery(event.target.value)}
+                  placeholder="Rechercher un simulateur…"
+                  className="w-full pl-9 pr-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#002395]"
+                />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-h-[50vh] overflow-y-auto">
+                {filteredToolGroups.map((group) => (
+                  <section key={group.heading} aria-label={group.heading} className="space-y-1">
+                    <h2 className="px-2 py-1 text-xs font-semibold text-slate-500">
+                      {group.heading}
+                    </h2>
+                    {group.keys.map((key) => (
+                      <a
+                        key={key}
+                        href={ROUTE_SEO[key].path}
+                        onClick={navigateToTab(key, true)}
+                        className="block rounded-lg px-2 py-2 hover:bg-blue-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#002395]"
+                      >
+                        <span className="block text-sm font-medium text-slate-800">
+                          {ROUTE_SEO[key].navLabel}
+                        </span>
+                        <span className="block mt-0.5 text-xs text-slate-500 line-clamp-2">
+                          {ROUTE_SEO[key].description}
+                        </span>
+                      </a>
+                    ))}
+                  </section>
+                ))}
+                {filteredToolGroups.length === 0 && (
+                  <p className="sm:col-span-2 lg:col-span-4 py-4 text-sm text-slate-500">
+                    Aucun simulateur ne correspond à cette recherche.
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Main Workspace */}
-      <main id="top" className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-7">
+      <main
+        id="top"
+        className={`flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-7 ${
+          hasMobileStickyResult ? 'pb-28 lg:pb-9' : ''
+        }`}
+      >
         {/* Universal Print / PDF Header (shown only when exporting to PDF / printing) */}
         <div className="hidden print-only pb-4 mb-2 border-b-2 border-[#002395]">
           <div className="flex items-start justify-between gap-4">
@@ -754,6 +991,17 @@ export default function App() {
                 <span aria-hidden="true" className="text-[#ED2939] font-bold">·</span>
                 <span>{currentSeo.subtitleParts[2]}</span>
               </div>
+            )}
+            {!isTrustTab(activeTab) && activeTab !== 'guides' && (
+              <a
+                href={ROUTE_SEO['a-propos'].path}
+                onClick={navigateToTab('a-propos', true)}
+                className="inline-flex flex-wrap items-center gap-x-1.5 text-[11px] sm:text-xs font-medium text-slate-600 hover:text-[#002395] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#002395] rounded"
+              >
+                <span className="text-[#002395]">Barèmes officiels 2026 vérifiés</span>
+                <span aria-hidden="true">·</span>
+                <span>100 % local (zéro donnée envoyée)</span>
+              </a>
             )}
           </div>
 
@@ -819,51 +1067,53 @@ export default function App() {
           />
         ) : (
           <>
-            {(activeTab === 'week' || activeTab === 'heures-sup') && (
-              <WorkWeekCalculator
-                days={days}
-                settings={settings}
-                totals={totals}
-                lastSavedAt={lastSavedAt}
-                onUpdateDay={handleUpdateDay}
-                onApplyDayToWorkweek={handleApplyDayToWorkweek}
-                onUpdateSettings={handleUpdateSettings}
-                onApplyPreset={handleApplyPreset}
-                onExportCsv={handleExportCsv}
-              />
-            )}
+            <Suspense fallback={<CalculatorSkeleton />}>
+              {(activeTab === 'week' || activeTab === 'heures-sup') && (
+                <WorkWeekCalculator
+                  days={days}
+                  settings={settings}
+                  totals={totals}
+                  lastSavedAt={lastSavedAt}
+                  onUpdateDay={handleUpdateDay}
+                  onApplyDayToWorkweek={handleApplyDayToWorkweek}
+                  onUpdateSettings={handleUpdateSettings}
+                  onApplyPreset={handleApplyPreset}
+                  onExportCsv={handleExportCsv}
+                />
+              )}
 
-            {activeTab === 'brut-net' && <BrutNetCalculator />}
+              {activeTab === 'brut-net' && <BrutNetCalculator />}
 
-            {activeTab === 'prime-anciennete' && <PrimeAncienneteCalculator />}
+              {activeTab === 'prime-anciennete' && <PrimeAncienneteCalculator />}
 
-            {(activeTab === 'conges-rtt' || activeTab === 'rtt') && (
-              <CongesRttCalculator focusSection={activeTab === 'rtt' ? 'rtt' : 'cp'} />
-            )}
+              {(activeTab === 'conges-rtt' || activeTab === 'rtt') && (
+                <CongesRttCalculator focusSection={activeTab === 'rtt' ? 'rtt' : 'cp'} />
+              )}
 
-            {activeTab === 'conges-assmat' && <AssmatCongesCalculator />}
+              {activeTab === 'conges-assmat' && <AssmatCongesCalculator />}
 
-            {isRuptureRoute && (
-              <RuptureSoldeCalculator initialDepartureType={getDepartureTypeForTab(activeTab)} />
-            )}
+              {isRuptureRoute && (
+                <RuptureSoldeCalculator initialDepartureType={getDepartureTypeForTab(activeTab)} />
+              )}
 
-            {(activeTab === 'preavis-demission' || activeTab === 'preavis-licenciement') && (
-              <PreavisCalculator
-                initialMotif={activeTab === 'preavis-licenciement' ? 'licenciement' : 'demission'}
-              />
-            )}
+              {(activeTab === 'preavis-demission' || activeTab === 'preavis-licenciement') && (
+                <PreavisCalculator
+                  initialMotif={activeTab === 'preavis-licenciement' ? 'licenciement' : 'demission'}
+                />
+              )}
 
-            {activeTab === 'chomage-are' && <ChomageAreCalculator />}
+              {activeTab === 'chomage-are' && <ChomageAreCalculator />}
 
-            {activeTab === 'salaire-interim' && <InterimSalaryCalculator />}
+              {activeTab === 'salaire-interim' && <InterimSalaryCalculator />}
 
-            {activeTab === 'tjm-freelance' && <TjmFreelanceCalculator />}
+              {activeTab === 'tjm-freelance' && <TjmFreelanceCalculator />}
 
-            {activeTab === 'centiemes' && <CentiemesConverter />}
+              {activeTab === 'centiemes' && <CentiemesConverter />}
 
-            {activeTab === 'durations' && <DurationCalculator />}
+              {activeTab === 'durations' && <DurationCalculator />}
 
-            {activeTab === 'jours-ouvres' && <JoursOuvresCalculator />}
+              {activeTab === 'jours-ouvres' && <JoursOuvresCalculator />}
+            </Suspense>
 
             {/* SEO & GEO Editorial Guide, Reference Table & FAQ */}
             <GuideFaq

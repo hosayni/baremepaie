@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertCircle, Check, Copy, Landmark } from 'lucide-react';
+import { AlertCircle, Check, Copy, Landmark, RotateCcw } from 'lucide-react';
 import {
   loadStoredJson,
   readFiniteNumber,
@@ -8,12 +8,15 @@ import {
 } from '../utils/storage';
 import { formatEuro, formatFrenchNumber } from '../utils/timeMath';
 import { validateDecimalRange } from '../utils/validation';
+import { MobileStickyResult } from './MobileStickyResult';
+import { PartnerCallout } from './PartnerCallout';
 
 type ActivityCategory = 'bnc' | 'bic-service' | 'bic-vente';
 type AcreMode = 'none' | 'acre-25' | 'acre-50';
 type CalcDirection = 'tjm-to-net' | 'net-to-tjm';
 
 const STORAGE_KEY = 'chronopaie_tjm_freelance_v1';
+const TJM_PARTNER_CALLOUT_ENABLED = false;
 
 // Official 2026 URSSAF micro-entrepreneur rates & revalorised ceilings
 const ACTIVITIES: Record<
@@ -204,8 +207,31 @@ export function TjmFreelanceCalculator() {
     }
   };
 
+  const handleReset = () => {
+    setDirection('tjm-to-net');
+    setCategory('bnc');
+    setAcre('none');
+    setVersementLiberatoire(true);
+    setTjm(450);
+    setTjmInput('450');
+    setTjmError(null);
+    setTargetMonthlyNet(4000);
+    setTargetInput('4000');
+    setTargetError(null);
+    setDaysPerMonth(18);
+    setDaysInput('18');
+    setDaysError(null);
+    setMonthsPerYear(11);
+    setMonthsInput('11');
+    setMonthsError(null);
+    setMonthlyExpenses(250);
+    setExpensesInput('250');
+    setExpensesError(null);
+    setCopiedSummary(false);
+  };
+
   return (
-    <section aria-label="Simulateur TJM Freelance et Micro-entrepreneur URSSAF 2026" className="space-y-6">
+    <section aria-label="Simulateur TJM Freelance et Micro-entrepreneur URSSAF 2026" className="space-y-6 pb-24 lg:pb-0">
       {/* Top 4-column Summary Strip + Tricolore Bar */}
       <div className="bg-white border border-slate-200/90 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
         <div className="grid grid-cols-2 lg:grid-cols-4 [&>*]:border-slate-200/80 [&>*:nth-child(odd)]:border-r lg:[&>*:not(:last-child)]:border-r [&>*:nth-child(-n+2)]:border-b lg:[&>*]:border-b-0">
@@ -601,23 +627,33 @@ export function TjmFreelanceCalculator() {
             <p className="text-xs text-slate-500">
               Base : {formatFrenchNumber(annualDays, 0)} jours facturés / an · taux URSSAF 2026.
             </p>
-            <button
-              type="button"
-              onClick={handleCopySummary}
-              className="no-print inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-[#002395]/40 hover:text-[#002395] rounded-md transition-colors cursor-pointer"
-            >
-              {copiedSummary ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
-                  <span className="text-emerald-700">Copié</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Copier la simulation</span>
-                </>
-              )}
-            </button>
+            <div className="no-print flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleCopySummary}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-[#002395]/40 hover:text-[#002395] rounded-md transition-colors cursor-pointer"
+              >
+                {copiedSummary ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+                    <span className="text-emerald-700">Copié</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Copier la simulation</span>
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={handleReset}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-[#002395]/40 hover:text-[#002395] rounded-md transition-colors cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Réinitialiser</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -675,6 +711,15 @@ export function TjmFreelanceCalculator() {
           </div>
         </div>
       </div>
+      <PartnerCallout enabled={TJM_PARTNER_CALLOUT_ENABLED} />
+      <MobileStickyResult
+        label={direction === 'net-to-tjm' ? 'TJM recommandé' : 'Net mensuel lissé'}
+        value={
+          direction === 'net-to-tjm'
+            ? `${formatEuro(effectiveTjm)} / j`
+            : formatEuro(monthlyNetSmoothed12)
+        }
+      />
     </section>
   );
 }

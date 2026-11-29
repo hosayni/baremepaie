@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertCircle, Briefcase, Check, Copy } from 'lucide-react';
+import { AlertCircle, Briefcase, Check, Copy, Download, RotateCcw } from 'lucide-react';
+import { MobileStickyResult } from './MobileStickyResult';
 import {
   loadStoredJson,
   readFiniteNumber,
@@ -16,7 +17,9 @@ interface StoredInterim {
   hours25: number;
   hours50: number;
   primes: number;
+  primesExonerees: number;
   includeIfm: boolean;
+  placeIfmOnCet: boolean;
   chargesPct: number;
   pasPct: number;
 }
@@ -33,7 +36,9 @@ export function InterimSalaryCalculator() {
       hours25: readFiniteNumber(saved?.hours25, 0, 0, 500),
       hours50: readFiniteNumber(saved?.hours50, 0, 0, 500),
       primes: readFiniteNumber(saved?.primes, 0, 0, 50000),
+      primesExonerees: readFiniteNumber(saved?.primesExonerees, 0, 0, 20000),
       includeIfm: typeof saved?.includeIfm === 'boolean' ? saved.includeIfm : true,
+      placeIfmOnCet: typeof saved?.placeIfmOnCet === 'boolean' ? saved.placeIfmOnCet : false,
       chargesPct: readFiniteNumber(saved?.chargesPct, 22, 0, 60),
       pasPct: readFiniteNumber(saved?.pasPct, 0, 0, 45),
     };
@@ -59,7 +64,14 @@ export function InterimSalaryCalculator() {
   const [primesInput, setPrimesInput] = useState<string>(() => formatInputNum(initial.primes));
   const [primesError, setPrimesError] = useState<string | null>(null);
 
+  const [primesExonerees, setPrimesExonerees] = useState<number>(initial.primesExonerees);
+  const [primesExonereesInput, setPrimesExonereesInput] = useState<string>(() =>
+    formatInputNum(initial.primesExonerees),
+  );
+  const [primesExonereesError, setPrimesExonereesError] = useState<string | null>(null);
+
   const [includeIfm, setIncludeIfm] = useState<boolean>(initial.includeIfm);
+  const [placeIfmOnCet, setPlaceIfmOnCet] = useState<boolean>(initial.placeIfmOnCet);
 
   const [chargesPct, setChargesPct] = useState<number>(initial.chargesPct);
   const [chargesInput, setChargesInput] = useState<string>(() => formatInputNum(initial.chargesPct));
@@ -78,11 +90,24 @@ export function InterimSalaryCalculator() {
       hours25,
       hours50,
       primes,
+      primesExonerees,
       includeIfm,
+      placeIfmOnCet,
       chargesPct,
       pasPct,
     });
-  }, [hourlyRate, normalHours, hours25, hours50, primes, includeIfm, chargesPct, pasPct]);
+  }, [
+    hourlyRate,
+    normalHours,
+    hours25,
+    hours50,
+    primes,
+    primesExonerees,
+    includeIfm,
+    placeIfmOnCet,
+    chargesPct,
+    pasPct,
+  ]);
 
   // Exact French intérim cascade math (Art. L1251-32 & L1251-19):
   // IFM = 10% of base gross
@@ -94,15 +119,19 @@ export function InterimSalaryCalculator() {
 
   const ifmAmount = includeIfm ? roundCents(baseBrut * 0.1) : 0;
   const icpAmount = roundCents((baseBrut + ifmAmount) * 0.1);
-  const totalIndemnites = roundCents(ifmAmount + icpAmount);
-  const totalBrut = roundCents(baseBrut + totalIndemnites);
+  const ifmCetBrut = includeIfm && placeIfmOnCet ? ifmAmount : 0;
+  const totalBrut = roundCents(baseBrut + ifmAmount + icpAmount);
+  const brutVerseMois = roundCents(
+    baseBrut + (placeIfmOnCet ? 0 : ifmAmount) + icpAmount,
+  );
 
-  const netBeforePas = roundCents(totalBrut * Math.max(0, 1 - chargesPct / 100));
+  const netBeforePas = roundCents(brutVerseMois * Math.max(0, 1 - chargesPct / 100));
   const netAfterPas = roundCents(netBeforePas * Math.max(0, 1 - pasPct / 100));
+  const netTotalAvecFrais = roundCents(netAfterPas + primesExonerees);
 
   const totalHours = roundCents(normalHours + hours25 + hours50);
   const allInHourlyBrut = totalHours > 0 ? roundCents(totalBrut / totalHours) : 0;
-  const allInHourlyNet = totalHours > 0 ? roundCents(netAfterPas / totalHours) : 0;
+  const allInHourlyNet = totalHours > 0 ? roundCents(netTotalAvecFrais / totalHours) : 0;
 
   const basePctBar = totalBrut > 0 ? (baseBrut / totalBrut) * 100 : 0;
   const ifmPctBar = totalBrut > 0 ? (ifmAmount / totalBrut) * 100 : 0;
@@ -110,13 +139,17 @@ export function InterimSalaryCalculator() {
 
   const handleCopySummary = async () => {
     const lines = [
-      `Simulation Salaire Intérim (France — IFM + ICP en cascade)`,
+      'Simulation Salaire Intérim 2026 (France — IFM + ICP en cascade)',
       `Heures : ${formatFrenchNumber(totalHours)} h · Taux horaire : ${formatEuro(hourlyRate)}/h`,
       `Salaire brut de base : ${formatEuro(baseBrut)}`,
+      `Primes soumises à IFM/ICP : ${formatEuro(primes)}`,
+      `Primes exonérées nettes : ${formatEuro(primesExonerees)}`,
       `IFM (10%) : ${formatEuro(ifmAmount)}${includeIfm ? '' : ' (exclue)'}`,
+      `IFM placée sur CET : ${formatEuro(ifmCetBrut)}`,
       `ICP (10% sur brut + IFM) : ${formatEuro(icpAmount)}`,
-      `=> Total Brut Intérim : ${formatEuro(totalBrut)} (${formatEuro(allInHourlyBrut)}/h tout compris)`,
-      `=> Net estimé (-${formatFrenchNumber(chargesPct, 1)}% charges) : ${formatEuro(netAfterPas)}`,
+      `Brut versé ce mois : ${formatEuro(brutVerseMois)} · Brut total acquis : ${formatEuro(totalBrut)}`,
+      `Net estimé après PAS : ${formatEuro(netAfterPas)}`,
+      `Net total avec frais exonérés : ${formatEuro(netTotalAvecFrais)} (${formatEuro(allInHourlyNet)}/h tout compris)`,
     ];
     try {
       await navigator.clipboard.writeText(lines.join('\n'));
@@ -127,28 +160,102 @@ export function InterimSalaryCalculator() {
     }
   };
 
+  const handleExportCsv = () => {
+    const rows = [
+      ['Simulation Salaire Intérim 2026'],
+      ['Paramètre', 'Valeur'],
+      ['Taux horaire brut', formatEuro(hourlyRate)],
+      ['Heures normales', `${formatFrenchNumber(normalHours)} h`],
+      ['Heures supplémentaires +25%', `${formatFrenchNumber(hours25)} h`],
+      ['Heures supplémentaires +50%', `${formatFrenchNumber(hours50)} h`],
+      ['Primes soumises à IFM/ICP', formatEuro(primes)],
+      ['Primes exonérées nettes', formatEuro(primesExonerees)],
+      ['IFM incluse', includeIfm ? 'Oui' : 'Non'],
+      ['IFM placée sur CET', placeIfmOnCet && includeIfm ? 'Oui' : 'Non'],
+      ['Taux de cotisations', `${formatFrenchNumber(chargesPct, 1)} %`],
+      ['Taux PAS', `${formatFrenchNumber(pasPct, 1)} %`],
+      [],
+      ['Résultat', 'Montant'],
+      ['Salaire brut de base', formatEuro(baseBrut)],
+      ['IFM acquise', formatEuro(ifmAmount)],
+      ['ICP', formatEuro(icpAmount)],
+      ['Brut total acquis', formatEuro(totalBrut)],
+      ['Épargne placée sur CET (IFM brut)', formatEuro(ifmCetBrut)],
+      ['Brut versé ce mois', formatEuro(brutVerseMois)],
+      ['Net après PAS', formatEuro(netAfterPas)],
+      ['Primes exonérées nettes', formatEuro(primesExonerees)],
+      ['Net total avec frais exonérés', formatEuro(netTotalAvecFrais)],
+    ];
+    const csv = `\uFEFF${rows
+      .map((row) =>
+        row.map((cell) => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(';'),
+      )
+      .join('\r\n')}`;
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'simulation-salaire-interim-2026.csv';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const handleReset = () => {
+    setHourlyRate(12.31);
+    setRateInput(formatInputNum(12.31));
+    setRateError(null);
+    setNormalHours(151.67);
+    setNormalInput(formatInputNum(151.67));
+    setNormalError(null);
+    setHours25(0);
+    setH25Input('0');
+    setH25Error(null);
+    setHours50(0);
+    setH50Input('0');
+    setH50Error(null);
+    setPrimes(0);
+    setPrimesInput('0');
+    setPrimesError(null);
+    setPrimesExonerees(0);
+    setPrimesExonereesInput('0');
+    setPrimesExonereesError(null);
+    setIncludeIfm(true);
+    setPlaceIfmOnCet(false);
+    setChargesPct(22);
+    setChargesInput('22');
+    setChargesError(null);
+    setPasPct(0);
+    setPasInput('0');
+    setPasError(null);
+    setCopiedSummary(false);
+  };
+
   return (
-    <section aria-label="Calculateur salaire intérim avec IFM 10% et ICP 10%" className="space-y-6">
+    <section aria-label="Calculateur salaire intérim avec IFM 10% et ICP 10%" className="space-y-6 pb-24 lg:pb-0">
       {/* Top 4-column Summary Strip */}
       <div className="bg-white border border-slate-200/90 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
         <div className="grid grid-cols-2 lg:grid-cols-4 [&>*]:border-slate-200/80 [&>*:nth-child(odd)]:border-r lg:[&>*:not(:last-child)]:border-r [&>*:nth-child(-n+2)]:border-b lg:[&>*]:border-b-0">
           <div className="p-5">
-            <p className="text-xs font-medium text-slate-500">Salaire net intérimaire estimé</p>
+            <p className="text-xs font-medium text-slate-500">Salaire net total estimé</p>
             <p className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#002395] font-mono tabular-nums">
-              {formatEuro(netAfterPas)}
+              {formatEuro(netTotalAvecFrais)}
             </p>
             <p className="mt-1 text-xs text-slate-500 font-mono tabular-nums">
-              Soit {formatEuro(allInHourlyNet)} net / h tout compris
+              Soit {formatEuro(allInHourlyNet)} net / h, primes exonérées incluses
             </p>
           </div>
 
           <div className="p-5">
-            <p className="text-xs font-medium text-slate-500">Brut total (avec primes fin mission)</p>
+            <p className="text-xs font-medium text-slate-500">Brut versé ce mois</p>
             <p className="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-900 font-mono tabular-nums">
-              {formatEuro(totalBrut)}
+              {formatEuro(brutVerseMois)}
             </p>
             <p className="mt-1 text-xs text-slate-500 font-mono tabular-nums">
-              {formatEuro(allInHourlyBrut)} brut / h · {includeIfm ? '+21%' : '+10%'}
+              {ifmCetBrut > 0
+                ? `${formatEuro(ifmCetBrut)} d’IFM épargnés sur le CET`
+                : `${formatEuro(allInHourlyBrut)} brut acquis / h`}
             </p>
           </div>
 
@@ -158,7 +265,11 @@ export function InterimSalaryCalculator() {
               {formatEuro(ifmAmount)}
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              {includeIfm ? '10% du brut de base (Art. L1251-32)' : 'Désactivée (ex: embauche CDI)'}
+              {includeIfm
+                ? placeIfmOnCet
+                  ? '10% du brut de base · placée sur CET'
+                  : '10% du brut de base (Art. L1251-32)'
+                : 'Désactivée (ex: embauche CDI)'}
             </p>
           </div>
 
@@ -420,6 +531,47 @@ export function InterimSalaryCalculator() {
                 )}
               </div>
 
+              <div>
+                <label htmlFor="int-primes-exonerees" className="block text-xs font-medium text-slate-600 mb-1.5">
+                  Primes exonérées nettes (panier, trajet, repas — € net)
+                </label>
+                <input
+                  id="int-primes-exonerees"
+                  type="text"
+                  inputMode="decimal"
+                  value={primesExonereesInput}
+                  onChange={(e) => {
+                    const raw = e.target.value;
+                    setPrimesExonereesInput(raw);
+                    const check = validateDecimalRange(
+                      raw,
+                      0,
+                      20000,
+                      'Primes exonérées nettes',
+                      '0',
+                    );
+                    if (!check.valid || check.value === undefined) {
+                      setPrimesExonereesError(check.error || 'Montant invalide.');
+                      return;
+                    }
+                    setPrimesExonereesError(null);
+                    setPrimesExonerees(check.value);
+                  }}
+                  aria-invalid={Boolean(primesExonereesError)}
+                  className={`w-full px-3 py-2 text-sm font-mono tabular-nums border rounded-lg focus:outline-none focus:ring-2 ${
+                    primesExonereesError
+                      ? 'border-[#C9191E] bg-red-50/30 focus:ring-[#C9191E]'
+                      : 'bg-white border-slate-200 focus:ring-[#002395]'
+                  }`}
+                />
+                {primesExonereesError && (
+                  <p role="alert" className="mt-1 flex items-start gap-1.5 text-xs font-medium text-[#C9191E]">
+                    <AlertCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" aria-hidden="true" />
+                    <span>{primesExonereesError}</span>
+                  </p>
+                )}
+              </div>
+
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label htmlFor="int-charges" className="block text-xs font-medium text-slate-600 mb-1.5">
@@ -491,10 +643,29 @@ export function InterimSalaryCalculator() {
               <input
                 type="checkbox"
                 checked={includeIfm}
-                onChange={(e) => setIncludeIfm(e.target.checked)}
+                onChange={(e) => {
+                  setIncludeIfm(e.target.checked);
+                  if (!e.target.checked) setPlaceIfmOnCet(false);
+                }}
                 className="w-4 h-4 rounded border-slate-300 accent-[#002395] focus:ring-[#002395]"
               />
               <span>Inclure l&apos;IFM (+10% — décocher si embauche immédiate en CDI ou rupture salarié)</span>
+            </label>
+            <label
+              className={`flex items-start gap-2.5 text-xs text-slate-700 pt-1 ${
+                includeIfm ? 'cursor-pointer' : 'cursor-not-allowed opacity-60'
+              }`}
+            >
+              <input
+                type="checkbox"
+                checked={placeIfmOnCet}
+                disabled={!includeIfm}
+                onChange={(e) => setPlaceIfmOnCet(e.target.checked)}
+                className="mt-0.5 w-4 h-4 rounded border-slate-300 accent-[#002395] focus:ring-[#002395]"
+              />
+              <span>
+                Placer l&apos;IFM sur mon CET (Compte Épargne Temps — épargnée en brut, hors virement mensuel)
+              </span>
             </label>
           </div>
 
@@ -502,23 +673,41 @@ export function InterimSalaryCalculator() {
             <p className="text-xs text-slate-500">
               Règle légale en cascade : l&apos;ICP s&apos;applique sur <span className="font-mono text-slate-900">Brut + IFM</span> (+21%).
             </p>
-            <button
-              type="button"
-              onClick={handleCopySummary}
-              className="no-print inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-[#002395]/40 hover:text-[#002395] rounded-md transition-colors cursor-pointer"
-            >
-              {copiedSummary ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
-                  <span className="text-emerald-700">Copié</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Copier la fiche</span>
-                </>
-              )}
-            </button>
+            <div className="no-print flex w-full flex-wrap items-center gap-2 sm:w-auto sm:justify-end">
+              <button
+                type="button"
+                onClick={handleCopySummary}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-[#002395]/40 hover:text-[#002395] rounded-md transition-colors cursor-pointer"
+              >
+                {copiedSummary ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+                    <span className="text-emerald-700">Copié</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Copier la fiche</span>
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={handleExportCsv}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#002395] hover:bg-[#001a70] rounded-md transition-colors cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Exporter Excel (.csv)</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleReset}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-[#002395]/40 hover:text-[#002395] rounded-md transition-colors cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Réinitialiser</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -556,6 +745,12 @@ export function InterimSalaryCalculator() {
                 <span>{formatEuro(primes)}</span>
               </div>
             )}
+            {primesExonerees > 0 && (
+              <div className="flex justify-between text-slate-600">
+                <span className="font-sans">Primes exonérées nettes (hors brut)</span>
+                <span>+ {formatEuro(primesExonerees)}</span>
+              </div>
+            )}
             <div className="pt-2 border-t border-slate-100 flex justify-between font-semibold text-slate-900">
               <span className="font-sans">Salaire brut de base</span>
               <span>{formatEuro(baseBrut)}</span>
@@ -569,12 +764,22 @@ export function InterimSalaryCalculator() {
               <span>+ {formatEuro(icpAmount)}</span>
             </div>
             <div className="pt-2 border-t border-slate-200 flex justify-between font-bold text-slate-900">
-              <span className="font-sans">Total brut intérimaire</span>
+              <span className="font-sans">Total brut acquis (CET inclus)</span>
               <span>{formatEuro(totalBrut)}</span>
+            </div>
+            {ifmCetBrut > 0 && (
+              <div className="flex justify-between text-emerald-700">
+                <span className="font-sans">+ Épargne placée sur CET (IFM brut)</span>
+                <span>{formatEuro(ifmCetBrut)}</span>
+              </div>
+            )}
+            <div className="pt-2 border-t border-slate-200 flex justify-between font-semibold text-slate-900">
+              <span className="font-sans">Brut versé ce mois</span>
+              <span>{formatEuro(brutVerseMois)}</span>
             </div>
             <div className="flex justify-between text-[#C9191E]">
               <span className="font-sans">Cotisations salariales (~{formatFrenchNumber(chargesPct, 1)}%)</span>
-              <span>- {formatEuro(roundCents(totalBrut - netBeforePas))}</span>
+              <span>- {formatEuro(roundCents(brutVerseMois - netBeforePas))}</span>
             </div>
             {pasPct > 0 && (
               <div className="flex justify-between text-[#C9191E]">
@@ -583,12 +788,23 @@ export function InterimSalaryCalculator() {
               </div>
             )}
             <div className="pt-2 border-t border-slate-200 flex justify-between text-sm font-bold text-[#002395]">
-              <span className="font-sans text-slate-900">Net estimé à percevoir</span>
+              <span className="font-sans text-slate-900">Net après PAS</span>
               <span>{formatEuro(netAfterPas)}</span>
+            </div>
+            {primesExonerees > 0 && (
+              <div className="flex justify-between text-emerald-700">
+                <span className="font-sans">+ Primes exonérées nettes</span>
+                <span>{formatEuro(primesExonerees)}</span>
+              </div>
+            )}
+            <div className="pt-2 border-t border-slate-200 flex justify-between text-sm font-bold text-[#002395]">
+              <span className="font-sans text-slate-900">Net total avec frais</span>
+              <span>{formatEuro(netTotalAvecFrais)}</span>
             </div>
           </div>
         </div>
       </div>
+      <MobileStickyResult label="Net total estimé" value={formatEuro(netTotalAvecFrais)} />
     </section>
   );
 }

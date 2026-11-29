@@ -160,7 +160,7 @@ export function GuideFaq({
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <span className="inline-flex items-center gap-1.5 font-medium text-slate-500">
               <BookOpen className="w-3.5 h-3.5 text-[#002395]" aria-hidden="true" />
-              <span>Dossiers 2026 :</span>
+              <span>Guides pratiques associés :</span>
             </span>
             {matchingGuides.map((guide) => (
               <a
