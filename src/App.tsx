@@ -85,6 +85,11 @@ const RuptureSoldeCalculator = lazy(() =>
     default: module.RuptureSoldeCalculator,
   })),
 );
+const TempsPartielTherapeutiqueCalculator = lazy(() =>
+  import('./components/TempsPartielTherapeutiqueCalculator').then((module) => ({
+    default: module.TempsPartielTherapeutiqueCalculator,
+  })),
+);
 const TjmFreelanceCalculator = lazy(() =>
   import('./components/TjmFreelanceCalculator').then((module) => ({
     default: module.TjmFreelanceCalculator,
@@ -234,6 +239,11 @@ const MORE_DESKTOP_GROUPS: Array<{
         desc: 'Dates exactes (16–46 sem.) & CPAM',
       },
       {
+        key: 'temps-partiel-therapeutique',
+        label: 'Temps partiel thérapeutique',
+        desc: 'Salaire + IJSS (plafond 1,4 SMIC)',
+      },
+      {
         key: 'rtt',
         label: 'Calculateur RTT 2026–2027',
         desc: 'Forfait jours 218j & 39h',
@@ -276,7 +286,14 @@ const MOBILE_TOOL_GROUPS: Array<{
   },
   {
     heading: 'Salaires, Intérim & Freelance',
-    keys: ['brut-net', 'prime-anciennete', 'salaire-interim', 'tjm-freelance', 'eurl-sasu'],
+    keys: [
+      'brut-net',
+      'prime-anciennete',
+      'salaire-interim',
+      'tjm-freelance',
+      'eurl-sasu',
+      'temps-partiel-therapeutique',
+    ],
   },
   {
     heading: 'Congés, RTT & Préavis',
@@ -338,20 +355,23 @@ const TOOL_SEARCH_GROUPS: Array<{ heading: string; keys: ActiveTab[] }> = [
   },
   {
     heading: 'Aides CAF & Famille',
-    keys: ['conges-rtt', 'conges-assmat', 'conge-maternite', 'rtt'],
+    keys: ['conges-rtt', 'conges-assmat', 'conge-maternite', 'temps-partiel-therapeutique', 'rtt'],
   },
 ];
 
 const TOOL_SEARCH_TERMS: Partial<Record<ActiveTab, string>> = {
   week: 'feuille de temps pointage horaires',
   'heures-sup': 'majorations heures supplémentaires',
-  'brut-net': 'salaire net impôt prélèvement à la source',
+  'brut-net': 'salaire net impôt prélèvement à la source net imposable mutuelle',
   'conges-assmat': 'nounou pajemploi assistante maternelle simulation',
   'conge-maternite': 'grossesse dpa accouchement ijss cpam prenatal postnatal pathologique',
+  'temps-partiel-therapeutique': 'mi-temps therapeutique arret maladie ijss cpam 1.4 smic',
   'chomage-are': 'allocation chômage france travail',
   'salaire-interim': 'intérimaire ifm icp panier',
   'tjm-freelance': 'micro entrepreneur urssaf revenu indépendant',
   'eurl-sasu': 'eurl sasu micro entreprise societe tns assimile salarie dividendes is pfu',
+  'rupture-conventionnelle': 'syntec cadre etam indemnite arret maladie',
+  'rupture-solde': 'depart retraite mise retraite syntec',
   centiemes: 'base 60 base 100 minutes heures',
 };
 
@@ -368,6 +388,7 @@ const FOOTER_GROUPS: Array<{ heading: string; keys: ActiveTab[] }> = [
       'salaire-interim',
       'tjm-freelance',
       'eurl-sasu',
+      'temps-partiel-therapeutique',
       'conges-rtt',
       'conges-assmat',
       'conge-maternite',
@@ -780,6 +801,7 @@ export default function App() {
     activeTab === 'tjm-freelance' ||
     activeTab === 'eurl-sasu' ||
     activeTab === 'conge-maternite' ||
+    activeTab === 'temps-partiel-therapeutique' ||
     isRuptureRoute;
 
   return (
@@ -1144,6 +1166,10 @@ export default function App() {
               {activeTab === 'tjm-freelance' && <TjmFreelanceCalculator />}
 
               {activeTab === 'eurl-sasu' && <EurlSasuCalculator />}
+
+              {activeTab === 'temps-partiel-therapeutique' && (
+                <TempsPartielTherapeutiqueCalculator />
+              )}
 
               {activeTab === 'centiemes' && <CentiemesConverter />}
 

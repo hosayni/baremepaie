@@ -1856,6 +1856,450 @@ export const GUIDES_ARTICLES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: 'rupture-conventionnelle-arret-maladie-calcul-2026',
+    title: 'Rupture conventionnelle pendant un arrêt maladie 2026 : validité, calcul du salaire de référence et délais',
+    metaTitle: 'Rupture conventionnelle en arrêt maladie 2026 : validité et calcul | BarèmePaie',
+    metaDescription:
+      'Peut-on signer une rupture conventionnelle pendant un arrêt maladie ou burn-out en 2026 ? Reconstitution du salaire de référence, délais DREETS (15 j + 15 j ouvrables) et modèle de lettre.',
+    excerpt:
+      'Un arrêt maladie (y compris pour burn-out ou accident du travail) n’empêche pas de conclure une rupture conventionnelle. Découvrez comment préserver votre salaire de référence et respecter les délais légaux.',
+    category: 'Fin de contrat & Chômage',
+    readingTimeMin: 6,
+    publishedAt: '2026-12-01',
+    updatedAt: '2026-12-01',
+    updatedLabel: 'Décembre 2026',
+    keyBenchmark: 'Délais : 15 j calendaires (rétractation) + 15 j ouvrables (DREETS) · Salaire reconstitué',
+    primaryKeyword: 'rupture conventionnelle arret maladie calcul',
+    primaryTool: {
+      tab: 'rupture-conventionnelle',
+      label: 'Calculer mon indemnité de rupture conventionnelle',
+      description: 'Estimez votre indemnité minimale légale (1/4 + 1/3) et votre solde de tout compte en renseignant votre salaire reconstitué.',
+    },
+    relatedToolTabs: ['rupture-conventionnelle', 'chomage-are', 'temps-partiel-therapeutique'],
+    takeaway:
+      'La Cour de cassation autorise pleinement la signature d’une rupture conventionnelle pendant un arrêt maladie, une maladie professionnelle ou un accident du travail (hors vice du consentement). Pour calculer l’indemnité légale (1/4 de mois ≤ 10 ans + 1/3 > 10 ans), le salaire de référence des 12 ou 3 derniers mois doit être reconstitué sur la base des salaires habituels perçus avant l’arrêt maladie, sans tenir compte de la baisse liée aux IJSS.',
+    sections: [
+      {
+        id: 'validite-arret-maladie-burnout',
+        number: '01.',
+        heading: 'Validité pendant un arrêt maladie, burn-out ou accident du travail',
+        paragraphs: [
+          'En droit du travail français, la suspension du contrat de travail pour maladie ordinaire, affection de longue durée (ALD), burn-out ou accident du travail/maladie professionnelle (AT/MP) n’interdit pas de conclure une rupture conventionnelle individuelle homologuée.',
+          'La seule limite fixée par la jurisprudence porte sur la liberté du consentement : la rupture conventionnelle ne peut pas être imposée sous la contrainte, ni signée dans un état d’altération mentale rendant le consentement impossible. Il est fortement conseillé de conserver une trace écrite (e-mail ou lettre recommandée) montrant votre démarche volontaire et vos échanges sereins.',
+        ],
+      },
+      {
+        id: 'reconstitution-salaire-reference',
+        number: '02.',
+        heading: 'Reconstitution du salaire de référence avant arrêt (Cour de cassation)',
+        paragraphs: [
+          'Si vos 3 ou 12 derniers mois ont été réduits à cause de votre arrêt maladie (carence, demi-traitement ou versement d’IJSS CPAM), l’employeur n’a pas le droit de calculer votre indemnité de rupture sur ces montants diminués.',
+          'La Cour de cassation impose de prendre en compte la rémunération habituelle brute que vous auriez perçue en travaillant normalement avant l’arrêt (moyenne des 12 ou 3 derniers mois complets précédant l’arrêt, en retenant la plus avantageuse). De même, France Travail neutralise les périodes d’arrêt maladie indemnisées pour calculer votre SJR (allocation chômage ARE).',
+        ],
+        table: {
+          caption: 'Impact de l’arrêt maladie sur la rupture conventionnelle et le chômage ARE (2026)',
+          headers: ['Paramètre', 'Règle applicable en arrêt maladie', 'Référence'],
+          rows: [
+            ['Salaire de référence indemnité', 'Reconstitué sur les 3 ou 12 derniers mois complets avant arrêt', 'Jurisprudence Cass. soc.'],
+            ['Ancienneté maladie ordinaire', 'Temps d’absence non assimilé (sauf clause conventionnelle)', 'Art. L1234-9'],
+            ['Ancienneté AT / MP', 'Entièrement prise en compte pour le calcul de l’ancienneté', 'Art. L1226-7'],
+            ['Calcul chômage ARE (SJR)', 'Jours d’arrêt CPAM neutralisés du diviseur SJR', 'Convention Unédic'],
+          ],
+        },
+      },
+      {
+        id: 'delais-homologation-modele-lettre',
+        number: '03.',
+        heading: 'Calendrier des délais légaux (15 j + 15 j ouvrables) et modèle de demande',
+        paragraphs: [
+          'La procédure suit deux délais incompressibles après la signature du formulaire Cerfa (ou TéléRC) lors de l’entretien préalable : d’abord un délai de rétractation de 15 jours calendaires (commençant le lendemain de la signature), puis un délai d’instruction de 15 jours ouvrables par la DREETS (hors dimanches et jours fériés).',
+          'Modèle court de demande écrite : « Madame, Monsieur, occupant le poste de [Intitulé] depuis le [Date], je souhaite solliciter un entretien afin d’envisager d’un commun accord la conclusion d’une rupture conventionnelle (Art. L1237-11 du Code du travail). Je reste à votre disposition pour fixer la date de cet entretien, même durant mon arrêt actuel. »',
+        ],
+        example: {
+          title: 'Exemple : salarié avec 6 ans d’ancienneté en arrêt depuis 4 mois (salaire habituel 2 900 € brut)',
+          lines: [
+            'Moyenne des 3 derniers mois avant arrêt : 2 900,00 € brut (ne pas retenir les bulletins réduits sous IJSS)',
+            'Indemnité minimale légale (1/4 × 2 900 € × 6 ans) : 4 350,00 € brut',
+            'Signature Cerfa le 1er du mois → Fin rétractation le 16 → Dépôt TéléRC le 17',
+            'Homologation tacite DREETS (15 j ouvrables) : fin de contrat possible ~3 semaines après dépôt',
+          ],
+          result: 'Indemnité minimale due : 4 350,00 € (plus ICCP sur congés acquis, y compris ceux acquis pendant la maladie)',
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: 'L’employeur peut-il refuser une rupture conventionnelle pendant un arrêt maladie ?',
+        answer:
+          'Oui. La rupture conventionnelle repose sur un accord mutuel : ni le salarié ni l’employeur ne peuvent l’imposer à l’autre partie, même pendant un arrêt maladie ou à la suite d’un avis d’inaptitude.',
+      },
+      {
+        question: 'Peut-on signer une rupture conventionnelle le jour d’un arrêt maladie ?',
+        answer:
+          'Oui, à condition que le salarié soit convoqué à un entretien préalable (en présentiel, visio ou avec assistance) et que son consentement soit libre et éclairé.',
+      },
+      {
+        question: 'Les congés payés acquis pendant un arrêt maladie sont-ils payés dans le solde ?',
+        answer:
+          'Oui. Depuis la loi DDADUE du 22 avril 2024 (Art. L3141-5), les périodes d’arrêt maladie non professionnelle ouvrent droit à 2 jours ouvrables de congés payés par mois (et 2,5 jours en AT/MP), qui doivent être payés en ICCP à la fin du contrat.',
+      },
+      {
+        question: 'Quand démarre le chômage ARE après une rupture conventionnelle en arrêt maladie ?',
+        answer:
+          'Vous ne pouvez vous inscrire à France Travail qu’à l’issue de votre arrêt maladie (lorsque vous êtes apte à travailler). Les différés (7 jours + ICCP + éventuel différé supra-légal) démarrent à compter de votre inscription.',
+      },
+    ],
+  },
+  {
+    slug: 'rupture-conventionnelle-syntec-cadre-etam-2026',
+    title: 'Rupture conventionnelle Syntec 2026 : calcul Cadre vs ETAM (IDCC 1486) et comparatif légal',
+    metaTitle: 'Rupture conventionnelle Syntec 2026 (Cadre & ETAM) : barème et calcul | BarèmePaie',
+    metaDescription:
+      'Calculez votre indemnité de rupture conventionnelle ou licenciement sous convention Syntec (IDCC 1486) en 2026 : formule Cadre (1/3 dès 2 ans), barème ETAM et comparaison avec le minimum légal.',
+    excerpt:
+      'Sous la convention Syntec (bureaux d’études, ESN, conseil), l’indemnité conventionnelle des cadres (1/3 de mois dès 2 ans) dépasse rapidement le minimum légal. Comparez les barèmes Cadre et ETAM.',
+    category: 'Fin de contrat & Chômage',
+    readingTimeMin: 6,
+    publishedAt: '2026-12-01',
+    updatedAt: '2026-12-01',
+    updatedLabel: 'Décembre 2026',
+    keyBenchmark: 'Syntec Cadre : 1/3 mois/an dès 2 ans (max 12 mois) · Légal : 1/4 ≤ 10 ans',
+    primaryKeyword: 'rupture conventionnelle syntec',
+    primaryTool: {
+      tab: 'rupture-conventionnelle',
+      label: 'Simuler mon indemnité Syntec (Cadre / ETAM)',
+      description: 'Activez l’option Convention Syntec Cadre ou ETAM en 1 clic pour comparer automatiquement avec le minimum légal.',
+    },
+    relatedToolTabs: ['rupture-conventionnelle', 'licenciement', 'preavis-demission'],
+    takeaway:
+      'En rupture conventionnelle, l’indemnité minimale obligatoire ne peut jamais être inférieure à l’indemnité conventionnelle de licenciement lorsqu’elle est plus favorable que la loi. Sous la convention Syntec (IDCC 1486), les Cadres ayant au moins 2 ans d’ancienneté perçoivent 1/3 de mois par année (plafonné à 12 mois), ce qui dépasse l’indemnité légale (1/4 de mois) sur les 10 premières années. Pour les ETAM, le barème Syntec (0,25 mois ≤ 20 ans) rejoint l’indemnité légale jusqu’à 10 ans puis devient inférieur au légal (qui passe à 1/3) : c’est donc le minimum légal qui s’applique au-delà de 10 ans.',
+    sections: [
+      {
+        id: 'bareme-syntec-cadre-etam',
+        number: '01.',
+        heading: 'Formules officielles Syntec Cadre vs ETAM (Art. 4.3 / ex-Art. 19)',
+        paragraphs: [
+          'La convention collective nationale des bureaux d’études techniques, cabinets d’ingénieurs-conseils et sociétés de conseils (Syntec, IDCC 1486) distingue deux grilles distinctes à partir de 2 ans d’ancienneté révolus dans l’entreprise.',
+          'Règle impérative en rupture conventionnelle (Art. L1237-13 & avenant n°4 du 18 mai 2009 à l’ANI) : l’employeur doit calculer à la fois l’indemnité légale (1/4 ≤ 10 ans + 1/3 > 10 ans) et l’indemnité conventionnelle Syntec, puis verser obligatoirement le montant le plus élevé.',
+        ],
+        table: {
+          caption: 'Comparatif Indemnité Syntec Cadre vs Syntec ETAM vs Minimum Légal (2026)',
+          headers: ['Ancienneté', 'Minimum légal', 'Syntec Cadre (≥ 2 ans)', 'Syntec ETAM (≥ 2 ans)'],
+          rows: [
+            ['1 an', '0,25 mois', '0 mois → Légal retenu (0,25 m)', '0 mois → Légal retenu (0,25 m)'],
+            ['5 ans', '1,25 mois', '1,67 mois (+0,42 m vs légal)', '1,25 mois (égal au légal)'],
+            ['10 ans', '2,50 mois', '3,33 mois (+0,83 m vs légal)', '2,50 mois (égal au légal)'],
+            ['15 ans', '4,17 mois', '5,00 mois (+0,83 m vs légal)', '3,75 mois → Légal retenu (4,17 m)'],
+          ],
+        },
+      },
+      {
+        id: 'salaire-reference-syntec',
+        number: '02.',
+        heading: 'Salaire de référence Syntec : primes, 13e mois et parts variables',
+        paragraphs: [
+          'Pour le calcul conventionnel Syntec, le salaire de référence correspond au 1/12e de la rémunération des 12 derniers mois précédant la rupture (incluant primes contractuelles, 13e mois et part variable), ou à la moyenne des 3 derniers mois pour la comparaison avec le minimum légal.',
+          'Les remboursements de frais professionnels (titres-restaurant, indemnités kilométriques, forfait mobilités) sont exclus de l’assiette. En revanche, la prime de vacances Syntec (au moins 10 % de la masse globale des indemnités de congés payés) fait partie de la rémunération annuelle de référence.',
+        ],
+        example: {
+          title: 'Exemple Cadre Syntec : 6 ans d’ancienneté · salaire brut moyen 4 200 €',
+          lines: [
+            'Calcul légal (1/4 × 6 × 4 200 €) : 6 300,00 € brut',
+            'Calcul Syntec Cadre (1/3 × 6 × 4 200 €) : 8 400,00 € brut',
+            'Écart en faveur du barème Syntec Cadre : +2 100,00 € brut',
+          ],
+          result: 'Indemnité minimale obligatoire en rupture conventionnelle : 8 400,00 € brut',
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: 'Un cadre Syntec avec 1 an d’ancienneté touche-t-il l’indemnité de rupture conventionnelle ?',
+        answer:
+          'Oui. Même si le barème Syntec Cadre démarre à 2 ans d’ancienneté, la rupture conventionnelle n’impose aucune condition d’ancienneté pour l’indemnité légale : il percevra donc le minimum légal de 1/4 de mois de salaire brut.',
+      },
+      {
+        question: 'Pourquoi les ETAM Syntec touchent-ils le minimum légal après 10 ans d’ancienneté ?',
+        answer:
+          'Parce que le barème Syntec ETAM accorde 0,25 mois par an jusqu’à 20 ans, alors que la loi accorde 0,333 mois (1/3) par année au-delà de la 10e année. La loi étant plus favorable dès la 11e année, c’est le calcul légal qui s’applique.',
+      },
+      {
+        question: 'Quel est le préavis en cas de licenciement ou démission sous Syntec ?',
+        answer:
+          'Sous la convention Syntec (hors rupture conventionnelle qui n’a pas de préavis), le préavis est de 3 mois pour les Cadres (IC), et de 1 à 2 mois pour les ETAM selon le coefficient et l’ancienneté.',
+      },
+      {
+        question: 'L’indemnité Syntec est-elle exonérée d’impôt et de cotisations ?',
+        answer:
+          'Oui, dans la limite de l’indemnité légale ou conventionnelle (et jusqu’à 2 PASS pour les cotisations sociales), elle est exonérée d’impôt sur le revenu et de CSG/CRDS, hors contribution patronale spécifique de 30 % en rupture conventionnelle.',
+      },
+    ],
+  },
+  {
+    slug: 'salaire-net-imposable-net-a-payer-mutuelle-csg-2026',
+    title: 'Salaire net imposable vs net à payer vs Montant Net Social 2026 : formule CSG et mutuelle',
+    metaTitle: 'Calcul salaire net imposable 2026 : CSG non déductible et mutuelle | BarèmePaie',
+    metaDescription:
+      'Pourquoi le salaire net imposable est supérieur au net à payer avant impôt ? Formule exacte 2026 (CSG/CRDS 2,9 %, part patronale mutuelle) et tableau comparatif avec le Montant Net Social CAF.',
+    excerpt:
+      'Sur votre fiche de paie, le net imposable dépasse presque toujours le net à payer avant impôt de 3 % à 6 %. Comprenez pourquoi (CSG non déductible + mutuelle employeur) et vérifiez votre calcul.',
+    category: 'Salaires & Impôts',
+    readingTimeMin: 6,
+    publishedAt: '2026-12-01',
+    updatedAt: '2026-12-01',
+    updatedLabel: 'Décembre 2026',
+    keyBenchmark: 'CSG/CRDS non déductible : 2,90 % sur 98,25 % du brut (+ part patronale mutuelle)',
+    primaryKeyword: 'net imposable calcul',
+    primaryTool: {
+      tab: 'brut-net',
+      label: 'Estimer mon net imposable et net après PAS',
+      description: 'Saisissez votre brut et la part patronale de votre mutuelle d’entreprise pour calculer votre net imposable 2026.',
+    },
+    relatedToolTabs: ['brut-net', 'heures-sup', 'salaire-interim'],
+    takeaway:
+      'Le salaire net imposable correspond au net avant impôt auquel on réintègre la CSG non déductible (2,40 %) et la CRDS (0,50 %) — soit 2,90 % appliqués sur 98,25 % du salaire brut — ainsi que la part patronale de la mutuelle santé obligatoire. C’est uniquement ce montant net imposable qui sert d’assiette à votre impôt sur le revenu (prélèvement à la source).',
+    sections: [
+      {
+        id: 'pourquoi-net-imposable-superieur',
+        number: '01.',
+        heading: 'Pourquoi le net imposable est-il plus élevé que le net à payer ?',
+        paragraphs: [
+          'Beaucoup de salariés s’étonnent de voir sur leur bulletin de paie un « Net imposable » supérieur de 80 € à 160 € au « Net à payer avant impôt sur le revenu ». Cet écart s’explique par deux réintégrations fiscales obligatoires.',
+          'Premièrement, une partie des prélèvements sociaux déjà déduits de votre brut (la CRDS de 0,50 % et 2,40 % de CSG sur les 9,20 % totaux) n’est pas déductible fiscalement : vous payez donc l’impôt sur ces sommes. Deuxièmement, la cotisation payée par votre employeur pour votre complémentaire santé obligatoire (mutuelle) est considérée comme un complément de rémunération imposable (contrairement à la prévoyance dans les limites fiscales).',
+        ],
+      },
+      {
+        id: 'tableau-trois-nets-bulletin',
+        number: '02.',
+        heading: 'Net à payer vs Net imposable vs Montant Net Social (CAF)',
+        paragraphs: [
+          'Depuis la généralisation du Montant Net Social (MNS) sur toutes les fiches de paie françaises, trois lignes « net » coexistent en bas de bulletin. Chacune répond à un usage précis.',
+        ],
+        table: {
+          caption: 'Les 3 montants nets sur une fiche de paie française en 2026',
+          headers: ['Mention sur le bulletin', 'Ce qui est inclus / déduit', 'Usage officiel'],
+          rows: [
+            ['Net à payer (avant/après PAS)', 'Brut − toutes cotisations − mutuelle salarié − acomptes/PAS', 'Virement reçu sur votre compte bancaire'],
+            ['Net imposable (Net fiscal)', 'Net avant PAS + CSG/CRDS non déductible (2,9 %) + part employeur mutuelle', 'Base du prélèvement à la source et déclaration impôts'],
+            ['Montant Net Social (MNS)', 'Brut − cotisations sociales obligatoires (dont toute la mutuelle/prévoyance)', 'Déclaration trimestrielle Prime d’activité et RSA (CAF)'],
+          ],
+        },
+        legalNote:
+          'Exception heures supplémentaires : dans la limite annuelle légale de 7 500 € net par an, la rémunération des heures supplémentaires est exonérée d’impôt sur le revenu et n’entre donc pas dans le net imposable.',
+      },
+      {
+        id: 'exemple-calcul-net-imposable',
+        number: '03.',
+        heading: 'Formule complète et exemple chiffré sur 2 500 € brut',
+        paragraphs: [
+          'Pour vérifier rapidement votre bulletin de paie, appliquez la formule : Net imposable = Net avant impôt + (Brut × 98,25 % × 2,90 %) + Part patronale mutuelle (en l’absence d’heures sup exonérées ou de titres-restaurant excédentaires).',
+        ],
+        example: {
+          title: 'Exemple 2026 : salarié non-cadre à 2 500 € brut/mois · mutuelle employeur 50 €/mois',
+          lines: [
+            'Salaire net avant impôt (~78 %) : 1 950,00 €',
+            'CSG/CRDS non déductible (2 500 € × 0,9825 × 2,90 %) : + 71,23 €',
+            'Part patronale mutuelle santé obligatoire : + 50,00 €',
+            'Net imposable estimé : 1 950,00 + 71,23 + 50,00 = 2 071,23 € / mois',
+          ],
+          result: 'Avec un taux PAS de 5 %, l’impôt prélevé est de 103,56 € (5 % × 2 071,23 €), soit un net versé de 1 846,44 €',
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: 'Les titres-restaurant augmentent-ils le salaire net imposable ?',
+        answer:
+          'Non, tant que la participation de l’employeur reste comprise entre 50 % et 60 % de la valeur du titre et ne dépasse pas le plafond d’exonération URSSAF 2026. En revanche, la part salariale des tickets-restaurant diminue le net à payer sans réduire le net imposable.',
+      },
+      {
+        question: 'La part patronale de la prévoyance (incapacité/décès) est-elle imposable ?',
+        answer:
+          'Non dans la majorité des cas : contrairement à la mutuelle frais de santé (imposable dès le 1er euro), la part employeur de la prévoyance lourde est exonérée d’impôt sur le revenu dans la limite d’un plafond annuel lié au PASS.',
+      },
+      {
+        question: 'Pourquoi mon net imposable et mon Montant Net Social sont-ils différents ?',
+        answer:
+          'Le Montant Net Social déduit la totalité des cotisations de mutuelle et de prévoyance et intègre certaines primes exonérées d’impôt, alors que le net imposable réintègre la CSG/CRDS non déductible et la part patronale de mutuelle.',
+      },
+      {
+        question: 'Sur quel montant s’applique mon taux de prélèvement à la source (PAS) ?',
+        answer:
+          'Votre taux de PAS communiqué par la DGFiP s’applique toujours sur votre Net imposable mensuel (et non sur le net à payer avant impôt).',
+      },
+    ],
+  },
+  {
+    slug: 'temps-partiel-therapeutique-salaire-ijss-2026',
+    title: 'Temps partiel thérapeutique 2026 : calcul du salaire, plafond IJSS 1,4 SMIC et écrêtement',
+    metaTitle: 'Temps partiel thérapeutique 2026 : calcul salaire et IJSS (1,4 SMIC) | BarèmePaie',
+    metaDescription:
+      'Comment est payé un temps partiel thérapeutique en 2026 ? Part employeur au prorata, IJSS CPAM plafonnées à 1,4 SMIC (2 613,83 €/mois · 42,97 € brut/j), règle de non-cumul et prévoyance.',
+    excerpt:
+      'En mi-temps thérapeutique, votre employeur verse le salaire correspondant à vos heures travaillées et la CPAM complète avec des IJSS plafonnées à 1,4 SMIC. Simulez votre perte ou maintien réel.',
+    category: 'Salaires & Impôts',
+    readingTimeMin: 6,
+    publishedAt: '2026-12-01',
+    updatedAt: '2026-12-01',
+    updatedLabel: 'Décembre 2026',
+    keyBenchmark: 'Plafond IJSS 2026 : 1,4 SMIC (2 613,83 €/mois) · Max 42,97 € brut/j',
+    primaryKeyword: 'temps partiel thérapeutique calcul salaire',
+    primaryTool: {
+      tab: 'temps-partiel-therapeutique',
+      label: 'Simuler mon salaire en temps partiel thérapeutique',
+      description: 'Calculez votre part employeur, vos IJSS CPAM plafonnées à 1,4 SMIC et votre revenu net mensuel total.',
+    },
+    relatedToolTabs: ['temps-partiel-therapeutique', 'brut-net', 'conge-maternite'],
+    takeaway:
+      'Pendant un temps partiel thérapeutique (TPT), votre employeur rémunère strictement la quotité travaillée (ex. 50 % ou 70 %) et la CPAM compense la perte via des IJSS maladie plafonnées à 50 % du salaire journalier calculé dans la limite de 1,4 SMIC 2026 (2 613,83 € brut/mois, soit 42,97 € brut/j max). La somme du salaire partiel et des IJSS brutes ne peut jamais dépasser le salaire habituel à temps plein (règle d’écrêtement).',
+    sections: [
+      {
+        id: 'double-remuneration-tpt',
+        number: '01.',
+        heading: 'Comment fonctionne la double rémunération (Employeur + CPAM) ?',
+        paragraphs: [
+          'Prescrit par le médecin traitant et validé par le médecin du travail lors de la visite de reprise, le temps partiel thérapeutique (souvent appelé « mi-temps thérapeutique », quelle que soit la quotité de 20 % à 90 %) permet une reprise progressive de l’activité.',
+          'Depuis la loi de financement de la Sécurité sociale, il n’est plus obligatoire d’avoir eu un arrêt maladie à temps complet au préalable pour bénéficier d’un temps partiel thérapeutique indemnisé par la CPAM.',
+        ],
+      },
+      {
+        id: 'plafond-14-smic-et-ecretement',
+        number: '02.',
+        heading: 'Plafond 1,4 SMIC (42,97 € brut/j) et règle d’écrêtement en 2026',
+        paragraphs: [
+          'L’IJSS maladie versée en TPT obéit à deux plafonds simultanés : d’abord le salaire de référence pris en compte par la CPAM est écrêté à 1,4 fois le SMIC mensuel brut (soit 1 867,02 € × 1,4 = 2 613,83 €/mois depuis juin 2026, donnant une IJSS maximale de 42,97 € brut/jour).',
+          'Ensuite, en application de l’article L323-3 du Code de la sécurité sociale, le cumul « Salaire brut à temps partiel + IJSS brutes » ne doit jamais excéder votre salaire brut normal à temps plein. Si l’écart est inférieur au plafond journalier, la CPAM écrête le montant d’IJSS versé.',
+        ],
+        table: {
+          caption: 'Simulation TPT à 50 % sur 30 jours (statut non-cadre ~22 % charges, hors prévoyance)',
+          headers: ['Salaire temps plein brut', 'Salaire TPT net (50 %)', 'IJSS nettes CPAM (30 j)', 'Revenu net total TPT'],
+          rows: [
+            ['1 867,02 € (SMIC)', '728,14 €', '870,96 € (non plafonné)', '1 599,10 € (~110 % net, écrêté à perte brute)'],
+            ['2 600,00 € (≤ 1,4 SMIC)', '1 014,00 €', '1 195,97 €', '2 209,97 € (~109 % net grâce au taux CSG réduit)'],
+            ['4 000,00 € (> 1,4 SMIC)', '1 560,00 €', '1 202,73 € (plafond 42,97 €/j)', '2 762,73 € (88,5 % net, prévoyance utile)'],
+          ],
+        },
+      },
+      {
+        id: 'prevoyance-et-conges-payes-tpt',
+        number: '03.',
+        heading: 'Prévoyance d’entreprise, subrogation et acquisition des congés payés',
+        paragraphs: [
+          'Pour les salaires supérieurs à 2 613,83 € brut/mois, les IJSS de la Sécurité sociale ne couvrent plus la perte de revenu. Vérifiez si votre contrat collectif de prévoyance d’entreprise (obligatoire pour les cadres et de plus en plus fréquent chez les non-cadres) complète les IJSS à hauteur de 80 % à 100 % du salaire net.',
+          'Par ailleurs, durant toute la durée du temps partiel thérapeutique, vous restez salarié à part entière : vous acquérez autant de jours de congés payés qu’à temps plein et conservez l’intégralité de votre ancienneté.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Y a-t-il un délai de carence de 3 jours en temps partiel thérapeutique ?',
+        answer:
+          'Si le temps partiel thérapeutique fait immédiatement suite à un arrêt de travail indemnisé à temps plein, aucun nouveau délai de carence n’est appliqué. En cas de mise en place directe sans arrêt préalable, les 3 jours de carence maladie s’appliquent.',
+      },
+      {
+        question: 'Combien de temps peut durer un temps partiel thérapeutique indemnisé ?',
+        answer:
+          'La CPAM verse les IJSS pour un TPT dans la limite des durées maximales d’indemnisation de l’assurance maladie (en principe jusqu’à 1 an sur 3 ans en maladie ordinaire, ou jusqu’à 3 à 4 ans en Affection de Longue Durée / ALD).',
+      },
+      {
+        question: 'Pourquoi peut-on parfois toucher légèrement plus en net à 50 % qu’à 100 % sous 2 600 € ?',
+        answer:
+          'Parce que le plafonnement légal (écrêtement) porte sur les montants BRUTS, alors que les IJSS ne subissent que 6,7 % de CSG/CRDS contre ~22 % de cotisations salariales sur un salaire normal.',
+      },
+      {
+        question: 'Comment sont calculés les congés payés posés pendant un TPT ?',
+        answer:
+          'La Cour de justice de l’UE et la Cour de cassation rappellent que les jours de congés payés acquis à temps plein mais pris pendant un TPT doivent être indemnisés sur la base de la rémunération à temps plein.',
+      },
+    ],
+  },
+  {
+    slug: 'solde-de-tout-compte-depart-retraite-indemnite-2026',
+    title: 'Indemnité de départ à la retraite 2026 (privé) : barème légal, fiscalité et solde de tout compte',
+    metaTitle: 'Prime de départ à la retraite 2026 (privé) : calcul et solde de tout compte | BarèmePaie',
+    metaDescription:
+      'Calculez votre prime de départ volontaire à la retraite dans le privé (Art. D1237-1 : 0,5 à 2 mois) ou mise à la retraite (Art. L1237-7) en 2026 : barème ancienneté, impôts, cotisations et solde de tout compte.',
+    excerpt:
+      'Départ volontaire à l’initiative du salarié ou mise à la retraite par l’employeur ? Les deux régimes obéissent à des barèmes d’ancienneté et des régimes fiscaux très différents.',
+    category: 'Fin de contrat & Chômage',
+    readingTimeMin: 6,
+    publishedAt: '2026-12-01',
+    updatedAt: '2026-12-01',
+    updatedLabel: 'Décembre 2026',
+    keyBenchmark: 'Départ volontaire (Art. D1237-1) : 0,5 mois (10a) · 1 m (15a) · 1,5 m (20a) · 2 m (30a)',
+    primaryKeyword: 'prime de départ à la retraite dans le privé simulateur',
+    primaryTool: {
+      tab: 'rupture-solde',
+      label: 'Simuler mon indemnité et solde de départ à la retraite',
+      description: 'Sélectionnez « Départ à la retraite » ou « Mise à la retraite » pour calculer votre indemnité, ICCP et prorata.',
+    },
+    relatedToolTabs: ['rupture-solde', 'brut-net', 'conges-rtt'],
+    takeaway:
+      'Dans le secteur privé, l’indemnité légale de départ volontaire à la retraite (Art. D1237-1) démarre à 10 ans d’ancienneté : 0,5 mois (10–14 ans), 1 mois (15–19 ans), 1,5 mois (20–29 ans) et 2 mois (≥ 30 ans), sauf convention collective plus favorable. Attention : cette prime est intégralement soumise aux cotisations sociales et à l’impôt sur le revenu, contrairement à la mise à la retraite par l’employeur (barème 1/4 + 1/3, exonérée dans les limites légales).',
+    sections: [
+      {
+        id: 'bareme-depart-vs-mise-retraite',
+        number: '01.',
+        heading: 'Départ volontaire vs Mise à la retraite : les deux barèmes légaux 2026',
+        paragraphs: [
+          'Lorsqu’un salarié du privé demande lui-même à liquider sa pension de retraite (départ volontaire à la retraite), le Code du travail fixe un barème forfaitaire par paliers d’ancienneté (Art. D1237-1). En dessous de 10 ans d’ancienneté, la loi ne prévoit aucune indemnité (vérifiez toutefois votre convention collective, certaines accordent une prime dès 2 ou 5 ans).',
+          'À l’inverse, lorsque l’employeur prend l’initiative de mettre un salarié à la retraite (possible uniquement avec l’accord du salarié entre l’âge d’annulation de la décote et 69 ans, ou d’office dès 70 ans), l’indemnité due est au moins égale à l’indemnité légale de licenciement (Art. L1237-7 : 1/4 de mois ≤ 10 ans + 1/3 > 10 ans).',
+        ],
+        table: {
+          caption: 'Comparatif Départ volontaire vs Mise à la retraite (Code du travail 2026)',
+          headers: ['Ancienneté', 'Départ volontaire (Art. D1237-1)', 'Mise à la retraite (Art. L1237-7)', 'Régime fiscal / social'],
+          rows: [
+            ['< 10 ans', '0 € (sauf CCN)', '1/4 mois / an (dès 8 mois)', 'Volontaire : — · Mise : exonérée'],
+            ['10 à 14 ans', '0,5 mois de salaire brut', '2,5 à 3,83 mois', 'Volontaire : imposable + charges · Mise : exonérée'],
+            ['15 à 19 ans', '1 mois de salaire brut', '4,17 à 5,50 mois', 'Volontaire : imposable + charges · Mise : exonérée'],
+            ['20 à 29 ans', '1,5 mois de salaire brut', '5,83 à 8,83 mois', 'Volontaire : imposable + charges · Mise : exonérée'],
+            ['30 ans et +', '2 mois de salaire brut', '9,17 mois et +', 'Volontaire : imposable + charges · Mise : exonérée'],
+          ],
+        },
+      },
+      {
+        id: 'salaire-ref-et-solde-retraite',
+        number: '02.',
+        heading: 'Salaire de référence, préavis et autres éléments du solde de tout compte',
+        paragraphs: [
+          'Comme pour l’indemnité de licenciement, le salaire de référence retenu pour la prime de départ à la retraite est le plus élevé entre la moyenne des 12 derniers mois et la moyenne des 3 derniers mois (Art. R1234-4).',
+          'Au-delà de la prime de départ à la retraite, votre dernier bulletin (solde de tout compte) comprend le prorata de votre dernier mois travaillé, l’indemnité compensatrice de congés payés (ICCP) pour les jours acquis non pris, le solde de vos RTT/CET et le prorata de 13e mois si prévu.',
+        ],
+        example: {
+          title: 'Exemple 2026 : salarié partant volontairement à 22 ans d’ancienneté · salaire réf. 3 200 € brut',
+          lines: [
+            'Indemnité légale de départ à la retraite (palier 20–29 ans = 1,5 mois) : 4 800,00 € brut',
+            'ICCP pour 12 jours ouvrés de congés non pris : 3 200 € × (12 ÷ 21,67) = 1 772,04 € brut',
+            'Dernier mois complet : 3 200,00 € brut',
+          ],
+          result: 'Total brut du solde de tout compte : 9 772,04 € brut (soumis aux cotisations ~22 % et au PAS)',
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: 'La prime de départ à la retraite est-elle imposable en 2026 ?',
+        answer:
+          'Oui en cas de départ volontaire (hors Plan de Sauvegarde de l’Emploi) : depuis 2010, l’indemnité de départ volontaire à la retraite est soumise dès le 1er euro aux cotisations sociales et à l’impôt sur le revenu (avec possibilité d’opter pour le système du quotient fiscal). En cas de mise à la retraite par l’employeur, elle reste exonérée dans les limites légales (Art. 80 duodecies CGI).',
+      },
+      {
+        question: 'Quel est le préavis à respecter pour un départ à la retraite ?',
+        answer:
+          'La durée légale du préavis de départ volontaire à la retraite est identique à celle du licenciement (Art. L1237-10) : 1 mois entre 6 mois et 2 ans d’ancienneté, et 2 mois à partir de 2 ans d’ancienneté (sauf convention collective plus courte).',
+      },
+      {
+        question: 'Les conventions collectives prévoient-elles souvent plus que les 0,5 à 2 mois légaux ?',
+        answer:
+          'Oui, de nombreuses conventions (Syntec, Métallurgie, Banque, Commerce de gros, BTP) prévoient des primes nettement plus avantageuses (souvent 3 à 6 mois après 25–35 ans). Le salarié perçoit toujours la formule la plus favorable entre la loi et sa convention.',
+      },
+      {
+        question: 'Doit-on remettre un reçu pour solde de tout compte lors d’un départ à la retraite ?',
+        answer:
+          'Oui. L’employeur remet obligatoirement le certificat de travail, le dernier bulletin de paie et le reçu pour solde de tout compte (contestable pendant 6 mois après signature, ou 3 ans pour les rappels de salaire s’il n’est pas signé).',
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string | null): GuideArticle | undefined {

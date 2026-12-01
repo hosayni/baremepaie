@@ -113,6 +113,16 @@ const REFERENCE_ROWS = [
     source: 'Code du travail L1225-17 & CPAM',
   },
   {
+    criterion: 'Temps partiel thérapeutique 2026',
+    value: 'Plafond 1,4 SMIC (2 613,83 €/m) · IJSS max 42,97 € brut/j',
+    source: 'Code séc. soc. Art. L323-3 & Ameli',
+  },
+  {
+    criterion: 'Départ volontaire retraite (privé)',
+    value: '0,5 m (10a) · 1 m (15a) · 1,5 m (20a) · 2 m (≥ 30a)',
+    source: 'Code du travail Art. D1237-1',
+  },
+  {
     criterion: 'Jours fériés chômés France',
     value: '11 jours nationaux · 13 en Alsace-Moselle',
     source: 'Code du travail Art. L3133-1',

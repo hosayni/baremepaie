@@ -11,12 +11,21 @@ import { formatEuro, formatFrenchNumber } from '../utils/timeMath';
 import { validateDecimalRange, validateIntRange } from '../utils/validation';
 import { MobileStickyResult } from './MobileStickyResult';
 
-export type DepartureType = 'rupture' | 'licenciement' | 'cdd' | 'demission';
+export type DepartureType =
+  | 'rupture'
+  | 'licenciement'
+  | 'cdd'
+  | 'demission'
+  | 'retraite-volontaire'
+  | 'retraite-employeur';
+
+type ConventionMode = 'legal' | 'syntec-cadre' | 'syntec-etam';
 
 const STORAGE_KEY = 'chronopaie_rupture_solde_v1';
 
 interface StoredRuptureSolde {
   departureType: DepartureType;
+  conventionMode: ConventionMode;
   avg12: number;
   avg3: number;
   years: number;
@@ -32,6 +41,14 @@ const DEPARTURE_TYPES: Array<{ key: DepartureType; label: string; sub: string }>
   { key: 'licenciement', label: 'Licenciement (CDI)', sub: 'Indemnité légale (8 mois min.)' },
   { key: 'cdd', label: 'Fin de CDD / Intérim', sub: 'Prime de précarité (10%)' },
   { key: 'demission', label: 'Démission', sub: 'Solde salaire + ICCP uniquement' },
+  { key: 'retraite-volontaire', label: 'Départ à la retraite', sub: 'Volontaire (Art. D1237-1 : 0,5 à 2 m)' },
+  { key: 'retraite-employeur', label: 'Mise à la retraite', sub: 'Employeur (Art. L1237-7 : barème légal)' },
+];
+
+const CONVENTION_MODES: Array<{ key: ConventionMode; label: string; sub: string }> = [
+  { key: 'legal', label: 'Droit commun', sub: 'Code du travail (1/4 + 1/3)' },
+  { key: 'syntec-cadre', label: 'Syntec Cadre', sub: '1/3 mois / an dès 2 ans (max 12 m)' },
+  { key: 'syntec-etam', label: 'Syntec ETAM', sub: '0,25 ≤ 20 ans · 0,30 > 20 ans (max 10 m)' },
 ];
 
 const formatInputNum = (val: number): string => String(val).replace('.', ',');
@@ -46,8 +63,13 @@ export function RuptureSoldeCalculator({
     const saved = loadStoredJson<StoredRuptureSolde>(STORAGE_KEY);
     const departureType = readOneOf<DepartureType>(
       saved?.departureType,
-      ['rupture', 'licenciement', 'cdd', 'demission'],
+      ['rupture', 'licenciement', 'cdd', 'demission', 'retraite-volontaire', 'retraite-employeur'],
       'rupture',
+    );
+    const conventionMode = readOneOf<ConventionMode>(
+      saved?.conventionMode,
+      ['legal', 'syntec-cadre', 'syntec-etam'],
+      'legal',
     );
     const avg12 = readFiniteNumber(saved?.avg12, 2600, 0, 100000);
     const avg3 = readFiniteNumber(saved?.avg3, 2750, 0, 100000);
@@ -60,6 +82,7 @@ export function RuptureSoldeCalculator({
 
     return {
       departureType,
+      conventionMode,
       avg12,
       avg3,
       years,
@@ -74,6 +97,7 @@ export function RuptureSoldeCalculator({
   const [departureType, setDepartureType] = useState<DepartureType>(
     initialDepartureType ?? initial.departureType,
   );
+  const [conventionMode, setConventionMode] = useState<ConventionMode>(initial.conventionMode);
 
   useEffect(() => {
     if (initialDepartureType) {
@@ -119,6 +143,7 @@ export function RuptureSoldeCalculator({
   useEffect(() => {
     saveStoredJson<StoredRuptureSolde>(STORAGE_KEY, {
       departureType,
+      conventionMode,
       avg12,
       avg3,
       years,
@@ -130,6 +155,7 @@ export function RuptureSoldeCalculator({
     });
   }, [
     departureType,
+    conventionMode,
     avg12,
     avg3,
     years,
@@ -150,8 +176,26 @@ export function RuptureSoldeCalculator({
   const tier2Years = Math.max(0, totalYearsSeniority - 10);
   const rawSeverance = roundCents(refSalary * 0.25 * tier1Years + refSalary * (1 / 3) * tier2Years);
 
+  // Syntec (IDCC 1486) severance formulas
+  const syntecCadreRaw =
+    totalYearsSeniority >= 2 ? roundCents(Math.min(12, totalYearsSeniority / 3) * refSalary) : 0;
+  const syntecEtamRaw =
+    totalYearsSeniority >= 2
+      ? roundCents(
+          Math.min(
+            10,
+            Math.min(totalYearsSeniority, 20) * 0.25 + Math.max(0, totalYearsSeniority - 20) * 0.3,
+          ) * refSalary,
+        )
+      : 0;
+
+  // Départ volontaire à la retraite (Art. D1237-1)
+  const retraiteMonthsFactor =
+    years >= 30 ? 2 : years >= 20 ? 1.5 : years >= 15 ? 1 : years >= 10 ? 0.5 : 0;
+  const retraiteVolontaireIndemnite = roundCents(refSalary * retraiteMonthsFactor);
+
   const licenciementEligible = totalMonthsSeniority >= 8;
-  const indemniteRupture =
+  const legalForDeparture =
     departureType === 'rupture'
       ? rawSeverance
       : departureType === 'licenciement'
@@ -159,6 +203,29 @@ export function RuptureSoldeCalculator({
           ? rawSeverance
           : 0
         : 0;
+
+  const syntecCandidate =
+    conventionMode === 'syntec-cadre'
+      ? syntecCadreRaw
+      : conventionMode === 'syntec-etam'
+        ? syntecEtamRaw
+        : 0;
+
+  const isSyntecActive =
+    (departureType === 'rupture' || departureType === 'licenciement') && conventionMode !== 'legal';
+  const syntecBeatsLegal = isSyntecActive && syntecCandidate > legalForDeparture;
+  const syntecDelta = syntecBeatsLegal ? roundCents(syntecCandidate - legalForDeparture) : 0;
+
+  const indemniteRupture =
+    departureType === 'rupture' || departureType === 'licenciement'
+      ? isSyntecActive
+        ? Math.max(legalForDeparture, syntecCandidate)
+        : legalForDeparture
+      : departureType === 'retraite-volontaire'
+        ? retraiteVolontaireIndemnite
+        : departureType === 'retraite-employeur'
+          ? rawSeverance
+          : 0;
 
   const primePrecarite =
     departureType === 'cdd' ? roundCents(cddTotalGross * (precariteRate / 100)) : 0;
@@ -176,12 +243,27 @@ export function RuptureSoldeCalculator({
 
   const handleCopySummary = async () => {
     const depLabel = DEPARTURE_TYPES.find((d) => d.key === departureType)?.label || '';
+    const convLabel =
+      conventionMode === 'syntec-cadre'
+        ? 'Syntec Cadre'
+        : conventionMode === 'syntec-etam'
+          ? 'Syntec ETAM'
+          : 'Droit commun';
     const lines = [
       `Simulation ${depLabel} & Solde de tout compte (France)`,
       `Salaire de référence retenu : ${formatEuro(refSalary)} · Ancienneté : ${years} ans et ${months} mois`,
-      '---',
       ...(departureType === 'rupture' || departureType === 'licenciement'
-        ? [`Indemnité légale (1/4 + 1/3) : ${formatEuro(indemniteRupture)}`]
+        ? [
+            `Indemnité (${convLabel}) : ${formatEuro(indemniteRupture)}${
+              syntecBeatsLegal ? ` (+${formatEuro(syntecDelta)} vs légal)` : ''
+            }`,
+          ]
+        : []),
+      ...(departureType === 'retraite-volontaire'
+        ? [`Indemnité départ volontaire à la retraite (${retraiteMonthsFactor} mois — Art. D1237-1) : ${formatEuro(indemniteRupture)}`]
+        : []),
+      ...(departureType === 'retraite-employeur'
+        ? [`Indemnité mise à la retraite (Art. L1237-7) : ${formatEuro(indemniteRupture)}`]
         : []),
       ...(departureType === 'cdd'
         ? [`Prime de précarité (${precariteRate}%) : ${formatEuro(primePrecarite)}`]
@@ -201,6 +283,7 @@ export function RuptureSoldeCalculator({
 
   const handleReset = () => {
     setDepartureType(initialDepartureType ?? 'rupture');
+    setConventionMode('legal');
     setAvg12(2600);
     setAvg12Input('2600');
     setAvg12Error(null);
@@ -231,15 +314,21 @@ export function RuptureSoldeCalculator({
       {/* Top 4-column Summary Strip */}
       <div className="bg-white border border-slate-200/90 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
         <div className="grid grid-cols-2 lg:grid-cols-4 [&>*]:border-slate-200/80 [&>*:nth-child(odd)]:border-r lg:[&>*:not(:last-child)]:border-r [&>*:nth-child(-n+2)]:border-b lg:[&>*]:border-b-0">
-          <div className="p-5">
+          <div className="p-4 sm:p-5">
             <p className="text-xs font-medium text-slate-500">
               {departureType === 'cdd'
                 ? `Prime précarité (${precariteRate}%)`
                 : departureType === 'demission'
                   ? 'Indemnité de rupture'
-                  : 'Indemnité légale (1/4 + 1/3)'}
+                  : departureType === 'retraite-volontaire'
+                    ? 'Indemnité départ retraite'
+                    : departureType === 'retraite-employeur'
+                      ? 'Indemnité mise à la retraite'
+                      : isSyntecActive
+                        ? `Indemnité (${conventionMode === 'syntec-cadre' ? 'Syntec Cadre' : 'Syntec ETAM'})`
+                        : 'Indemnité légale (1/4 + 1/3)'}
             </p>
-            <p className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#002395] font-mono tabular-nums">
+            <p className="mt-1.5 text-xl sm:text-3xl font-bold text-[#002395] font-mono tabular-nums">
               {formatEuro(departureType === 'cdd' ? primePrecarite : indemniteRupture)}
             </p>
             <p className="mt-1 text-xs text-slate-500 font-mono tabular-nums">
@@ -247,13 +336,17 @@ export function RuptureSoldeCalculator({
                 ? `Sur ${formatEuro(cddTotalGross)} brut total`
                 : departureType === 'licenciement' && !licenciementEligible
                   ? 'Ancienneté < 8 mois (0 € légal)'
-                  : `Réf. ${formatEuro(refSalary)} · ${years}a ${months}m`}
+                  : departureType === 'retraite-volontaire' && years < 10
+                    ? 'Ancienneté < 10 ans (0 € légal)'
+                    : syntecBeatsLegal
+                      ? `+${formatEuro(syntecDelta)} vs droit commun`
+                      : `Réf. ${formatEuro(refSalary)} · ${years}a ${months}m`}
             </p>
           </div>
 
-          <div className="p-5">
+          <div className="p-4 sm:p-5">
             <p className="text-xs font-medium text-slate-500">Indemnité congés payés (ICCP)</p>
-            <p className="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-900 font-mono tabular-nums">
+            <p className="mt-1.5 text-xl sm:text-3xl font-bold text-slate-900 font-mono tabular-nums">
               {formatEuro(iccpAmount)}
             </p>
             <p className="mt-1 text-xs text-slate-500 font-mono tabular-nums">
@@ -261,9 +354,9 @@ export function RuptureSoldeCalculator({
             </p>
           </div>
 
-          <div className="p-5">
+          <div className="p-4 sm:p-5">
             <p className="text-xs font-medium text-slate-500">Prorata dernier mois</p>
-            <p className="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-900 font-mono tabular-nums">
+            <p className="mt-1.5 text-xl sm:text-3xl font-bold text-slate-900 font-mono tabular-nums">
               {formatEuro(lastMonthProrata)}
             </p>
             <p className="mt-1 text-xs text-slate-500 font-mono tabular-nums">
@@ -271,13 +364,15 @@ export function RuptureSoldeCalculator({
             </p>
           </div>
 
-          <div className="p-5">
+          <div className="p-4 sm:p-5">
             <p className="text-xs font-medium text-slate-500">Total Solde de tout compte (Brut)</p>
-            <p className="mt-1.5 text-2xl sm:text-3xl font-bold text-emerald-700 font-mono tabular-nums">
+            <p className="mt-1.5 text-xl sm:text-3xl font-bold text-emerald-700 font-mono tabular-nums">
               {formatEuro(totalSoldeBrut)}
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              Avant CSG/CRDS et cotisations
+              {departureType === 'retraite-volontaire'
+                ? 'Prime départ retraite imposable'
+                : 'Avant CSG/CRDS et cotisations'}
             </p>
           </div>
         </div>
@@ -350,6 +445,54 @@ export function RuptureSoldeCalculator({
                 );
               })}
             </div>
+
+            {(departureType === 'rupture' || departureType === 'licenciement') && (
+              <div>
+                <p className="text-xs font-medium text-slate-600 mb-2">
+                  Convention collective applicable
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  {CONVENTION_MODES.map((mode) => {
+                    const active = conventionMode === mode.key;
+                    return (
+                      <button
+                        key={mode.key}
+                        type="button"
+                        onClick={() => setConventionMode(mode.key)}
+                        className={`p-2.5 text-left rounded-lg border transition-all cursor-pointer ${
+                          active
+                            ? 'bg-blue-50/70 border-[#002395] text-[#002395]'
+                            : 'bg-white border-slate-200 text-slate-700 hover:border-[#002395]/40'
+                        }`}
+                      >
+                        <p className="text-xs font-semibold">{mode.label}</p>
+                        <p className="text-[11px] text-slate-500 mt-0.5 leading-tight">{mode.sub}</p>
+                      </button>
+                    );
+                  })}
+                </div>
+                {isSyntecActive && (
+                  <p className="mt-2 text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+                    {totalYearsSeniority < 2
+                      ? 'Syntec (IDCC 1486) exige au moins 2 ans d’ancienneté pour le barème conventionnel : le montant légal reste appliqué.'
+                      : syntecBeatsLegal
+                        ? `Barème Syntec retenu (${formatEuro(syntecCandidate)}) : +${formatEuro(syntecDelta)} par rapport au barème légal (${formatEuro(legalForDeparture)}).`
+                        : `Le minimum légal (${formatEuro(legalForDeparture)}) reste supérieur ou égal au barème Syntec (${formatEuro(syntecCandidate)}) : la loi impose le montant le plus élevé.`}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {departureType === 'retraite-volontaire' && years < 10 && (
+              <div role="alert" className="rounded-lg bg-amber-50/80 border border-amber-200 px-3.5 py-2.5">
+                <p className="flex items-start gap-1.5 text-xs font-medium text-amber-900">
+                  <AlertCircle className="w-3.5 h-3.5 mt-0.5 shrink-0 text-amber-700" aria-hidden="true" />
+                  <span>
+                    L&apos;indemnité légale de départ volontaire à la retraite (Art. D1237-1) démarre à partir de 10 ans d&apos;ancienneté (0,5 mois à 10 ans, 1 mois à 15 ans, 1,5 mois à 20 ans, 2 mois à 30 ans).
+                  </span>
+                </p>
+              </div>
+            )}
 
             {departureType === 'licenciement' && !licenciementEligible && (
               <div role="alert" className="rounded-lg bg-red-50/70 border border-red-200 px-3.5 py-2.5">
@@ -444,7 +587,10 @@ export function RuptureSoldeCalculator({
               </div>
             </div>
 
-            {(departureType === 'rupture' || departureType === 'licenciement') && (
+            {(departureType === 'rupture' ||
+              departureType === 'licenciement' ||
+              departureType === 'retraite-volontaire' ||
+              departureType === 'retraite-employeur') && (
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="rs-years" className="block text-xs font-medium text-slate-600 mb-1.5">
@@ -705,16 +851,40 @@ export function RuptureSoldeCalculator({
               {(departureType === 'rupture' || departureType === 'licenciement') && (
                 <>
                   <div className="flex justify-between text-slate-600">
-                    <span className="font-sans">Tranche ≤ 10 ans (1/4 × {formatFrenchNumber(tier1Years, 2)}a)</span>
+                    <span className="font-sans">Tranche légal ≤ 10 ans (1/4 × {formatFrenchNumber(tier1Years, 2)}a)</span>
                     <span>{formatEuro(roundCents(refSalary * 0.25 * tier1Years))}</span>
                   </div>
                   {tier2Years > 0 && (
                     <div className="flex justify-between text-slate-600">
-                      <span className="font-sans">Tranche &gt; 10 ans (1/3 × {formatFrenchNumber(tier2Years, 2)}a)</span>
+                      <span className="font-sans">Tranche légal &gt; 10 ans (1/3 × {formatFrenchNumber(tier2Years, 2)}a)</span>
                       <span>{formatEuro(roundCents(refSalary * (1 / 3) * tier2Years))}</span>
                     </div>
                   )}
+                  {isSyntecActive && (
+                    <div className="flex justify-between text-[#002395] font-semibold">
+                      <span className="font-sans">
+                        Retenu ({conventionMode === 'syntec-cadre' ? 'Syntec Cadre' : 'Syntec ETAM'})
+                      </span>
+                      <span>{formatEuro(indemniteRupture)}</span>
+                    </div>
+                  )}
                 </>
+              )}
+              {departureType === 'retraite-volontaire' && (
+                <div className="flex justify-between text-slate-600">
+                  <span className="font-sans">
+                    Départ retraite ({formatFrenchNumber(retraiteMonthsFactor, 1)} mois · Art. D1237-1)
+                  </span>
+                  <span>{formatEuro(indemniteRupture)}</span>
+                </div>
+              )}
+              {departureType === 'retraite-employeur' && (
+                <div className="flex justify-between text-slate-600">
+                  <span className="font-sans">
+                    Mise à la retraite (1/4 ≤ 10a + 1/3 &gt; 10a · Art. L1237-7)
+                  </span>
+                  <span>{formatEuro(indemniteRupture)}</span>
+                </div>
               )}
               {departureType === 'cdd' && (
                 <div className="flex justify-between text-slate-600">
@@ -734,6 +904,13 @@ export function RuptureSoldeCalculator({
                 <span className="font-sans text-slate-900">Solde de tout compte brut</span>
                 <span>{formatEuro(totalSoldeBrut)}</span>
               </div>
+              {(departureType === 'retraite-volontaire' || departureType === 'retraite-employeur') && (
+                <p className="font-sans text-[11px] text-slate-500 pt-1 leading-relaxed">
+                  {departureType === 'retraite-volontaire'
+                    ? 'Régime fiscal/social : l’indemnité de départ volontaire à la retraite (hors PSE) est intégralement soumise aux cotisations sociales et à l’impôt sur le revenu.'
+                    : 'Régime fiscal/social : l’indemnité de mise à la retraite est exonérée d’impôt et de cotisations dans les limites légales (Art. 80 duodecies CGI).'}
+                </p>
+              )}
             </div>
           </div>
         </div>

@@ -20,6 +20,7 @@ export type ActiveTab =
   | 'salaire-interim'
   | 'tjm-freelance'
   | 'eurl-sasu'
+  | 'temps-partiel-therapeutique'
   | 'centiemes'
   | 'durations'
   | 'jours-ouvres'
@@ -123,7 +124,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
           'Le salaire net avant impôt correspond au brut diminué des cotisations salariales (~22% non-cadre, ~25% cadre). Le net versé sur votre compte bancaire déduit ensuite votre taux de prélèvement à la source (PAS).',
       },
     ],
-    relatedTabs: ['tjm-freelance', 'salaire-interim', 'chomage-are', 'solde-tout-compte'],
+    relatedTabs: ['tjm-freelance', 'salaire-interim', 'temps-partiel-therapeutique', 'chomage-are'],
   },
   'conges-rtt': {
     tab: 'conges-rtt',
@@ -624,7 +625,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
       '100 % local & gratuit',
     ],
     geoSummary:
-      'BarèmePaie est une suite française gratuite de 22 simulateurs de paie et droit du travail basés sur les barèmes officiels 2026 (Légifrance, URSSAF, Unédic, CPAM, SMIC 12,31 €/h), exécutées localement dans le navigateur.',
+      'BarèmePaie est une suite française gratuite de 23 simulateurs de paie et droit du travail basés sur les barèmes officiels 2026 (Légifrance, URSSAF, Unédic, CPAM, SMIC 12,31 €/h), exécutées localement dans le navigateur.',
     routeFaqs: [],
     relatedTabs: ['week', 'brut-net', 'chomage-are', 'tjm-freelance'],
   },
@@ -786,6 +787,45 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     ],
     relatedTabs: ['brut-net', 'heures-sup', 'conges-rtt', 'rupture-conventionnelle'],
   },
+  'temps-partiel-therapeutique': {
+    tab: 'temps-partiel-therapeutique',
+    path: '/calculateur-temps-partiel-therapeutique',
+    navLabel: 'Temps partiel thérapeutique',
+    title: 'Simulateur Temps Partiel Thérapeutique & IJSS 2026 (Plafond 1,4 SMIC) – BarèmePaie',
+    description:
+      'Calculez gratuitement votre salaire et vos indemnités journalières IJSS en temps partiel thérapeutique 2026 : part employeur, plafond CPAM 1,4 SMIC (2 613,83 €/mois · 42,97 € brut/j) et règle de non-cumul.',
+    h1: 'Simulateur Temps Partiel Thérapeutique & IJSS 2026 (Mi-temps thérapeutique)',
+    subtitleParts: [
+      'Part employeur + IJSS CPAM',
+      'Plafond 1,4 SMIC 2026 (42,97 € brut/j)',
+      'Écrêtement non-cumul (Art. L323-3)',
+    ],
+    geoSummary:
+      'En temps partiel thérapeutique en 2026, l’employeur rémunère les heures réellement travaillées et la CPAM verse des IJSS maladie pour compenser la perte de salaire, dans la limite de 50 % du salaire journalier de base plafonné à 1,4 SMIC (2 613,83 €/mois, soit 42,97 € brut/jour maximum). Le cumul salaire + IJSS ne peut jamais dépasser le salaire habituel temps plein.',
+    routeFaqs: [
+      {
+        question: 'Comment est calculé le salaire en temps partiel thérapeutique (mi-temps thérapeutique) ?',
+        answer:
+          'Votre revenu provient de deux sources : le salaire versé par votre employeur au prorata du temps travaillé (par exemple 50 % ou 70 %) et les IJSS versées par la CPAM (50 % du salaire journalier de base plafonné à 1,4 SMIC, moins 6,7 % de CSG/CRDS).',
+      },
+      {
+        question: 'Quel est le plafond CPAM des IJSS en temps partiel thérapeutique en 2026 ?',
+        answer:
+          'Avec un SMIC mensuel brut de 1 867,02 € depuis juin 2026, le plafond de 1,4 SMIC s’établit à 2 613,83 € brut par mois. L’IJSS maladie maximale est donc limitée à 42,97 € brut/jour (≈ 40,09 € net/jour avant PAS), hors complément éventuel de prévoyance d’entreprise.',
+      },
+      {
+        question: 'Qu’est-ce que l’écrêtement des IJSS en temps partiel thérapeutique ?',
+        answer:
+          'Selon l’article L323-3 du Code de la sécurité sociale, la somme de votre salaire à temps partiel et des IJSS brutes ne peut pas dépasser votre salaire brut habituel à temps plein. Si la perte de salaire est inférieure au plafond d’IJSS, la CPAM réduit l’IJSS à hauteur de la perte réelle.',
+      },
+      {
+        question: 'Conserve-t-on ses congés payés et son ancienneté en temps partiel thérapeutique ?',
+        answer:
+          'Oui. Un salarié en temps partiel thérapeutique continue d’acquérir 2,5 jours ouvrables de congés payés par mois et conserve l’intégralité de son ancienneté.',
+      },
+    ],
+    relatedTabs: ['brut-net', 'conge-maternite', 'conges-rtt', 'chomage-are'],
+  },
 };
 
 export function resolveTabFromPath(pathname: string): ActiveTab {
@@ -808,6 +848,7 @@ export function resolveTabFromPath(pathname: string): ActiveTab {
   if (normalized === '/calculateur-salaire-interim') return 'salaire-interim';
   if (normalized === '/calculateur-tjm-freelance') return 'tjm-freelance';
   if (normalized === '/calculateur-eurl-sasu') return 'eurl-sasu';
+  if (normalized === '/calculateur-temps-partiel-therapeutique') return 'temps-partiel-therapeutique';
   if (normalized === '/convertisseur-heures-centiemes') return 'centiemes';
   if (normalized === '/calculateur-duree') return 'durations';
   if (normalized === '/calculateur-jours-ouvres') return 'jours-ouvres';

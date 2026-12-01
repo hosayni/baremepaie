@@ -64,6 +64,16 @@ const OFFICIAL_SOURCES = [
     reference: 'Code du travail Art. L1225-17 & Ameli / BOSS (PMSS 2026)',
     benchmark: '16 à 46 sem. · PMSS 4 005 €/mois · IJSS max 104,02 € brut/j (97,05 € net/j)',
   },
+  {
+    domain: 'Temps partiel thérapeutique & IJSS maladie',
+    reference: 'Code de la sécurité sociale Art. L323-3 & Ameli (1,4 SMIC 2026)',
+    benchmark: 'Plafond 2 613,83 €/mois (1,4 SMIC) · Max 42,97 € brut/j · Non-cumul',
+  },
+  {
+    domain: 'Départ & Mise à la retraite / Syntec',
+    reference: 'Code du travail Art. D1237-1, L1237-7 & CCN Syntec IDCC 1486',
+    benchmark: 'Départ retraite 0,5 à 2 mois (≥ 10 ans) · Syntec Cadre 1/3 dès 2 ans',
+  },
 ];
 
 const LOCAL_STORAGE_KEYS = [
@@ -82,6 +92,7 @@ const LOCAL_STORAGE_KEYS = [
   'baremepaie_prime_anciennete_v1',
   'baremepaie_conge_maternite_v1',
   'baremepaie_eurl_sasu_v1',
+  'baremepaie_tpt_v1',
 ];
 
 const FEATURED_TOOLS: ActiveTab[] = [

@@ -39,6 +39,7 @@ interface StoredBrutNet {
   workTimePct: number;
   pasPct: number;
   annualGross: number;
+  partPatronaleMutuelle: number;
 }
 
 const formatInputNum = (val: number): string => String(val).replace('.', ',');
@@ -60,7 +61,8 @@ export function BrutNetCalculator() {
     const workTimePct = readFiniteNumber(saved?.workTimePct, 100, 10, 100);
     const pasPct = readFiniteNumber(saved?.pasPct, 0, 0, 45);
     const annualGross = readFiniteNumber(saved?.annualGross, 22404.24, 0, 2000000);
-    return { statut, chargesPct, monthsPerYear, workTimePct, pasPct, annualGross };
+    const partPatronaleMutuelle = readFiniteNumber(saved?.partPatronaleMutuelle, 0, 0, 500);
+    return { statut, chargesPct, monthsPerYear, workTimePct, pasPct, annualGross, partPatronaleMutuelle };
   }, []);
 
   const [statut, setStatut] = useState<StatutKey>(initial.statut);
@@ -77,6 +79,14 @@ export function BrutNetCalculator() {
   const [pasInput, setPasInput] = useState<string>(() => formatInputNum(initial.pasPct));
   const [pasError, setPasError] = useState<string | null>(null);
 
+  const [partPatronaleMutuelle, setPartPatronaleMutuelle] = useState<number>(
+    initial.partPatronaleMutuelle,
+  );
+  const [mutuelleInput, setMutuelleInput] = useState<string>(() =>
+    formatInputNum(initial.partPatronaleMutuelle),
+  );
+  const [mutuelleError, setMutuelleError] = useState<string | null>(null);
+
   // Core canonical truth: annual gross salary in EUR (default: SMIC June 2026 * 12 = 22 404,24 €)
   const [annualGross, setAnnualGross] = useState<number>(initial.annualGross);
   const [activeField, setActiveField] = useState<SourceField | null>(null);
@@ -92,8 +102,9 @@ export function BrutNetCalculator() {
       workTimePct,
       pasPct,
       annualGross,
+      partPatronaleMutuelle,
     });
-  }, [statut, chargesPct, monthsPerYear, workTimePct, pasPct, annualGross]);
+  }, [statut, chargesPct, monthsPerYear, workTimePct, pasPct, annualGross, partPatronaleMutuelle]);
 
   const effectiveMonthlyHours = MONTHLY_HOURS_100 * (workTimePct / 100);
   const netFactor = Math.max(0.01, 1 - chargesPct / 100);
@@ -110,6 +121,14 @@ export function BrutNetCalculator() {
   const monthlyImpot = roundCents(monthlyNet * (pasPct / 100));
   const monthlyNetAfterTax = roundCents(monthlyNet * pasFactor);
   const annualNetAfterTax = roundCents(annualNet * pasFactor);
+
+  // Net imposable estimé = Net avant impôt + CSG/CRDS non déductible (2,9% sur 98,25% du brut) + part patronale mutuelle
+  const monthlyCsgCrdsNonDeductible = roundCents(monthlyGross * 0.9825 * 0.029);
+  const monthlyNetImposable = roundCents(
+    monthlyNet + monthlyCsgCrdsNonDeductible + partPatronaleMutuelle,
+  );
+  const annualNetImposable = roundCents(monthlyNetImposable * monthsPerYear);
+  const monthlyPasOnImposable = roundCents(monthlyNetImposable * (pasPct / 100));
 
   const netPctBar = monthlyGross > 0 ? Math.max(0, Math.min(100, (monthlyNetAfterTax / monthlyGross) * 100)) : 0;
   const taxPctBar = monthlyGross > 0 ? Math.max(0, Math.min(100 - netPctBar, (monthlyImpot / monthlyGross) * 100)) : 0;
@@ -214,6 +233,7 @@ export function BrutNetCalculator() {
       `---`,
       `Brut : ${formatEuro(hourlyGross)}/h · ${formatEuro(monthlyGross)}/mois · ${formatEuro(annualGross)}/an`,
       `Net avant impôt (-${formatFrenchNumber(chargesPct, 1)}%) : ${formatEuro(hourlyNet)}/h · ${formatEuro(monthlyNet)}/mois · ${formatEuro(annualNet)}/an`,
+      `Net imposable estimé (CSG/CRDS non déductible + mutuelle ${formatEuro(partPatronaleMutuelle)}) : ${formatEuro(monthlyNetImposable)}/mois · ${formatEuro(annualNetImposable)}/an`,
       `Net après impôt (PAS ${formatFrenchNumber(pasPct, 1)}%) : ${formatEuro(monthlyNetAfterTax)}/mois · ${formatEuro(annualNetAfterTax)}/an`,
     ];
     try {
@@ -237,6 +257,9 @@ export function BrutNetCalculator() {
     setPasPct(0);
     setPasInput('0');
     setPasError(null);
+    setPartPatronaleMutuelle(0);
+    setMutuelleInput('0');
+    setMutuelleError(null);
     setAnnualGross(22404.24);
     setActiveField(null);
     setRawDraft('');
@@ -249,9 +272,9 @@ export function BrutNetCalculator() {
       {/* Top 4-column Summary Strip + Tricolore Breakdown Bar */}
       <div className="bg-white border border-slate-200/90 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
         <div className="grid grid-cols-2 lg:grid-cols-4 [&>*]:border-slate-200/80 [&>*:nth-child(odd)]:border-r lg:[&>*:not(:last-child)]:border-r [&>*:nth-child(-n+2)]:border-b lg:[&>*]:border-b-0">
-          <div className="p-5">
+          <div className="p-4 sm:p-5">
             <p className="text-xs font-medium text-slate-500">Salaire brut mensuel</p>
-            <p className="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-900 font-mono tabular-nums">
+            <p className="mt-1.5 text-xl sm:text-3xl font-bold text-slate-900 font-mono tabular-nums">
               {formatEuro(monthlyGross)}
             </p>
             <p className="mt-1 text-xs text-slate-500 font-mono tabular-nums">
@@ -259,9 +282,9 @@ export function BrutNetCalculator() {
             </p>
           </div>
 
-          <div className="p-5">
+          <div className="p-4 sm:p-5">
             <p className="text-xs font-medium text-slate-500">Net mensuel avant impôt</p>
-            <p className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#002395] font-mono tabular-nums">
+            <p className="mt-1.5 text-xl sm:text-3xl font-bold text-[#002395] font-mono tabular-nums">
               {formatEuro(monthlyNet)}
             </p>
             <p className="mt-1 text-xs text-[#002395] font-mono tabular-nums">
@@ -269,9 +292,9 @@ export function BrutNetCalculator() {
             </p>
           </div>
 
-          <div className="p-5">
+          <div className="p-4 sm:p-5">
             <p className="text-xs font-medium text-slate-500">Net après impôt (PAS)</p>
-            <p className="mt-1.5 text-2xl sm:text-3xl font-bold text-emerald-700 font-mono tabular-nums">
+            <p className="mt-1.5 text-xl sm:text-3xl font-bold text-emerald-700 font-mono tabular-nums">
               {formatEuro(monthlyNetAfterTax)}
             </p>
             <p className="mt-1 text-xs text-slate-500 font-mono tabular-nums">
@@ -279,13 +302,13 @@ export function BrutNetCalculator() {
             </p>
           </div>
 
-          <div className="p-5">
+          <div className="p-4 sm:p-5">
             <p className="text-xs font-medium text-slate-500">Cotisations salariales</p>
-            <p className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#C9191E] font-mono tabular-nums">
+            <p className="mt-1.5 text-xl sm:text-3xl font-bold text-[#C9191E] font-mono tabular-nums">
               {formatEuro(monthlyCotisations)}
             </p>
             <p className="mt-1 text-xs text-slate-500 font-mono tabular-nums">
-              Net annuel après PAS : {formatEuro(annualNetAfterTax)}
+              Net imposable : {formatEuro(monthlyNetImposable)}/m
             </p>
           </div>
         </div>
@@ -705,8 +728,106 @@ export function BrutNetCalculator() {
             )}
 
             <p className="text-[11px] text-slate-500 leading-relaxed">
-              Estimation indicative basée sur les taux moyens de cotisations en France (hors CSG non déductible sur net imposable et exonération heures sup).
+              Estimation indicative basée sur les taux moyens de cotisations en France (hors exonération heures sup).
             </p>
+          </div>
+
+          {/* Net imposable estimé (base impôt + part patronale mutuelle) */}
+          <div className="p-5 space-y-3 bg-slate-50/50">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label htmlFor="bn-mutuelle" className="text-xs font-semibold text-slate-900">
+                Net imposable estimé (base impôt)
+              </label>
+              <span className="text-xs font-mono tabular-nums text-[#002395] font-bold">
+                {formatEuro(monthlyNetImposable)} / mois
+              </span>
+            </div>
+
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11px] text-slate-600">
+                  Part patronale mutuelle (€/mois)
+                </span>
+                <div className="flex items-center gap-1.5">
+                  {[0, 50, 80].map((val) => (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => {
+                        setPartPatronaleMutuelle(val);
+                        setMutuelleInput(String(val));
+                        setMutuelleError(null);
+                      }}
+                      className={`px-2 py-0.5 text-[11px] font-mono rounded border transition-colors cursor-pointer ${
+                        partPatronaleMutuelle === val && !mutuelleError
+                          ? 'bg-[#002395] text-white border-[#002395]'
+                          : 'bg-white text-slate-700 border-slate-200 hover:border-[#002395]/50'
+                      }`}
+                    >
+                      {val} €
+                    </button>
+                  ))}
+                  <input
+                    id="bn-mutuelle"
+                    type="text"
+                    inputMode="decimal"
+                    value={mutuelleInput}
+                    onChange={(e) => {
+                      const raw = e.target.value;
+                      setMutuelleInput(raw);
+                      const check = validateDecimalRange(raw, 0, 500, 'Part patronale mutuelle', '50');
+                      if (!check.valid || check.value === undefined) {
+                        setMutuelleError(check.error || 'Montant invalide.');
+                        return;
+                      }
+                      setMutuelleError(null);
+                      setPartPatronaleMutuelle(check.value);
+                    }}
+                    aria-invalid={Boolean(mutuelleError)}
+                    className={`w-16 px-2 py-0.5 text-xs font-mono tabular-nums text-right border rounded focus:outline-none focus:ring-2 ${
+                      mutuelleError
+                        ? 'border-[#C9191E] bg-red-50/30 focus:ring-[#C9191E]'
+                        : 'bg-white border-slate-200 focus:ring-[#002395]'
+                    }`}
+                  />
+                </div>
+              </div>
+              {mutuelleError && (
+                <p role="alert" className="flex items-start gap-1.5 text-xs font-medium text-[#C9191E]">
+                  <AlertCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" aria-hidden="true" />
+                  <span>{mutuelleError}</span>
+                </p>
+              )}
+            </div>
+
+            <div className="pt-2 border-t border-slate-200/80 space-y-1.5 text-[11px] font-mono tabular-nums">
+              <div className="flex justify-between gap-2 text-slate-600">
+                <span className="font-sans">Net avant impôt</span>
+                <span>{formatEuro(monthlyNet)}</span>
+              </div>
+              <div className="flex justify-between gap-2 text-slate-600">
+                <span className="font-sans">+ CSG/CRDS non déductible (2,9% × 98,25% brut)</span>
+                <span>+ {formatEuro(monthlyCsgCrdsNonDeductible)}</span>
+              </div>
+              {partPatronaleMutuelle > 0 && (
+                <div className="flex justify-between gap-2 text-slate-600">
+                  <span className="font-sans">+ Part patronale mutuelle</span>
+                  <span>+ {formatEuro(partPatronaleMutuelle)}</span>
+                </div>
+              )}
+              <div className="pt-1.5 border-t border-slate-200 flex justify-between gap-2 text-xs font-bold text-[#002395]">
+                <span className="font-sans text-slate-900">Net imposable estimé</span>
+                <span>
+                  {formatEuro(monthlyNetImposable)}/m · {formatEuro(annualNetImposable)}/an
+                </span>
+              </div>
+              {pasPct > 0 && (
+                <p className="font-sans text-[11px] text-slate-500 pt-0.5">
+                  PAS calculé sur net imposable ({formatFrenchNumber(pasPct, 1)}%) :{' '}
+                  <strong className="font-mono text-slate-700">{formatEuro(monthlyPasOnImposable)}/mois</strong>
+                </p>
+              )}
+            </div>
           </div>
         </div>
       </div>

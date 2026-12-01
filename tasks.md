@@ -361,13 +361,13 @@ Validé par **Semrush Pro SERP Analysis (29/11/2026)** :
 ## 5. Vagues 3 & 4 (Backlog existant validé & conservé)
 
 ### Vague 3 (J+7) — Rupture conventionnelle (Arrêt maladie + Syntec) & Salaire Net Imposable ($1.93 CPC)
-- [ ] **Guide `/guides/rupture-conventionnelle-arret-maladie-calcul-2026`** (`#3 stephanielambert-avocat.fr` DR 1 / 0 BL) : validité pendant arrêt/burn-out, reconstitution du salaire de référence (Cour de cassation), délais (15 j + 15 j ouvrables DREETS), modèle lettre + lien `/calculateur-rupture-conventionnelle`.
-- [ ] **Guide + Option Syntec** : sélecteur 1-clic **"Convention Syntec (Cadre / ETAM)"** dans `RuptureSoldeCalculator.tsx` + guide `/guides/rupture-conventionnelle-syntec-cadre-etam-2026`.
-- [ ] **Guide + Option Net Imposable (`net imposable calcul` : 1 600 + 1 900 vol/m, KD 16–25 %, CPC $1.93)** : afficher une ligne **Net imposable estimé** (+ champ part patronale mutuelle €) dans `BrutNetCalculator.tsx` + guide `/guides/salaire-net-imposable-net-a-payer-mutuelle-csg-2026` (tableau **Net à payer vs Net imposable vs Montant Net Social CAF**).
+- [x] **Guide `/guides/rupture-conventionnelle-arret-maladie-calcul-2026`** (`#3 stephanielambert-avocat.fr` DR 1 / 0 BL) : validité pendant arrêt/burn-out, reconstitution du salaire de référence (Cour de cassation), délais (15 j + 15 j ouvrables DREETS), modèle lettre + lien `/calculateur-rupture-conventionnelle`.
+- [x] **Guide + Option Syntec** : sélecteur 1-clic **"Convention Syntec (Cadre / ETAM)"** dans `RuptureSoldeCalculator.tsx` + guide `/guides/rupture-conventionnelle-syntec-cadre-etam-2026`.
+- [x] **Guide + Option Net Imposable (`net imposable calcul` : 1 600 + 1 900 vol/m, KD 16–25 %, CPC $1.93)** : afficher une ligne **Net imposable estimé** (+ champ part patronale mutuelle €) dans `BrutNetCalculator.tsx` + guide `/guides/salaire-net-imposable-net-a-payer-mutuelle-csg-2026` (tableau **Net à payer vs Net imposable vs Montant Net Social CAF**).
 
 ### Vague 4 (J+14) — Temps partiel thérapeutique & Départ à la retraite
-- [ ] **Simulateur + Guide Temps partiel thérapeutique (`/calculateur-temps-partiel-therapeutique`)** : 0 outil en Page 1 (`travail-industrie.com` = 688 vis/m, 0 BL) + plafonds IJSS 2026 (1,4 SMIC).
-- [ ] **Mode Retraite + Guide (`/guides/solde-de-tout-compte-depart-retraite-indemnite-2026`)** : Semrush confirme `prime de départ à la retraite dans le privé simulateur` (4 400 vol/m) + `simulateur indemnité départ retraite gratuit` (2 900 vol/m, CPC $0.75). Ajouter le mode Départ/Mise à la retraite (Art. D1237-1) dans `RuptureSoldeCalculator.tsx`.
+- [x] **Simulateur + Guide Temps partiel thérapeutique (`/calculateur-temps-partiel-therapeutique`)** : 0 outil en Page 1 (`travail-industrie.com` = 688 vis/m, 0 BL) + plafonds IJSS 2026 (1,4 SMIC).
+- [x] **Mode Retraite + Guide (`/guides/solde-de-tout-compte-depart-retraite-indemnite-2026`)** : Semrush confirme `prime de départ à la retraite dans le privé simulateur` (4 400 vol/m) + `simulateur indemnité départ retraite gratuit` (2 900 vol/m, CPC $0.75). Ajouter le mode Départ/Mise à la retraite (Art. D1237-1) dans `RuptureSoldeCalculator.tsx`.
 
 ## 6. Vague 5 — Scaling Trafic (Blueprint `travail-industrie.com` : 0 → 130.4K/mois en 7 mois)
 

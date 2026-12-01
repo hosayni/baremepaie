@@ -103,6 +103,12 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://baremepaie.com/calculateur-temps-partiel-therapeutique</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://baremepaie.com/calculateur-heures-supplementaires</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -248,6 +254,36 @@
   </url>
   <url>
     <loc>https://baremepaie.com/guides/simulateur-eurl-sasu-micro-entreprise-comparatif-2026</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://baremepaie.com/guides/rupture-conventionnelle-arret-maladie-calcul-2026</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://baremepaie.com/guides/rupture-conventionnelle-syntec-cadre-etam-2026</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://baremepaie.com/guides/salaire-net-imposable-net-a-payer-mutuelle-csg-2026</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://baremepaie.com/guides/temps-partiel-therapeutique-salaire-ijss-2026</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://baremepaie.com/guides/solde-de-tout-compte-depart-retraite-indemnite-2026</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
