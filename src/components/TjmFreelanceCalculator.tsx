@@ -235,11 +235,11 @@ export function TjmFreelanceCalculator() {
       {/* Top 4-column Summary Strip + Tricolore Bar */}
       <div className="bg-white border border-slate-200/90 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
         <div className="grid grid-cols-2 lg:grid-cols-4 [&>*]:border-slate-200/80 [&>*:nth-child(odd)]:border-r lg:[&>*:not(:last-child)]:border-r [&>*:nth-child(-n+2)]:border-b lg:[&>*]:border-b-0">
-          <div className="p-5">
+          <div className="p-4 sm:p-5">
             <p className="text-xs font-medium text-slate-500">
               {direction === 'net-to-tjm' ? 'TJM recommandé (HT)' : 'Revenu net mensuel (lissé 12m)'}
             </p>
-            <p className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#002395] font-mono tabular-nums">
+            <p className="mt-1.5 text-xl sm:text-3xl font-bold text-[#002395] font-mono tabular-nums">
               {direction === 'net-to-tjm'
                 ? `${formatEuro(effectiveTjm)} / j`
                 : formatEuro(monthlyNetSmoothed12)}
@@ -251,10 +251,10 @@ export function TjmFreelanceCalculator() {
             </p>
           </div>
 
-          <div className="p-5">
+          <div className="p-4 sm:p-5">
             <p className="text-xs font-medium text-slate-500">Chiffre d&apos;affaires annuel</p>
             <p
-              className={`mt-1.5 text-2xl sm:text-3xl font-bold font-mono tabular-nums ${
+              className={`mt-1.5 text-xl sm:text-3xl font-bold font-mono tabular-nums ${
                 exceedsCap ? 'text-[#C9191E]' : 'text-slate-900'
               }`}
             >
@@ -265,9 +265,9 @@ export function TjmFreelanceCalculator() {
             </p>
           </div>
 
-          <div className="p-5">
+          <div className="p-4 sm:p-5">
             <p className="text-xs font-medium text-slate-500">URSSAF + CFP {versementLiberatoire ? '+ VL' : ''}</p>
-            <p className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#C9191E] font-mono tabular-nums">
+            <p className="mt-1.5 text-xl sm:text-3xl font-bold text-[#C9191E] font-mono tabular-nums">
               {formatEuro(roundCents(monthlyUrssaf + monthlyVl))}
             </p>
             <p className="mt-1 text-xs text-slate-500 font-mono tabular-nums">
@@ -275,9 +275,9 @@ export function TjmFreelanceCalculator() {
             </p>
           </div>
 
-          <div className="p-5">
+          <div className="p-4 sm:p-5">
             <p className="text-xs font-medium text-slate-500">Revenu net annuel estimé</p>
-            <p className="mt-1.5 text-2xl sm:text-3xl font-bold text-emerald-700 font-mono tabular-nums">
+            <p className="mt-1.5 text-xl sm:text-3xl font-bold text-emerald-700 font-mono tabular-nums">
               {formatEuro(annualNet)}
             </p>
             <p className="mt-1 text-xs text-slate-500 font-mono tabular-nums">

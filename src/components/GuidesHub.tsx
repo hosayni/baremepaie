@@ -74,11 +74,11 @@ function GuidesIndexView({
   return (
     <section aria-label="Guides pratiques paie et droit du travail 2026" className="space-y-7">
       {/* Interactive Category Filter Bar + Search */}
-      <div className="no-print flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="no-print flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div
           role="tablist"
           aria-label="Filtrer les guides par thématique"
-          className="flex items-center gap-1 p-1 bg-slate-200/65 rounded-lg overflow-x-auto no-scrollbar"
+          className="flex min-w-0 items-center gap-1 p-1 bg-slate-200/65 rounded-lg overflow-x-auto no-scrollbar"
         >
           <button
             type="button"
@@ -114,7 +114,7 @@ function GuidesIndexView({
           })}
         </div>
 
-        <div className="relative w-full md:w-72 shrink-0">
+        <div className="relative w-full lg:w-64 shrink-0">
           <Search
             className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
             aria-hidden="true"
@@ -123,7 +123,7 @@ function GuidesIndexView({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Rechercher un guide (ex. SMIC, ARE, RTT)…"
+            placeholder="Rechercher (SMIC, ARE, RTT)…"
             aria-label="Rechercher un guide pratique"
             className="w-full pl-9 pr-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-200/90 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#002395]"
           />

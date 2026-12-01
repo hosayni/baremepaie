@@ -244,9 +244,9 @@ export function EurlSasuCalculator() {
       {/* Top 4-column Summary Strip */}
       <div className="bg-white border border-slate-200/90 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
         <div className="grid grid-cols-2 lg:grid-cols-4 [&>*]:border-slate-200/80 [&>*:nth-child(odd)]:border-r lg:[&>*:not(:last-child)]:border-r [&>*:nth-child(-n+2)]:border-b lg:[&>*]:border-b-0">
-          <div className="p-5">
+          <div className="p-4 sm:p-5">
             <p className="text-xs font-medium text-slate-500">Statut le plus net (éligible)</p>
-            <p className="mt-1.5 text-xl sm:text-2xl font-bold text-[#002395]">
+            <p className="mt-1.5 text-lg sm:text-2xl font-bold text-[#002395]">
               {calc.bestLabel}
             </p>
             <p className="mt-1 text-xs text-slate-500 font-mono tabular-nums">
@@ -254,10 +254,10 @@ export function EurlSasuCalculator() {
             </p>
           </div>
 
-          <div className="p-5">
+          <div className="p-4 sm:p-5">
             <p className="text-xs font-medium text-slate-500">Micro-entreprise</p>
             <p
-              className={`mt-1.5 text-2xl sm:text-3xl font-bold font-mono tabular-nums ${
+              className={`mt-1.5 text-xl sm:text-3xl font-bold font-mono tabular-nums ${
                 calc.microExceedsCap ? 'text-slate-400 line-through' : 'text-slate-900'
               }`}
             >
@@ -270,9 +270,9 @@ export function EurlSasuCalculator() {
             </p>
           </div>
 
-          <div className="p-5">
+          <div className="p-4 sm:p-5">
             <p className="text-xs font-medium text-slate-500">EURL à l&apos;IS (TNS)</p>
-            <p className="mt-1.5 text-2xl sm:text-3xl font-bold text-emerald-700 font-mono tabular-nums">
+            <p className="mt-1.5 text-xl sm:text-3xl font-bold text-emerald-700 font-mono tabular-nums">
               {formatEuro(calc.eurlNetMonthly)}
             </p>
             <p className="mt-1 text-xs text-slate-500 font-mono tabular-nums">
@@ -280,9 +280,9 @@ export function EurlSasuCalculator() {
             </p>
           </div>
 
-          <div className="p-5">
+          <div className="p-4 sm:p-5">
             <p className="text-xs font-medium text-slate-500">SASU à l&apos;IS (Assimilé)</p>
-            <p className="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-900 font-mono tabular-nums">
+            <p className="mt-1.5 text-xl sm:text-3xl font-bold text-slate-900 font-mono tabular-nums">
               {formatEuro(calc.sasuNetMonthly)}
             </p>
             <p className="mt-1 text-xs text-slate-500 font-mono tabular-nums">

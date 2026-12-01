@@ -243,9 +243,11 @@ export function RuptureSoldeCalculator({
               {formatEuro(departureType === 'cdd' ? primePrecarite : indemniteRupture)}
             </p>
             <p className="mt-1 text-xs text-slate-500 font-mono tabular-nums">
-              {departureType === 'licenciement' && !licenciementEligible
-                ? 'Ancienneté < 8 mois (0 € légal)'
-                : `Réf. ${formatEuro(refSalary)} · ${years}a ${months}m`}
+              {departureType === 'cdd'
+                ? `Sur ${formatEuro(cddTotalGross)} brut total`
+                : departureType === 'licenciement' && !licenciementEligible
+                  ? 'Ancienneté < 8 mois (0 € légal)'
+                  : `Réf. ${formatEuro(refSalary)} · ${years}a ${months}m`}
             </p>
           </div>
 

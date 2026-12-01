@@ -1038,30 +1038,31 @@ export default function App() {
             )}
           </div>
 
-          {/* Compact Mobile/Tablet Switcher: Full 18-tool selector + single-row quick rail */}
-          {!isTrustTab(activeTab) && activeTab !== 'guides' && (
-            <div className="lg:hidden space-y-2.5">
-            <div className="flex items-center gap-2">
-              <label htmlFor="mobile-tool-select" className="sr-only">
-                Choisir un simulateur
-              </label>
-              <select
-                id="mobile-tool-select"
-                value={activeTab}
-                onChange={(e) => navigateToTab(e.target.value as ActiveTab, false)()}
-                className="w-full px-3.5 py-2.5 text-sm font-semibold text-slate-900 bg-white border border-slate-200 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] focus:outline-none focus:ring-2 focus:ring-[#002395]"
-              >
-                {MOBILE_TOOL_GROUPS.map((group) => (
-                  <optgroup key={group.heading} label={group.heading}>
-                    {group.keys.map((key) => (
-                      <option key={key} value={key}>
-                        {ROUTE_SEO[key].navLabel}
-                      </option>
-                    ))}
-                  </optgroup>
-                ))}
-              </select>
-            </div>
+          {/* Compact Mobile/Tablet Switcher: Selector on tool routes + persistent quick rail */}
+          <div className="lg:hidden space-y-2.5">
+            {!isTrustTab(activeTab) && activeTab !== 'guides' && (
+              <div className="flex items-center gap-2">
+                <label htmlFor="mobile-tool-select" className="sr-only">
+                  Choisir un simulateur
+                </label>
+                <select
+                  id="mobile-tool-select"
+                  value={activeTab}
+                  onChange={(e) => navigateToTab(e.target.value as ActiveTab, false)()}
+                  className="w-full px-3.5 py-2.5 text-sm font-semibold text-slate-900 bg-white border border-slate-200 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] focus:outline-none focus:ring-2 focus:ring-[#002395]"
+                >
+                  {MOBILE_TOOL_GROUPS.map((group) => (
+                    <optgroup key={group.heading} label={group.heading}>
+                      {group.keys.map((key) => (
+                        <option key={key} value={key}>
+                          {ROUTE_SEO[key].navLabel}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+              </div>
+            )}
 
             <div
               role="tablist"
@@ -1086,7 +1087,6 @@ export default function App() {
               ))}
             </div>
           </div>
-          )}
         </div>
 
         {/* Active View: Trust/Legal Page, Guides Editorial Hub, or Calculator + Editorial Guide */}

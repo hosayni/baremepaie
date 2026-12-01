@@ -123,7 +123,10 @@ export function TrustPages({ activePage, onNavigateTab }: TrustPagesProps) {
           <span>Retour aux calculateurs</span>
         </a>
 
-        <nav aria-label="Pages d'information" className="inline-flex items-center gap-1 p-1 bg-slate-200/60 rounded-lg">
+        <nav
+          aria-label="Pages d'information"
+          className="flex max-w-full items-center gap-1 p-1 bg-slate-200/60 rounded-lg overflow-x-auto no-scrollbar"
+        >
           {TRUST_NAV.map((item) => {
             const isActive = activePage === item.key;
             return (
@@ -132,7 +135,7 @@ export function TrustPages({ activePage, onNavigateTab }: TrustPagesProps) {
                 href={ROUTE_SEO[item.key].path}
                 onClick={onNavigateTab(item.key, true)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`px-3 py-1.5 text-xs rounded-md transition-all whitespace-nowrap ${
+                className={`px-3 py-1.5 text-xs rounded-md transition-all whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'bg-white text-[#002395] font-semibold shadow-xs'
                     : 'font-medium text-slate-600 hover:text-[#002395]'

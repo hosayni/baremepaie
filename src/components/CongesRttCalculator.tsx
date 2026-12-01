@@ -169,10 +169,12 @@ export function CongesRttCalculator({
     };
   }, [rttYear, alsaceMoselle, forfaitDays, weeklyHours]);
 
+  const unitDisplay = unit === 'ouvrables' ? 'ouvrables' : 'ouvrés';
+
   const handleCopySummary = async () => {
     const lines = [
       `Simulation Congés Payés & RTT (France ${rttYear})`,
-      `Acquis : ${acquiredDays} jours ${unit} (${formatFrenchNumber(monthsWorked, 1)} mois travaillés)`,
+      `Acquis : ${acquiredDays} jours ${unitDisplay} (${formatFrenchNumber(monthsWorked, 1)} mois travaillés)`,
       `Indemnité pour ${daysTaken} jours pris :`,
       `- Règle du 1/10e : ${formatEuro(indTenth)}`,
       `- Maintien de salaire : ${formatEuro(indMaintien)}`,
@@ -196,7 +198,7 @@ export function CongesRttCalculator({
       <div className="bg-white border border-slate-200/90 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
         <div className="grid grid-cols-2 lg:grid-cols-4 [&>*]:border-slate-200/80 [&>*:nth-child(odd)]:border-r lg:[&>*:not(:last-child)]:border-r [&>*:nth-child(-n+2)]:border-b lg:[&>*]:border-b-0">
           <div className="p-5">
-            <p className="text-xs font-medium text-slate-500">Congés acquis ({unit})</p>
+            <p className="text-xs font-medium text-slate-500">Congés acquis ({unitDisplay})</p>
             <p className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#002395] font-mono tabular-nums">
               {acquiredDays} j
             </p>
@@ -325,7 +327,7 @@ export function CongesRttCalculator({
 
               <div>
                 <label htmlFor="cp-taken" className="block text-xs font-medium text-slate-600 mb-1.5">
-                  Jours de congés pris / soldés ({unit})
+                  Jours de congés pris / soldés ({unitDisplay})
                 </label>
                 <input
                   id="cp-taken"
@@ -478,7 +480,7 @@ export function CongesRttCalculator({
                   {formatEuro(indMaintien)}
                 </p>
                 <p className="mt-0.5 text-slate-500">
-                  Base moyenne {formatFrenchNumber(monthWorkingDivisor, unit === 'ouvrables' ? 0 : 2)} j {unit}/mois
+                  Base moyenne {formatFrenchNumber(monthWorkingDivisor, unit === 'ouvrables' ? 0 : 2)} j {unitDisplay}/mois
                 </p>
               </div>
             </div>
