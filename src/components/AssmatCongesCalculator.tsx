@@ -778,9 +778,9 @@ export function AssmatCongesCalculator() {
 
           {/* Pajemploi Declaration Action Box */}
           <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-3">
-            <h3 className="text-sm font-bold text-slate-900 font-display">
-              Comment remplir votre déclaration Pajemploi ?
-            </h3>
+            <h2 className="text-base font-bold text-slate-900 font-display">
+              Simulation Pajemploi 2026 : comment remplir votre déclaration ?
+            </h2>
 
             {contractType === 'incomplete' ? (
               <div className="space-y-2.5 text-sm text-slate-600">
@@ -820,9 +820,9 @@ export function AssmatCongesCalculator() {
                   <span>Case « Nombre de jours de congés payés »</span>
                   <strong className="font-mono tabular-nums text-slate-900 shrink-0">0 jour</strong>
                 </div>
-                <div className="flex items-center justify-between py-2 border-b border-slate-100 gap-4">
+                <div className="flex flex-wrap items-center justify-between py-2 border-b border-slate-100 gap-x-4 gap-y-1">
                   <span>Régularisation si la règle du 10 % dépasse le maintien</span>
-                  <strong className="font-mono tabular-nums text-[#002395] shrink-0">
+                  <strong className="font-mono tabular-nums text-[#002395]">
                     {results.winner === 'dixieme'
                       ? `+${formatEuro(results.diffNet)} net`
                       : '0,00 € (maintien déjà ≥ 10 %)'}

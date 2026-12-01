@@ -38,7 +38,13 @@
   </url>
   <url>
     <loc>https://baremepaie.com/calculateur-conges-payes-assistante-maternelle</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://baremepaie.com/calculateur-conge-maternite</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
   </url>
@@ -87,6 +93,12 @@
   <url>
     <loc>https://baremepaie.com/calculateur-tjm-freelance</loc>
     <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://baremepaie.com/calculateur-eurl-sasu</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
   </url>
@@ -213,6 +225,30 @@
   <url>
     <loc>https://baremepaie.com/guides/calcul-prime-anciennete-metallurgie-conventions-2026</loc>
     <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://baremepaie.com/guides/prime-panier-nuit-deplacement-interim-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://baremepaie.com/guides/fiche-de-paie-interim-heures-sup-cet-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://baremepaie.com/guides/calcul-conge-maternite-dates-ijss-2026</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://baremepaie.com/guides/simulateur-eurl-sasu-micro-entreprise-comparatif-2026</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>

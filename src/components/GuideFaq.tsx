@@ -103,6 +103,16 @@ const REFERENCE_ROWS = [
     source: 'URSSAF / Loi de finances 2026',
   },
   {
+    criterion: 'EURL / SASU (IS 2026 & PFU)',
+    value: 'IS 15% (≤ 42 500 €) / 25% · TNS ~45% vs SASU ~80% · PFU 30%',
+    source: 'CGI Art. 219 & URSSAF 2026',
+  },
+  {
+    criterion: 'Congé maternité & IJSS 2026',
+    value: '16–46 sem. · PMSS 4 005 € · max 104,02 € brut / 97,05 € net/j',
+    source: 'Code du travail L1225-17 & CPAM',
+  },
+  {
     criterion: 'Jours fériés chômés France',
     value: '11 jours nationaux · 13 en Alsace-Moselle',
     source: 'Code du travail Art. L3133-1',

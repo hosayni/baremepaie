@@ -4,7 +4,7 @@
 
 - Site web : https://baremepaie.com/
 - Zone géographique / Législation : France (Code du travail, fr-FR)
-- Mise à jour des barèmes : Novembre 2026
+- Mise à jour des barèmes : Décembre 2026
 
 ## Outils disponibles
 
@@ -13,7 +13,8 @@
 - [Convertisseur salaire Brut ↔ Net France 2026](https://baremepaie.com/calculateur-brut-net): Conversion instantanée horaire, mensuelle et annuelle (12, 13 ou 14 mois) selon le statut (non-cadre, cadre, fonction publique), avec prélèvement à la source (PAS).
 - [Calculateur de prime d'ancienneté 2026 (Métallurgie IDCC 3248 & CCN)](https://baremepaie.com/calculateur-prime-anciennete): Nouvelle convention Métallurgie (classes A1 à E10 Annexe 7, valeur du point territorial, majoration heures sup Art. 142.3) + Pharmacie d'officine, Chimie et taux libre.
 - [Calculateur d'indemnité de congés payés (1/10e vs maintien)](https://baremepaie.com/calculateur-conges-payes): Acquisition des congés payés (2,5 jours ouvrables/mois) et comparaison automatique 1/10e vs maintien de salaire (Art. L3141-24).
-- [Calculateur congés payés Assistante Maternelle & Pajemploi 2026](https://baremepaie.com/calculateur-conges-payes-assistante-maternelle): Acquisition en année incomplète (2,5 j / 4 sem., arrondi supérieur + 2 j / enfant < 15 ans), comparaison 10 % vs maintien en brut/net (× 0,7812) et aide au remplissage Pajemploi.
+- [Simulation Pajemploi & Congés payés Assistante Maternelle 2026](https://baremepaie.com/calculateur-conges-payes-assistante-maternelle): Acquisition en année incomplète (2,5 j / 4 sem., arrondi supérieur + 2 j / enfant < 15 ans), comparaison 10 % vs maintien en brut/net (× 0,7812) et simulation déclaration Pajemploi.
+- [Simulateur Congé Maternité & IJSS CPAM 2026](https://baremepaie.com/calculateur-conge-maternite): Calcul des dates exactes de congé prénatal, postnatal, pathologique (+14 j) et report (max 3 sem.), plus estimation de l'IJSS CPAM 2026 (PMSS 4 005 €, max 97,05 € net/j).
 - [Calculateur RTT 2026–2027 (Forfait jours & 39h)](https://baremepaie.com/calculateur-rtt): Décompte exact des jours de RTT 2026 et 2027 avec jours fériés français et option Alsace-Moselle (9 jours RTT en 2026 pour un forfait 218 jours).
 - [Calculateur solde de tout compte CDI](https://baremepaie.com/calculateur-solde-de-tout-compte): Calcul complet du solde de tout compte (prorata du dernier mois, ICCP congés non pris, indemnité de départ).
 - [Calculateur solde de tout compte CDD & prime de précarité](https://baremepaie.com/calculateur-solde-de-tout-compte-cdd): Calcul de fin de CDD et intérim incluant la prime de précarité (10% ou 6%), l'ICCP et le dernier salaire proratisé.
@@ -25,6 +26,7 @@
 - [Simulateur chômage ARE France Travail 2026](https://baremepaie.com/calculateur-chomage-are): Estimation du SJR, de l'ARE brute et nette sur base mensuelle fixe de 30 jours, de la durée maximale (18 / 22,5 / 27 mois) et des différés (7 j + ICCP + supra-légal).
 - [Calculateur salaire Intérim (IFM 10% + ICP 10%)](https://baremepaie.com/calculateur-salaire-interim): Calcul exact en cascade (IFM 10% puis ICP 10% sur brut + IFM = +21% exact), heures sup +25%/+50% et estimation nette.
 - [Simulateur TJM Freelance & Micro-entrepreneur URSSAF 2026](https://baremepaie.com/calculateur-tjm-freelance): Conversion bidirectionnelle TJM ↔ Net mensuel lissé avec barèmes URSSAF 2026 (BNC 25,6%, BIC services 21,2%, vente 12,3%), plafonds CA 2026 (83 600 € / 203 100 €), ACRE (-25% / -50%) et versement libératoire.
+- [Simulateur Rémunération EURL / SASU vs Micro-entreprise 2026](https://baremepaie.com/calculateur-eurl-sasu): Comparatif net annuel/mensuel 2026 entre Micro-entreprise (25,6 % BNC / 21,2 % BIC), EURL à l'IS (TNS ~45 % + règle 10 % capital) et SASU à l'IS (assimilé salarié ~80 % + dividendes PFU 30 %), avec IS 15 % (≤ 42 500 €) puis 25 %.
 - [Calculateur de jours ouvrés et fériés France](https://baremepaie.com/calculateur-jours-ouvres): Décompte des jours ouvrés (lun-ven), ouvrables (lun-sam) et calendaires avec les 11 jours fériés légaux français (13 en Alsace-Moselle).
 - [Convertisseur heures en centièmes](https://baremepaie.com/convertisseur-heures-centiemes): Conversion bidirectionnelle base 60 (HH:MM) ↔ base 100 (centièmes de paie) avec barème de référence.
 - [Calculatrice de durées et additions d'heures](https://baremepaie.com/calculateur-duree): Calcul d'écart entre deux heures (passage minuit inclus) et cumul addition/soustraction de plusieurs plages horaires.
@@ -42,6 +44,8 @@
 - **Allocation chômage ARE 2026** (Unédic / France Travail) : `max(40,4 % × SJR + 13,18 €, 57 % × SJR)`, plancher **32,13 €/j**, plafond `min(75 % × SJR, 294,21 €/j)`. Retraite complémentaire 3 % SJR (si net ≥ 32,13 €), CSG/CRDS 6,7 % × 98,25 % au-dessus de 61 €/j. Versement mensualisé fixe sur **30 jours**. Durées max : 18 mois / 548 j (< 55 ans), 22,5 mois / 685 j (55–56 ans), 27 mois / 822 j (≥ 57 ans). Différés : 7 j fixes + `min(30, floor(ICCP / SJR))` + `min(150 ou 75 éco, floor(supraLégal / 109,6))`.
 - **Salaire Intérim en cascade** (Articles L1251-32 & L1251-19) : `IFM = 10 % × brut de base`, puis `ICP = 10 % × (brut de base + IFM)` (= 11 % du brut de base), soit exactement **+21 %** d'indemnités de fin de mission.
 - **Micro-entreprise URSSAF 2026** : Services BNC **25,6 %** (+ 0,2 % CFP, + 2,2 % VL, plafond **83 600 €**), Services BIC **21,2 %** (+ 0,1 % CFP, + 1,7 % VL, plafond **83 600 €**), Vente BIC **12,3 %** (+ 0,1 % CFP, + 1,0 % VL, plafond **203 100 €**). ACRE 2026 : -25 % d'exonération pour les créations à compter du 1er juillet 2026 (-50 % avant cette date).
+- **EURL / SASU & IS 2026** : Impôt sur les sociétés **15 %** jusqu'à 42 500 € de bénéfice puis **25 %**. Cotisations dirigeant TNS EURL ≈ **45 %** du net (~31 % du superbrut) ; assimilé salarié SASU ≈ **80 %** du net (~44,4 % du superbrut). Dividendes SASU soumis au PFU **30 %** ; dividendes EURL > 10 % du capital soumis aux cotisations TNS.
+- **Congé maternité & IJSS CPAM 2026** (Article L1225-17) : **16 semaines** (1er/2e enfant), **26 semaines** (3e+), **34 semaines** (jumeaux), **46 semaines** (triplés). IJSS CPAM sans carence sur les 3 derniers bruts plafonnés au PMSS 2026 (**4 005 €/mois**) : `(somme ÷ 91,25) × 0,79 × 0,933`, max **104,02 € brut/j** (**97,05 € net/j**).
 - **Conversion en centièmes** : `centièmes = arrondi((minutes / 60) × 100) / 100` (ex. 7h45 = 7,75 h ; 7h30 = 7,50 h).
 - **Taux moyens brut → net (avant impôt)** : Non-cadre privé ≈ 78 % (charges ~22 %), Cadre privé ≈ 75 % (charges ~25 %), Fonction publique ≈ 85 % (charges ~15 %).
 - **Jours fériés légaux en France** (Article L3133-1) : 11 jours fériés nationaux, plus 2 jours supplémentaires en Alsace-Moselle (Vendredi Saint et 26 décembre).
@@ -64,6 +68,10 @@
 - [Calcul du 13ème mois 2026 (prorata temporis, brut/net & arrêt maladie)](https://baremepaie.com/guides/calcul-13eme-mois-prorata-brut-net-2026): Conversion brut/net, calcul au prorata d'embauche ou départ, impact maladie et piège PAS de décembre.
 - [Congés payés assistante maternelle 2026 (année incomplète & Pajemploi)](https://baremepaie.com/guides/calcul-conges-payes-assistante-maternelle-pajemploi-2026): Règles CCN IDCC 3239, brut vs net (× 0,7812), 10 % vs maintien, 3 modes de paiement, case Pajemploi, jour férié et fin de contrat.
 - [Prime d'ancienneté 2026 (Nouvelle CCN Métallurgie A1–E10 & Conventions)](https://baremepaie.com/guides/calcul-prime-anciennete-metallurgie-conventions-2026): Formule officielle Art. 142 & Annexe 7 (1,45 % à 3,80 %), heures supplémentaires, cas des cadres F11–I18 et barèmes Pharmacie / Chimie.
+- [Primes en intérim 2026 (panier, nuit, déplacement) : brut, net et exonération URSSAF](https://baremepaie.com/guides/prime-panier-nuit-deplacement-interim-2026): Plafonds URSSAF 2026 panier repas (7,50 €, 10,40 €, 21,40 €), petit déplacement, majoration de nuit et impact sur IFM/ICP.
+- [Fiche de paie intérim 2026 (Adecco, Manpower, Randstad) : heures sup, CET et net](https://baremepaie.com/guides/fiche-de-paie-interim-heures-sup-cet-2026): Décompte des heures sup à la semaine, fonctionnement du Compte Épargne Temps (CET) et checklist de vérification en 5 points.
+- [Congé maternité 2026 : calcul des dates et indemnités IJSS CPAM](https://baremepaie.com/guides/calcul-conge-maternite-dates-ijss-2026): Durées légales (16 à 46 sem.), report prénatal/postnatal (max 3 sem.), congé pathologique (+14 j) et calcul IJSS 2026 (PMSS 4 005 €).
+- [EURL, SASU ou Micro-entreprise 2026 : comparatif revenu net et dividendes](https://baremepaie.com/guides/simulateur-eurl-sasu-micro-entreprise-comparatif-2026): Seuils micro 83 600 €, TNS EURL vs assimilé salarié SASU, IS 15 % / 25 % et fiscalité des dividendes (PFU 30 % vs 10 % capital).
 
 ## Méthodologie, Mentions légales & Confidentialité
 

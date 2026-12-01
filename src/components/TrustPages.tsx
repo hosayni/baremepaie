@@ -55,9 +55,14 @@ const OFFICIAL_SOURCES = [
     benchmark: 'IFM 10% puis ICP 10% sur (Brut + IFM) = +21% exact en cascade',
   },
   {
-    domain: 'Micro-entreprise & Freelance',
-    reference: 'URSSAF — Taux et plafonds micro-entrepreneur 2026',
-    benchmark: 'BNC 25,6% · BIC services 21,2% · Vente 12,3% · Plafonds 83 600 € / 203 100 €',
+    domain: 'Micro-entreprise & Sociétés (EURL / SASU)',
+    reference: 'URSSAF & Code général des impôts — Barèmes 2026 (IS & PFU)',
+    benchmark: 'BNC 25,6% · BIC serv. 21,2% · Plafonds 83 600 € / 203 100 € · IS 15% (≤ 42 500 €) / 25%',
+  },
+  {
+    domain: 'Congé maternité & IJSS CPAM',
+    reference: 'Code du travail Art. L1225-17 & Ameli / BOSS (PMSS 2026)',
+    benchmark: '16 à 46 sem. · PMSS 4 005 €/mois · IJSS max 104,02 € brut/j (97,05 € net/j)',
   },
 ];
 
@@ -75,6 +80,8 @@ const LOCAL_STORAGE_KEYS = [
   'chronopaie_jours_ouvres_v1',
   'baremepaie_conges_assmat_v1',
   'baremepaie_prime_anciennete_v1',
+  'baremepaie_conge_maternite_v1',
+  'baremepaie_eurl_sasu_v1',
 ];
 
 const FEATURED_TOOLS: ActiveTab[] = [

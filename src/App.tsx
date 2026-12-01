@@ -40,6 +40,11 @@ const ChomageAreCalculator = lazy(() =>
     default: module.ChomageAreCalculator,
   })),
 );
+const CongeMaterniteCalculator = lazy(() =>
+  import('./components/CongeMaterniteCalculator').then((module) => ({
+    default: module.CongeMaterniteCalculator,
+  })),
+);
 const CongesRttCalculator = lazy(() =>
   import('./components/CongesRttCalculator').then((module) => ({
     default: module.CongesRttCalculator,
@@ -48,6 +53,11 @@ const CongesRttCalculator = lazy(() =>
 const DurationCalculator = lazy(() =>
   import('./components/DurationCalculator').then((module) => ({
     default: module.DurationCalculator,
+  })),
+);
+const EurlSasuCalculator = lazy(() =>
+  import('./components/EurlSasuCalculator').then((module) => ({
+    default: module.EurlSasuCalculator,
   })),
 );
 const InterimSalaryCalculator = lazy(() =>
@@ -204,6 +214,11 @@ const MORE_DESKTOP_GROUPS: Array<{
         desc: 'URSSAF 2026 (25,6% BNC / ACRE)',
       },
       {
+        key: 'eurl-sasu',
+        label: 'EURL / SASU vs Micro',
+        desc: 'TNS vs assimilé salarié & IS 2026',
+      },
+      {
         key: 'prime-anciennete',
         label: 'Prime d’ancienneté',
         desc: 'Métallurgie A1–E10 & conventions',
@@ -212,6 +227,11 @@ const MORE_DESKTOP_GROUPS: Array<{
         key: 'conges-assmat',
         label: 'Congés payés Assmat',
         desc: 'Année incomplète, 10% & Pajemploi',
+      },
+      {
+        key: 'conge-maternite',
+        label: 'Congé maternité & IJSS',
+        desc: 'Dates exactes (16–46 sem.) & CPAM',
       },
       {
         key: 'rtt',
@@ -256,11 +276,18 @@ const MOBILE_TOOL_GROUPS: Array<{
   },
   {
     heading: 'Salaires, Intérim & Freelance',
-    keys: ['brut-net', 'prime-anciennete', 'salaire-interim', 'tjm-freelance'],
+    keys: ['brut-net', 'prime-anciennete', 'salaire-interim', 'tjm-freelance', 'eurl-sasu'],
   },
   {
     heading: 'Congés, RTT & Préavis',
-    keys: ['conges-rtt', 'conges-assmat', 'rtt', 'preavis-demission', 'preavis-licenciement'],
+    keys: [
+      'conges-rtt',
+      'conges-assmat',
+      'conge-maternite',
+      'rtt',
+      'preavis-demission',
+      'preavis-licenciement',
+    ],
   },
   {
     heading: 'Fin de contrat & Chômage',
@@ -294,7 +321,7 @@ const TOOL_SEARCH_GROUPS: Array<{ heading: string; keys: ActiveTab[] }> = [
   },
   {
     heading: 'Salaires & Indépendants',
-    keys: ['brut-net', 'prime-anciennete', 'salaire-interim', 'tjm-freelance'],
+    keys: ['brut-net', 'prime-anciennete', 'salaire-interim', 'tjm-freelance', 'eurl-sasu'],
   },
   {
     heading: 'Fin de contrat & Chômage',
@@ -311,7 +338,7 @@ const TOOL_SEARCH_GROUPS: Array<{ heading: string; keys: ActiveTab[] }> = [
   },
   {
     heading: 'Aides CAF & Famille',
-    keys: ['conges-rtt', 'conges-assmat', 'rtt'],
+    keys: ['conges-rtt', 'conges-assmat', 'conge-maternite', 'rtt'],
   },
 ];
 
@@ -319,10 +346,12 @@ const TOOL_SEARCH_TERMS: Partial<Record<ActiveTab, string>> = {
   week: 'feuille de temps pointage horaires',
   'heures-sup': 'majorations heures supplémentaires',
   'brut-net': 'salaire net impôt prélèvement à la source',
-  'conges-assmat': 'nounou pajemploi assistante maternelle',
+  'conges-assmat': 'nounou pajemploi assistante maternelle simulation',
+  'conge-maternite': 'grossesse dpa accouchement ijss cpam prenatal postnatal pathologique',
   'chomage-are': 'allocation chômage france travail',
   'salaire-interim': 'intérimaire ifm icp panier',
   'tjm-freelance': 'micro entrepreneur urssaf revenu indépendant',
+  'eurl-sasu': 'eurl sasu micro entreprise societe tns assimile salarie dividendes is pfu',
   centiemes: 'base 60 base 100 minutes heures',
 };
 
@@ -338,8 +367,10 @@ const FOOTER_GROUPS: Array<{ heading: string; keys: ActiveTab[] }> = [
       'prime-anciennete',
       'salaire-interim',
       'tjm-freelance',
+      'eurl-sasu',
       'conges-rtt',
       'conges-assmat',
+      'conge-maternite',
       'rtt',
     ],
   },
@@ -747,6 +778,8 @@ export default function App() {
     activeTab === 'salaire-interim' ||
     activeTab === 'brut-net' ||
     activeTab === 'tjm-freelance' ||
+    activeTab === 'eurl-sasu' ||
+    activeTab === 'conge-maternite' ||
     isRuptureRoute;
 
   return (
@@ -1092,6 +1125,8 @@ export default function App() {
 
               {activeTab === 'conges-assmat' && <AssmatCongesCalculator />}
 
+              {activeTab === 'conge-maternite' && <CongeMaterniteCalculator />}
+
               {isRuptureRoute && (
                 <RuptureSoldeCalculator initialDepartureType={getDepartureTypeForTab(activeTab)} />
               )}
@@ -1107,6 +1142,8 @@ export default function App() {
               {activeTab === 'salaire-interim' && <InterimSalaryCalculator />}
 
               {activeTab === 'tjm-freelance' && <TjmFreelanceCalculator />}
+
+              {activeTab === 'eurl-sasu' && <EurlSasuCalculator />}
 
               {activeTab === 'centiemes' && <CentiemesConverter />}
 

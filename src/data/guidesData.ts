@@ -1249,7 +1249,7 @@ export const GUIDES_ARTICLES: GuideArticle[] = [
   {
     slug: 'calcul-conges-payes-assistante-maternelle-pajemploi-2026',
     title: 'Congés payés assistante maternelle 2026 : année incomplète, 10 % vs maintien et déclaration Pajemploi',
-    metaTitle: 'Calcul congés payés assistante maternelle 2026 (année incomplète & Pajemploi) | BarèmePaie',
+    metaTitle: 'Simulation Pajemploi & congés payés assistante maternelle 2026 (année incomplète) | BarèmePaie',
     metaDescription:
       'Guide complet 2026 (CCN IDCC 3239) pour calculer les congés payés d’une assistante maternelle en année incomplète ou complète : brut ou net, 10 % vs maintien, déclaration Pajemploi et fin de contrat.',
     excerpt:
@@ -1257,8 +1257,8 @@ export const GUIDES_ARTICLES: GuideArticle[] = [
     category: 'Congés, RTT & Temps',
     readingTimeMin: 8,
     publishedAt: '2026-11-27',
-    updatedAt: '2026-11-27',
-    updatedLabel: 'Novembre 2026',
+    updatedAt: '2026-12-01',
+    updatedLabel: 'Décembre 2026',
     keyBenchmark: 'Année incomplète : 2,5 j / 4 sem. (arrondi sup.) · Coeff. net Pajemploi 0,7812',
     primaryKeyword: 'calcul congés payés assistante maternelle',
     primaryTool: {
@@ -1311,7 +1311,7 @@ export const GUIDES_ARTICLES: GuideArticle[] = [
       {
         id: 'modes-paiement-declaration-pajemploi',
         number: '03.',
-        heading: 'Les 3 modes de paiement légaux et comment remplir Pajemploi en juin',
+        heading: 'Simulation Pajemploi 2026 : les 3 modes de paiement légaux et cases à remplir',
         paragraphs: [
           'En année incomplète, la convention collective IDCC 3239 n’autorise plus que 3 modes de versement (à choisir au contrat) : en une seule fois avec le salaire de juin, lors de la prise principale des congés (souvent juillet ou août), ou au fur et à mesure de la prise des congés. Le paiement mensuel par 1/12e dès la signature du contrat a été supprimé pour les nouveaux contrats (et le versement anticipé de 10 % chaque mois dès le 1er mois est illégal).',
           'Pour remplir votre déclaration Pajemploi au mois du paiement : conservez les heures normales mensualisées habituelles (ne convertissez jamais l’indemnité de CP en heures !), saisissez le nombre exact de jours ouvrables payés dans la case « Nombre de jours de congés payés », et ajoutez le montant net de l’indemnité CP dans la case « Salaire net total ».',
@@ -1655,6 +1655,204 @@ export const GUIDES_ARTICLES: GuideArticle[] = [
         question: 'L’IFM est-elle calculée sur les heures supplémentaires ?',
         answer:
           'Oui. L’IFM de 10 % s’applique sur la totalité de la rémunération brute totale perçue pendant la mission, ce qui inclut les heures normales, les heures supplémentaires majorées (+25 % / +50 %) et les primes soumises.',
+      },
+    ],
+  },
+  {
+    slug: 'calcul-conge-maternite-dates-ijss-2026',
+    title: 'Congé maternité 2026 : calcul des dates (prénatal, postnatal, report) et indemnités IJSS CPAM',
+    metaTitle: 'Calcul congé maternité 2026 : dates exactes et IJSS CPAM (PMSS 4 005 €) | BarèmePaie',
+    metaDescription:
+      'Comment calculer vos dates de congé maternité et vos indemnités journalières IJSS en 2026 : durées légales (16 à 46 semaines), report de 3 semaines, congé pathologique +14 j et plafond PMSS 4 005 €.',
+    excerpt:
+      'Barème complet 2026 du congé maternité en France : durées prénatale et postnatale selon le rang de l’enfant, report médical jusqu’à 3 semaines, congé pathologique (+14 j) et calcul exact de l’IJSS CPAM.',
+    category: 'Congés, RTT & Temps',
+    readingTimeMin: 6,
+    publishedAt: '2026-12-01',
+    updatedAt: '2026-12-01',
+    updatedLabel: 'Décembre 2026',
+    keyBenchmark: '16 à 46 semaines · PMSS 2026 : 4 005 € · IJSS max : 104,02 € brut / 97,05 € net/j',
+    primaryKeyword: 'calcul congés maternité',
+    primaryTool: {
+      tab: 'conge-maternite',
+      label: 'Calculer mes dates de congé maternité et IJSS',
+      description: 'Obtenez votre date exacte de départ, votre date de reprise et votre indemnité journalière CPAM 2026 en quelques secondes.',
+    },
+    relatedToolTabs: ['conge-maternite', 'conges-rtt', 'brut-net'],
+    takeaway:
+      'En 2026, le congé maternité dure 16 semaines pour un 1er ou 2e enfant (6 pré + 10 post), 26 semaines à partir du 3e enfant, 34 semaines pour des jumeaux et 46 semaines pour des triplés. Avec accord médical, jusqu’à 3 semaines du congé prénatal peuvent être reportées après l’accouchement (sauf arrêt pathologique). Les IJSS CPAM sont versées sans délai de carence sur la base des 3 derniers salaires bruts plafonnés au PMSS 2026 (4 005 €), soit au maximum 97,05 € net par jour.',
+    sections: [
+      {
+        id: 'durees-legales-conge-maternite',
+        number: '01.',
+        heading: 'Durées légales du congé maternité selon la situation familiale (Art. L1225-17)',
+        paragraphs: [
+          'La durée du congé maternité dépend du nombre d’enfants que vous attendez et du nombre d’enfants déjà à votre charge (ou nés viables) avant cette naissance.',
+          'Les durées sont exprimées en semaines calendaires (7 jours) : les jours fériés et week-ends tombant pendant le congé maternité ne prolongent donc pas sa durée.',
+        ],
+        table: {
+          caption: 'Barème légal des durées de congé maternité en France (2026)',
+          headers: ['Situation familiale', 'Congé prénatal', 'Congé postnatal', 'Durée totale'],
+          rows: [
+            ['1er ou 2e enfant (0 ou 1 enfant à charge)', '6 semaines', '10 semaines', '16 semaines (112 j)'],
+            ['3e enfant ou plus (≥ 2 enfants à charge)', '8 semaines', '18 semaines', '26 semaines (182 j)'],
+            ['Grossesse gémellaire (jumeaux)', '12 semaines', '22 semaines', '34 semaines (238 j)'],
+            ['Triplés ou plus', '24 semaines', '22 semaines', '46 semaines (322 j)'],
+          ],
+        },
+        legalNote:
+          'En cas d’accouchement avant la date prévue (DPA), le congé prénatal non pris est automatiquement reporté sur la période postnatale afin de conserver la durée totale légale.',
+      },
+      {
+        id: 'report-et-conge-pathologique',
+        number: '02.',
+        heading: 'Report prénatal/postnatal (max 3 semaines) et congé pathologique (+14 jours)',
+        paragraphs: [
+          'Si votre état de santé le permet et avec avis favorable de votre médecin ou sage-femme, vous pouvez demander à l’Assurance Maladie le report d’une partie de votre congé prénatal sur votre congé postnatal, dans la limite de 3 semaines (4 semaines pour les jumeaux). Votre congé prénatal démarre alors plus tard et vous prolongez d’autant le temps passé avec votre bébé après la naissance.',
+          'Attention : si un arrêt maladie (ou un congé pathologique) est prescrit pendant la période initialement reportée, le report est immédiatement annulé par la CPAM et le congé prénatal débute au jour de l’arrêt. Par ailleurs, en cas de grossesse pathologique, votre médecin peut prescrire un congé pathologique prénatal de 14 jours maximum, indemnisé au même taux que le congé maternité.',
+        ],
+      },
+      {
+        id: 'calcul-ijss-cpam-2026',
+        number: '03.',
+        heading: 'Formule 2026 des IJSS CPAM, plafond PMSS 4 005 € et maintien employeur',
+        paragraphs: [
+          'Pendant le congé maternité (et le congé pathologique prénatal), la CPAM verse des indemnités journalières de Sécurité sociale (IJSS) tous les 14 jours, sans aucun délai de carence. L’indemnité est calculée à partir des 3 derniers salaires bruts mensuels perçus avant l’arrêt, chacun plafonné au Plafond Mensuel de la Sécurité Sociale (PMSS 2026 = 4 005 €).',
+          'Si votre salaire brut dépasse 4 005 €/mois, l’IJSS CPAM reste plafonnée à 104,02 € brut/jour (97,05 € net/jour). Toutefois, de nombreuses conventions collectives (Syntec, Métallurgie, Banque, Assurance…) imposent à l’employeur un maintien de salaire à 100 % du net (avec subrogation) complétant les IJSS.',
+        ],
+        bullets: [
+          'Étape 1 — Salaire journalier de base (SJB) : somme des 3 derniers bruts plafonnés à 4 005 € ÷ 91,25.',
+          'Étape 2 — Abattement forfaitaire CPAM : SJB × (1 − 21 %) = SJB × 0,79.',
+          'Étape 3 — Déduction CSG/CRDS (6,7 %) : IJSS brute × 0,933 = IJSS nette versée (avant prélèvement à la source).',
+        ],
+        example: {
+          title: 'Exemple chiffré 2026 : salaire brut mensuel de 2 800 € (1er enfant, 16 semaines)',
+          lines: [
+            'Total 3 derniers salaires bruts : 2 800 € × 3 = 8 400 € (inférieur au PMSS)',
+            'Salaire journalier de base (SJB) : 8 400 € ÷ 91,25 = 92,05 €/jour',
+            'IJSS brute après abattement 21 % : 92,05 € × 0,79 = 72,72 €/jour',
+            'IJSS nette après CSG/CRDS (6,7 %) : 72,72 € × 0,933 = 67,85 €/jour',
+          ],
+          result: 'Équivalent mensuel (30 j) : ≈ 2 035,50 € net · Cumul sur 112 jours : ≈ 7 599,20 € net (avant PAS)',
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: 'Quel est le montant maximum de l’IJSS maternité en 2026 ?',
+        answer:
+          'Avec un PMSS 2026 fixé à 4 005 € par mois, le salaire journalier de base maximal est de 131,67 € ((4 005 × 3) ÷ 91,25). Après l’abattement de 21 %, l’IJSS brute maximale s’établit à 104,02 €/jour, soit 97,05 € net/jour avant impôt (environ 2 911,50 € net pour 30 jours).',
+      },
+      {
+        question: 'Les indemnités journalières de congé maternité sont-elles imposables ?',
+        answer:
+          'Oui. Contrairement aux indemnités pour accident du travail (exonérées à 50 %), les IJSS de congé maternité sont soumises à l’impôt sur le revenu : la CPAM applique directement votre taux de prélèvement à la source (PAS) sur l’IJSS nette.',
+      },
+      {
+        question: 'Acquiert-on des congés payés pendant le congé maternité ?',
+        answer:
+          'Oui. Le congé maternité est intégralement assimilé à du temps de travail effectif (Art. L3141-5 du Code du travail) : vous continuez d’acquérir 2,5 jours ouvrables de congés payés par mois, ainsi que votre ancienneté et vos droits à intéressement/participation.',
+      },
+      {
+        question: 'Que se passe-t-il si j’accouche après la date prévue (DPA) ?',
+        answer:
+          'Si l’accouchement intervient après la DPA, le congé prénatal est prolongé d’autant jusqu’à la naissance effective, et votre congé postnatal (10, 18 ou 22 semaines) court intégralement à partir du lendemain de l’accouchement sans être réduit.',
+      },
+    ],
+  },
+  {
+    slug: 'simulateur-eurl-sasu-micro-entreprise-comparatif-2026',
+    title: 'EURL, SASU ou Micro-entreprise en 2026 : comparatif chiffré du revenu net, cotisations et dividendes',
+    metaTitle: 'Simulateur EURL, SASU vs Micro-entreprise 2026 : comparatif revenu net | BarèmePaie',
+    metaDescription:
+      'Comparatif chiffré 2026 entre Micro-entreprise (URSSAF 25,6 %), EURL à l’IS (TNS ~45 %) et SASU à l’IS (assimilé salarié ~80 % + dividendes PFU 30 %) : quel statut choisir selon votre CA ?',
+    excerpt:
+      'Plafond 83 600 € dépassé ou frais professionnels élevés ? Comparez exactement ce qu’il vous reste en poche en Micro, EURL (TNS) et SASU (assimilé salarié) avec les barèmes URSSAF et IS 2026.',
+    category: 'Intérim & Freelance',
+    readingTimeMin: 7,
+    publishedAt: '2026-12-01',
+    updatedAt: '2026-12-01',
+    updatedLabel: 'Décembre 2026',
+    keyBenchmark: 'Micro BNC 25,6% (cap 83 600 €) · EURL TNS ~45% · SASU ~80% · IS 15% ≤ 42 500 €',
+    primaryKeyword: 'simulateur eurl',
+    primaryTool: {
+      tab: 'eurl-sasu',
+      label: 'Comparer Micro, EURL et SASU avec mon CA',
+      description: 'Ajustez votre chiffre d’affaires, vos frais annuels et votre répartition rémunération/dividendes pour voir le statut le plus rentable.',
+    },
+    relatedToolTabs: ['eurl-sasu', 'tjm-freelance', 'brut-net'],
+    takeaway:
+      'Sous le plafond de 83 600 € de CA et avec peu de frais (< 20 % du CA), la micro-entreprise reste imbattable en net immédiat malgré la hausse BNC à 25,6 % en 2026. Au-delà, l’EURL à l’IS (cotisations TNS ~45 % du net) permet généralement de conserver 6 % à 10 % de revenu net annuel en plus par rapport à la SASU à l’IS, tandis que la SASU se distingue par son statut assimilé salarié et ses dividendes exonérés de cotisations sociales (PFU 30 %).',
+    sections: [
+      {
+        id: 'comparatif-micro-eurl-sasu-2026',
+        number: '01.',
+        heading: 'Micro-entreprise vs EURL vs SASU : tableau comparatif pour 90 000 € de CA',
+        paragraphs: [
+          'En 2026, le choix du statut juridique pour un consultant ou freelance dépend avant tout de trois variables : le franchissement du plafond micro-entreprise (83 600 € en prestations de services), le montant de vos charges déductibles (sous-traitance, matériel, déplacements, bureau) et votre priorité entre revenu net immédiat et protection sociale.',
+          'Contrairement à la micro-entreprise qui taxe directement votre chiffre d’affaires encaissé sans déduire vos frais réels, l’EURL et la SASU à l’Impôt sur les Sociétés (IS) déduisent l’ensemble de vos charges professionnelles avant le calcul des cotisations et de l’impôt.',
+        ],
+        table: {
+          caption: 'Comparatif indicatif 2026 pour 90 000 € CA HT, 12 000 € frais pro (70 % rémunération / 30 % dividendes)',
+          headers: ['Critère annuel', 'Micro BNC (hors plafond > 83,6k)', 'EURL à l’IS (TNS)', 'SASU à l’IS (Assimilé)'],
+          rows: [
+            ['Cotisations sociales sur rémunération', '23 220 € (25,8 % du CA)', '~16 955 € (~45 % du net)', '~24 267 € (~80 % du net)'],
+            ['Rémunération nette (avant IR)', '54 780 € (après frais)', '37 645 €', '30 333 €'],
+            ['Impôt sur les sociétés (IS 15 %)', '0 €', '3 510 € (sur 23 400 €)', '3 510 € (sur 23 400 €)'],
+            ['Dividendes nets (PFU / règle 10 %)', '0 €', '~11 180 € (TNS + IR > 10 %)', '13 923 € (PFU 30 %)'],
+            ['Net total annuel estimé', '54 780 € (si éligible)', '~48 825 € (~4 069 €/mois)', '~44 256 € (~3 688 €/mois)'],
+          ],
+        },
+      },
+      {
+        id: 'tns-eurl-vs-assimile-sasu',
+        number: '02.',
+        heading: 'Gérant EURL (TNS) vs Président SASU (Assimilé salarié) : charges et retraite',
+        paragraphs: [
+          'En EURL, le gérant associé unique relève du statut de Travailleur Non Salarié (TNS / Sécurité sociale des indépendants). Ses cotisations sociales représentent environ 45 % de sa rémunération nette (soit ~31 % du budget total alloué). En contrepartie, la retraite complémentaire et la prévoyance de base sont moins élevées qu’en SASU, et des cotisations minimales (~1 200 €/an) restent dues même sans rémunération.',
+          'En SASU, le président est assimilé salarié (hors assurance chômage). Les cotisations patronales et salariales pèsent environ 80 % du net (~44,4 % du superbrut), ce qui réduit le net versé à coût égal pour la société, mais assure une couverture retraite et prévoyance de cadre plus protectrice et zéro cotisation sociale en l’absence de fiche de paie (situation idéale en cumul ARE France Travail).',
+        ],
+      },
+      {
+        id: 'is-2026-et-dividendes',
+        number: '03.',
+        heading: 'Impôt sur les sociétés (15 % / 25 %) et fiscalité des dividendes (PFU 30 % vs 10 %)',
+        paragraphs: [
+          'Les EURL et SASU soumises à l’IS bénéficient en 2026 du taux réduit de 15 % jusqu’à 42 500 € de bénéfice fiscal annuel (sous réserve de capital entièrement libéré et détenu à ≥ 75 % par des personnes physiques), puis 25 % au-delà.',
+          'La principale divergence fiscale porte sur les dividendes : en SASU, les dividendes ne supportent jamais de cotisations sociales et sont soumis au Prélèvement Forfaitaire Unique (PFU / Flat Tax) de 30 % (12,8 % d’IR + 17,2 % de prélèvements sociaux). En EURL, la fraction des dividendes dépassant 10 % du capital social est réintégrée dans l’assiette des cotisations sociales TNS.',
+        ],
+        example: {
+          title: 'Exemple arbitrage 120 000 € CA · 15 000 € frais · 100 % rémunération vs mixte 70/30',
+          lines: [
+            'Disponible après frais : 105 000 € (plafond micro 83 600 € largement dépassé)',
+            'EURL à 100 % rémunération TNS : ~72 414 € net avant IR (~6 034 €/mois)',
+            'EURL mixte 70 % rém. / 30 % dividendes (capital 1 000 €) : ~65 650 € net (~5 471 €/mois)',
+            'SASU mixte 70 % rém. / 30 % dividendes (PFU 30 % inclus sur div.) : ~59 560 € net (~4 963 €/mois)',
+          ],
+          result: 'En EURL, la rémunération TNS est souvent plus efficace que les dividendes soumis aux charges TNS ; en SASU, mixer rémunération minimale + dividendes PFU 30 % limite la facture sociale.',
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: 'Quand faut-il quitter la micro-entreprise pour passer en EURL ou SASU ?',
+        answer:
+          'Le passage devient obligatoire si votre CA dépasse 83 600 € HT (prestations BNC/BIC) deux années civiles consécutives. Il devient volontairement rentable dès que vos frais professionnels réels dépassent l’abattement micro (34 % en BNC) ou que vous souhaitez conserver du bénéfice en société sans subir l’IR personnel.',
+      },
+      {
+        question: 'Pourquoi choisir la SASU plutôt que l’EURL si les charges sont plus élevées ?',
+        answer:
+          'La SASU est souvent privilégiée par les créateurs qui perçoivent l’ARE (chômage France Travail) et ne se versent pas de salaire au démarrage (0 € de fiche de paie = 0 € de cotisations), par ceux qui veulent une retraite de cadre au régime général, ou pour distribuer des dividendes soumis au seul PFU de 30 %.',
+      },
+      {
+        question: 'Comment éviter les cotisations TNS sur les dividendes en EURL ?',
+        answer:
+          'En EURL, seule la part des dividendes dépassant 10 % du capital social (et des primes d’émission / comptes courants) est soumise aux charges TNS. Il est toutefois rarement rentable d’augmenter artificiellement le capital uniquement pour cela : souvent, se verser une rémunération TNS directe (déductible de l’IS) coûte moins cher globalement.',
+      },
+      {
+        question: 'L’ACRE ou le maintien ARE sont-ils cumulables avec une EURL ou SASU ?',
+        answer:
+          'Oui. L’ACRE peut s’appliquer la première année sur la rémunération du dirigeant (sous conditions) et le cumul intégral de l’ARE est possible en SASU sans rémunération (ou via l’ARCE en capital de 60 % des droits restants).',
       },
     ],
   },

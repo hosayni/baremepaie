@@ -7,6 +7,7 @@ export type ActiveTab =
   | 'prime-anciennete'
   | 'conges-rtt'
   | 'conges-assmat'
+  | 'conge-maternite'
   | 'rtt'
   | 'rupture-solde'
   | 'rupture-conventionnelle'
@@ -18,6 +19,7 @@ export type ActiveTab =
   | 'chomage-are'
   | 'salaire-interim'
   | 'tjm-freelance'
+  | 'eurl-sasu'
   | 'centiemes'
   | 'durations'
   | 'jours-ouvres'
@@ -479,7 +481,46 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
           'Additionnez votre revenu net mensuel souhaité et vos frais professionnels mensuels, divisez le tout par le taux de conservation après URSSAF/CFP/impôt (ex. 1 − 0,28 = 0,72 en BNC avec versement libératoire), puis divisez par votre nombre moyen de jours facturés par mois (souvent 17 à 19 jours).',
       },
     ],
-    relatedTabs: ['brut-net', 'jours-ouvres', 'chomage-are', 'salaire-interim'],
+    relatedTabs: ['eurl-sasu', 'brut-net', 'jours-ouvres', 'chomage-are', 'salaire-interim'],
+  },
+  'eurl-sasu': {
+    tab: 'eurl-sasu',
+    path: '/calculateur-eurl-sasu',
+    navLabel: 'EURL / SASU vs Micro',
+    title: 'Simulateur EURL, SASU vs Micro-entreprise 2026 : Revenu Net & Charges – BarèmePaie',
+    description:
+      'Comparez gratuitement votre revenu net 2026 en Micro-entreprise (URSSAF 25,6 % BNC), EURL à l’IS (TNS ~45 %) et SASU à l’IS (assimilé salarié ~80 % + dividendes PFU 30 %).',
+    h1: 'Simulateur Rémunération EURL / SASU vs Micro-entreprise (2026)',
+    subtitleParts: [
+      'Micro URSSAF 2026 (25,6 % BNC · plafond 83 600 €)',
+      'EURL TNS (~45 %) vs SASU assimilé salarié (~80 %)',
+      'IS 15 % / 25 % & dividendes PFU 30 %',
+    ],
+    geoSummary:
+      'En 2026, la micro-entreprise offre un coût social réduit (25,6 % en BNC) mais reste plafonnée à 83 600 € de CA et ne déduit pas les frais réels. Au-delà, l’EURL à l’IS (cotisations TNS ~45 % du net) maximise le revenu net immédiat, tandis que la SASU à l’IS (assimilé salarié ~80 % du net, dividendes au PFU 30 % sans cotisations TNS) privilégie la protection sociale du dirigeant et l’arbitrage par dividendes.',
+    routeFaqs: [
+      {
+        question: 'Quel statut offre le meilleur revenu net en 2026 : EURL ou SASU ?',
+        answer:
+          'Pour une rémunération mensuelle régulière, l’EURL à l’IS (gérant majoritaire TNS, ~45 % de charges sur le net) dégage généralement un revenu net supérieur de 10 % à 15 % par rapport à la SASU à l’IS (président assimilé salarié, ~80 % de charges sur le net), à chiffre d’affaires et frais identiques.',
+      },
+      {
+        question: 'À partir de quel chiffre d’affaires passer de Micro-entreprise à EURL ou SASU ?',
+        answer:
+          'Le plafond micro-entreprise 2026 en prestations de services (BNC/BIC) est de 83 600 € HT : en cas de dépassement deux années civiles consécutives, le passage en société (EURL/SASU) ou entreprise individuelle au réel devient obligatoire. La bascule devient aussi rentable dès que vos frais professionnels réels dépassent l’abattement forfaitaire (34 % en BNC).',
+      },
+      {
+        question: 'Comment sont imposés les dividendes en EURL vs SASU ?',
+        answer:
+          'En SASU, les dividendes versés après Impôt sur les Sociétés (IS) subissent le PFU (Flat Tax) de 30 % (12,8 % d’IR + 17,2 % de prélèvements sociaux), sans cotisations sociales. En EURL, la part des dividendes qui dépasse 10 % du capital social est assujettie aux cotisations sociales TNS, en plus de l’impôt sur le revenu.',
+      },
+      {
+        question: 'Comment est calculé l’Impôt sur les Sociétés (IS) en EURL et SASU en 2026 ?',
+        answer:
+          'Les PME éligibles bénéficient du taux réduit d’IS à 15 % sur les premiers 42 500 € de bénéfice fiscal annuel, puis du taux normal de 25 % sur la fraction supérieure à 42 500 €.',
+      },
+    ],
+    relatedTabs: ['tjm-freelance', 'brut-net', 'chomage-are', 'salaire-interim'],
   },
   centiemes: {
     tab: 'centiemes',
@@ -583,7 +624,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
       '100 % local & gratuit',
     ],
     geoSummary:
-      'BarèmePaie est une suite française gratuite de 18 pages de simulation de paie et droit du travail basées sur les barèmes officiels 2026 (Légifrance, URSSAF, Unédic, SMIC 12,31 €/h), exécutées localement dans le navigateur.',
+      'BarèmePaie est une suite française gratuite de 22 simulateurs de paie et droit du travail basés sur les barèmes officiels 2026 (Légifrance, URSSAF, Unédic, CPAM, SMIC 12,31 €/h), exécutées localement dans le navigateur.',
     routeFaqs: [],
     relatedTabs: ['week', 'brut-net', 'chomage-are', 'tjm-freelance'],
   },
@@ -627,10 +668,10 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     tab: 'conges-assmat',
     path: '/calculateur-conges-payes-assistante-maternelle',
     navLabel: 'Congés payés Assmat',
-    title: 'Calcul congés payés assistante maternelle 2026 (année incomplète & Pajemploi) – BarèmePaie',
+    title: 'Simulation Pajemploi & Congés Payés Assistante Maternelle 2026 – BarèmePaie',
     description:
-      'Simulateur gratuit de congés payés assistante maternelle et nounou (CCN IDCC 3239) : calcul jours acquis en année incomplète ou complète, comparaison 10 % vs maintien en brut/net et aide Pajemploi.',
-    h1: 'Calculateur congés payés assistante maternelle (2026)',
+      'Simulation Pajemploi gratuite 2026 (CCN IDCC 3239) : calculez les congés payés d’une assistante maternelle en année incomplète ou complète, comparez 10 % vs maintien en brut/net et préparez votre déclaration Pajemploi.',
+    h1: 'Simulation Pajemploi & Congés Payés Assistante Maternelle (2026)',
     subtitleParts: [
       'Année incomplète & complète (CCN IDCC 3239)',
       'Comparaison 10 % vs maintien (Brut & Net)',
@@ -659,8 +700,52 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
         answer:
           'Non. Les indemnités d’entretien, de repas et kilométriques sont des remboursements de frais et sont strictement exclues de l’assiette des 10 %. En revanche, l’indemnité de congés payés versée l’année précédente entre dans le brut de référence.',
       },
+      {
+        question: 'Comment faire une simulation Pajemploi de salaire et congés payés en 2026 ?',
+        answer:
+          'Saisissez votre taux horaire (brut ou net), les heures hebdomadaires et les semaines accueillies : notre simulateur calcule le salaire mensuel mensualisé indicatif et les montants exacts à reporter sur votre déclaration Pajemploi (heures normales inchangées, case « Nombre de jours de congés payés » et indemnité nette ajoutée au salaire net total).',
+      },
     ],
-    relatedTabs: ['conges-rtt', 'jours-ouvres', 'solde-tout-compte', 'brut-net'],
+    relatedTabs: ['conges-rtt', 'conge-maternite', 'jours-ouvres', 'solde-tout-compte', 'brut-net'],
+  },
+  'conge-maternite': {
+    tab: 'conge-maternite',
+    path: '/calculateur-conge-maternite',
+    navLabel: 'Congé maternité',
+    title: 'Simulateur Congé Maternité & IJSS 2026 : Calcul Dates et Indemnités CPAM – BarèmePaie',
+    description:
+      'Calculez gratuitement vos dates exactes de congé maternité 2026 (prénatal, postnatal, pathologique +14 j, report) et estimez vos indemnités journalières IJSS CPAM (plafond PMSS 4 005 €).',
+    h1: 'Simulateur Congé Maternité & IJSS 2026 (Dates & Indemnités CPAM)',
+    subtitleParts: [
+      'Durées légales 16, 26, 34 ou 46 semaines (L1225-17)',
+      'Congé pathologique +14 j & report 3 sem.',
+      'Estimation IJSS CPAM 2026 (PMSS 4 005 €)',
+    ],
+    geoSummary:
+      'En France (2026), la durée légale du congé maternité est de 16 semaines pour le 1er ou 2e enfant (6 pré + 10 post), 26 semaines dès le 3e enfant, 34 semaines pour des jumeaux et 46 semaines pour des triplés. L’IJSS versée par la CPAM (sans délai de carence) se calcule sur les 3 derniers salaires bruts plafonnés au PMSS 2026 (4 005 €/mois), divisés par 91,25 avec abattement de 21 % puis 6,7 % de CSG/CRDS, soit un maximum de 104,02 € brut/j (97,05 € net/j).',
+    routeFaqs: [
+      {
+        question: 'Quelle est la durée légale du congé maternité en 2026 selon le nombre d’enfants ?',
+        answer:
+          'Selon l’article L1225-17 du Code du travail, le congé dure 16 semaines pour un 1er ou 2e enfant (6 semaines avant et 10 semaines après), 26 semaines à partir du 3e enfant (8 + 18), 34 semaines pour des jumeaux (12 + 22) et 46 semaines pour des triplés ou plus (24 + 22).',
+      },
+      {
+        question: 'Comment sont calculées les indemnités journalières (IJSS) de congé maternité en 2026 ?',
+        answer:
+          'La CPAM additionne vos 3 derniers salaires bruts mensuels (chacun plafonné au PMSS 2026 de 4 005 €), divise par 91,25, applique un abattement forfaitaire de 21 % puis déduit 6,7 % de CSG/CRDS. En 2026, le plafond maximal s’établit à 104,02 € brut/jour, soit 97,05 € net/jour avant prélèvement à la source, versés tous les 14 jours sans carence.',
+      },
+      {
+        question: 'Comment fonctionne le congé pathologique prénatal de 14 jours ?',
+        answer:
+          'Prescrit par le médecin ou la sage-femme en cas de grossesse pathologique, il permet d’anticiper le départ jusqu’à 14 jours calendaires avant le début du congé prénatal légal. Il est indemnisé au même taux que le congé maternité (sans délai de carence).',
+      },
+      {
+        question: 'Peut-on reporter des semaines du congé prénatal sur le congé postnatal ?',
+        answer:
+          'Oui, avec l’accord du médecin ou de la sage-femme, vous pouvez reporter jusqu’à 3 semaines de votre congé prénatal sur votre congé postnatal. Toutefois, si vous avez un arrêt maladie ou un congé pathologique pendant la période reportée, le report est annulé et le congé prénatal démarre immédiatement.',
+      },
+    ],
+    relatedTabs: ['conges-rtt', 'brut-net', 'conges-assmat', 'jours-ouvres'],
   },
   'prime-anciennete': {
     tab: 'prime-anciennete',
@@ -710,6 +795,7 @@ export function resolveTabFromPath(pathname: string): ActiveTab {
   if (normalized === '/calculateur-prime-anciennete') return 'prime-anciennete';
   if (normalized === '/calculateur-conges-payes') return 'conges-rtt';
   if (normalized === '/calculateur-conges-payes-assistante-maternelle') return 'conges-assmat';
+  if (normalized === '/calculateur-conge-maternite') return 'conge-maternite';
   if (normalized === '/calculateur-rtt') return 'rtt';
   if (normalized === '/calculateur-rupture-solde') return 'rupture-solde';
   if (normalized === '/calculateur-rupture-conventionnelle') return 'rupture-conventionnelle';
@@ -721,6 +807,7 @@ export function resolveTabFromPath(pathname: string): ActiveTab {
   if (normalized === '/calculateur-chomage-are') return 'chomage-are';
   if (normalized === '/calculateur-salaire-interim') return 'salaire-interim';
   if (normalized === '/calculateur-tjm-freelance') return 'tjm-freelance';
+  if (normalized === '/calculateur-eurl-sasu') return 'eurl-sasu';
   if (normalized === '/convertisseur-heures-centiemes') return 'centiemes';
   if (normalized === '/calculateur-duree') return 'durations';
   if (normalized === '/calculateur-jours-ouvres') return 'jours-ouvres';

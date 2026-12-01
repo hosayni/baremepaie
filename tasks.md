@@ -15,8 +15,8 @@
 
 ### Tâche 0.1 — Créer un script de Prerendering HTML statique (`scripts/prerender-routes.ts`)
 
-- [ ] **Créer `scripts/prerender-routes.ts`** (exécuté automatiquement après `vite build` via `"build": "vite build && tsx scripts/prerender-routes.ts"` dans `package.json`, sans aucune dépendance lourde type Puppeteer).
-- [ ] **Fonctionnement exact du script** :
+- [x] **Créer `scripts/prerender-routes.ts`** (exécuté automatiquement après `vite build` via `"build": "vite build && tsx scripts/prerender-routes.ts"` dans `package.json`, sans aucune dépendance lourde type Puppeteer).
+- [x] **Fonctionnement exact du script** :
   1. Lit `dist/index.html` (template généré par Vite avec les bons hash JS/CSS).
   2. Importe `ROUTE_SEO` depuis `src/utils/seoRoutes.ts` et `GUIDES_ARTICLES` depuis `src/data/guidesData.ts`.
   3. Pour **chaque route** (sauf `/` qui met à jour `dist/index.html`) et **chaque guide `/guides/<slug>`**, génère `dist/<chemin>/index.html` (ex. `dist/calculateur-salaire-interim/index.html`, `dist/guides/prime-panier-nuit-deplacement-interim-2026/index.html`) en remplaçant dans le HTML statique :
@@ -32,9 +32,9 @@
 
 ### Tâche 0.2 — Core Web Vitals, Code Splitting & Headers Cloudflare (`public/_headers`)
 
-- [ ] **Lazy-loading des calculateurs dans `src/App.tsx`** : utiliser `React.lazy(() => import(...))` + `<Suspense fallback={<CalculatorSkeleton />}>` pour chaque composant calculateur (`InterimSalaryCalculator`, `TjmFreelanceCalculator`, `RuptureSoldeCalculator`, etc.) afin de diviser la taille du bundle JS initial par ~2 et obtenir **LCP < 1,2 s** sur mobile.
-- [ ] **Nettoyer les imports client** : vérifier qu'aucun package serveur (`express`, `@google/genai`, `dotenv` présents dans `package.json`) n'est importé dans `src/`.
-- [ ] **Créer `public/_headers`** pour Cloudflare Pages (cache long terme sur assets hashés + headers sécurité) :
+- [x] **Lazy-loading des calculateurs dans `src/App.tsx`** : utiliser `React.lazy(() => import(...))` + `<Suspense fallback={<CalculatorSkeleton />}>` pour chaque composant calculateur (`InterimSalaryCalculator`, `TjmFreelanceCalculator`, `RuptureSoldeCalculator`, etc.) afin de diviser la taille du bundle JS initial par ~2 et obtenir **LCP < 1,2 s** sur mobile.
+- [x] **Nettoyer les imports client** : vérifier qu'aucun package serveur (`express`, `@google/genai`, `dotenv` présents dans `package.json`) n'est importé dans `src/`.
+- [x] **Créer `public/_headers`** pour Cloudflare Pages (cache long terme sur assets hashés + headers sécurité) :
 
 ```text
 /assets/*
@@ -55,7 +55,7 @@
   X-Frame-Options: SAMEORIGIN
 ```
 
-- [ ] **Optimiser le maillage interne (Internal Linking)** :
+- [x] **Optimiser le maillage interne (Internal Linking)** :
   - Sur chaque page outil, afficher un bloc **"Guides pratiques associés"** filtré automatiquement depuis `GUIDES_ARTICLES` où `guide.primaryTool.tab === activeTab || guide.relatedToolTabs.includes(activeTab)`.
   - Sur chaque article de `/guides/<slug>`, afficher **2 boutons CTA vers l'outil principal** : un encart compact **en haut** (après le `takeaway`) et un bloc complet **en bas** (avant la FAQ).
 
@@ -65,12 +65,12 @@
 
 ### Tâche 0.3 — Améliorations visuelles & rétention mobile (À appliquer dans `src/App.tsx` & `src/index.css`)
 
-- [ ] **Filet tricolore discret en haut du site (`2px`)** : ajouter une fine barre top `h-[3px]` en 3 segments (`#002395` / `#FFFFFF` / `#ED2939`) au-dessus du header pour renforcer immédiatement l'identité "Barème officiel France 2026".
-- [ ] **Barre de recherche rapide des outils dans le header / menu mobile** : avec 20 à 25+ outils, ajouter un champ compact `Rechercher un simulateur…` (filtrage instantané client-side sur `navLabel`, `h1` et mots-clés) + regroupement clair en **4 catégories** dans le menu déroulant (`Temps & Horaires`, `Salaires & Indépendants`, `Fin de contrat & Chômage`, `Aides CAF & Famille`).
-- [ ] **Bandeau résultat "Sticky" sur mobile (`lg:hidden`)** : sur les calculateurs longs (`InterimSalaryCalculator`, `BrutNetCalculator`, `RuptureSoldeCalculator`, `TjmFreelanceCalculator`), afficher une barre fixe discrète en bas d'écran mobile montrant le résultat clé (ex. `Net estimé : 1 762,14 €`) dès que l'utilisateur scrolle dans les champs — augmente fortement le temps passé sur page et réduit le taux de rebond.
-- [ ] **Badge de confiance E-E-A-T unifié sous le H1** : afficher sur chaque outil une puce sobre `Barèmes officiels 2026 vérifiés · 100 % local (zéro donnée envoyée)` avec lien discret vers `/a-propos`.
-- [ ] **Bouton "Partager la simulation" (optionnel léger)** : en plus de `Copier la fiche` et `Exporter Excel (.csv)`, permettre de réinitialiser les champs en 1 clic (`Réinitialiser`).
-- [ ] **Zone Monétisation / Affiliation "Zéro CLS" (préparée pour activation future)** : prévoir un composant `<PartnerCallout />` discret **sous le résultat** (jamais au-dessus du formulaire, hauteur réservée propre, bordure `slate-200`, mention `Partenaire`) activable par flag sur `/calculateur-tjm-freelance` et `/calculateur-eurl-sasu` (**Qonto**, **Indy**, **Legalstart**), puis sur `/calculateur-apl` (**LesFurets**).
+- [x] **Filet tricolore discret en haut du site (`2px`)** : ajouter une fine barre top `h-[3px]` en 3 segments (`#002395` / `#FFFFFF` / `#ED2939`) au-dessus du header pour renforcer immédiatement l'identité "Barème officiel France 2026".
+- [x] **Barre de recherche rapide des outils dans le header / menu mobile** : avec 20 à 25+ outils, ajouter un champ compact `Rechercher un simulateur…` (filtrage instantané client-side sur `navLabel`, `h1` et mots-clés) + regroupement clair en **4 catégories** dans le menu déroulant (`Temps & Horaires`, `Salaires & Indépendants`, `Fin de contrat & Chômage`, `Aides CAF & Famille`).
+- [x] **Bandeau résultat "Sticky" sur mobile (`lg:hidden`)** : sur les calculateurs longs (`InterimSalaryCalculator`, `BrutNetCalculator`, `RuptureSoldeCalculator`, `TjmFreelanceCalculator`), afficher une barre fixe discrète en bas d'écran mobile montrant le résultat clé (ex. `Net estimé : 1 762,14 €`) dès que l'utilisateur scrolle dans les champs — augmente fortement le temps passé sur page et réduit le taux de rebond.
+- [x] **Badge de confiance E-E-A-T unifié sous le H1** : afficher sur chaque outil une puce sobre `Barèmes officiels 2026 vérifiés · 100 % local (zéro donnée envoyée)` avec lien discret vers `/a-propos`.
+- [x] **Bouton "Partager la simulation" (optionnel léger)** : en plus de `Copier la fiche` et `Exporter Excel (.csv)`, permettre de réinitialiser les champs en 1 clic (`Réinitialiser`).
+- [x] **Zone Monétisation / Affiliation "Zéro CLS" (préparée pour activation future)** : prévoir un composant `<PartnerCallout />` discret **sous le résultat** (jamais au-dessus du formulaire, hauteur réservée propre, bordure `slate-200`, mention `Partenaire`) activable par flag sur `/calculateur-tjm-freelance` et `/calculateur-eurl-sasu` (**Qonto**, **Indy**, **Legalstart**), puis sur `/calculateur-apl` (**LesFurets**).
 
 ## 3. Vague 1.5 (PRIORITÉ IMMÉDIATE — Intérim + Centièmes + 2 Articles Complets)
 
@@ -78,7 +78,7 @@
 
 ### Tâche 1.5.1 — Optimiser `src/utils/seoRoutes.ts` (`'salaire-interim'` & `'centiemes'`)
 
-- [ ] **Mettre à jour `'salaire-interim'`** (lignes ~416–444) :
+- [x] **Mettre à jour `'salaire-interim'`** (lignes ~416–444) :
   - **`title`** : `'Simulateur Salaire Intérim 2026 : Calcul Brut en Net (IFM + ICP +21%) – BarèmePaie'`
   - **`description`** : `'Simulateur gratuit de salaire intérim 2026 : calculez votre net réel avec taux horaire, heures sup +25%/+50%, primes (panier, nuit, déplacement), CET et cascade IFM 10% + ICP 10% (+21%).'`
   - **`h1`** : `'Simulateur Salaire Intérim 2026 : Calcul Brut en Net (IFM + ICP +21%)'`
@@ -89,7 +89,7 @@
     2. `question`: `'Que se passe-t-il si je place mon IFM sur un Compte Épargne Temps (CET) ?'`  
        `answer`: `'Si vous placez votre IFM (10 %) sur le CET de votre agence d’intérim (Adecco, Manpower, Randstad, Synergie…), elle n’est pas versée sur votre virement mensuel mais épargnée en brut (avec rémunération selon l’accord d’agence). L’ICP de 10 % reste néanmoins calculée sur la base Brut + IFM.'`
 
-- [ ] **Enrichir `'centiemes'`** (lignes ~474–491, actuellement `routeFaqs: []`) :
+- [x] **Enrichir `'centiemes'`** (lignes ~474–491, actuellement `routeFaqs: []`) :
   - **`title`** : `'Convertisseur Heures en Centièmes 2026 (Tableau Minutes ↔ Base 100) – BarèmePaie'`
   - **`description`** : `'Convertissez gratuitement vos heures et minutes en centièmes d’heure (base 100) pour vos fiches de paie françaises, feuilles d’heures intérim et déclarations Pajemploi.'`
   - **Ajouter 3 questions à `routeFaqs`** :
@@ -102,10 +102,10 @@
 
 ### Tâche 1.5.2 — Enrichir `src/components/InterimSalaryCalculator.tsx` (Primes exonérées + CET + Export CSV)
 
-- [ ] **Ajouter dans `StoredInterim` et l'état React** (rétrocompatible `localStorage`) :
+- [x] **Ajouter dans `StoredInterim` et l'état React** (rétrocompatible `localStorage`) :
   - `primesExonerees: number` (défaut `0`, min `0`, max `20000`) — label : `Primes exonérées nettes (panier, trajet, repas — € net)`
   - `placeIfmOnCet: boolean` (défaut `false`) — checkbox : `Placer l'IFM sur mon CET (Compte Épargne Temps — épargnée en brut, hors virement mensuel)` (désactivée si `includeIfm === false`).
-- [ ] **Mettre à jour la logique de calcul** :
+- [x] **Mettre à jour la logique de calcul** :
   - `baseBrut = roundCents(normalPay + hs25Pay + hs50Pay + primes)`
   - `ifmAmount = includeIfm ? roundCents(baseBrut * 0.1) : 0`
   - `icpAmount = roundCents((baseBrut + ifmAmount) * 0.1)` *(cascade maintenue même avec CET)*
@@ -114,11 +114,11 @@
   - `netBeforePas = roundCents(brutVerseMois * Math.max(0, 1 - chargesPct / 100))`
   - `netAfterPas = roundCents(netBeforePas * Math.max(0, 1 - pasPct / 100))`
   - `netTotalAvecFrais = roundCents(netAfterPas + primesExonerees)` *(afficher en résultat principal ; afficher ligne `+ Épargne placée sur CET (IFM brut)` si `ifmCetBrut > 0`)*.
-- [ ] **Ajouter le bouton `Exporter Excel (.csv)`** (UTF-8 BOM `\uFEFF`, séparateur `;`, nom `simulation-salaire-interim-2026.csv`) à côté de `Copier la fiche`, et mettre à jour `handleCopySummary`.
+- [x] **Ajouter le bouton `Exporter Excel (.csv)`** (UTF-8 BOM `\uFEFF`, séparateur `;`, nom `simulation-salaire-interim-2026.csv`) à côté de `Copier la fiche`, et mettre à jour `handleCopySummary`.
 
 ### Tâche 1.5.3 — Ajouter 2 articles SEO complets dans `src/data/guidesData.ts`
 
-- [ ] **Coller les 2 objets `GuideArticle` suivants** dans `GUIDES_ARTICLES` (`src/data/guidesData.ts`) — barèmes vérifiés sur [URSSAF Frais professionnels 2026](https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/frais-professionnels.html) et [Service-Public Entreprendre](https://entreprendre.service-public.gouv.fr/actualites/A17991) :
+- [x] **Coller les 2 objets `GuideArticle` suivants** dans `GUIDES_ARTICLES` (`src/data/guidesData.ts`) — barèmes vérifiés sur [URSSAF Frais professionnels 2026](https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/frais-professionnels.html) et [Service-Public Entreprendre](https://entreprendre.service-public.gouv.fr/actualites/A17991) :
 
 ```ts
   {
@@ -339,14 +339,14 @@ Validé par **Semrush Pro SERP Analysis (29/11/2026)** :
 
 ### Tâche 2.1 — Nouvel outil : Simulateur Congé Maternité & IJSS 2026 (`/calculateur-conge-maternite`)
 - **Validation SEO** : `calcul congés maternité` = 1 000 vol/mois, **KD 12 %**, **CPC $4.06** ; **Top 7 entier à 0 backlink / Page AS 0** dont **2 forums** (`forum-assures.ameli.fr` #4 et `commentcamarche.com` #7). `travail-industrie.com` fait 730 vis/mois avec 0 BL.
-- [ ] **Créer `src/components/CongeMaterniteCalculator.tsx`** + route `'conge-maternite'` (`/calculateur-conge-maternite`) dans `seoRoutes.ts` :
+- [x] **Créer `src/components/CongeMaterniteCalculator.tsx`** + route `'conge-maternite'` (`/calculateur-conge-maternite`) dans `seoRoutes.ts` :
   - **Entrées** : Date prévue d'accouchement (DPA), nombre d'enfants à charge avant naissance (`0 ou 1` → 16 sem. = 6 pré + 10 post ; `2 ou plus` → 26 sem. = 8 pré + 18 post ; `Jumeaux` → 34 sem. = 12 pré + 22 post ; `Triplés ou plus` → 46 sem. = 24 pré + 22 post), option congé pathologique prénatal (+14 j), et 3 derniers salaires bruts mensuels (pour estimer l'IJSS CPAM 2026).
   - **Sorties** : Date exacte de début du congé prénatal, date exacte de reprise du travail, durée totale en semaines/jours, **estimation IJSS journalière & mensuelle nette** (plafonnée au PMSS 2026, abattement forfaitaire 21 % CPAM, sans délai de carence) + bouton Export PDF / Copier le calendrier.
   - **Guide SEO associé** : `/guides/calcul-conge-maternite-dates-ijss-2026` (durées légales, report prénatal/postnatal max 3 semaines, maintien employeur, 4 FAQ).
 
 ### Tâche 2.2 — Nouvel outil : Simulateur Rémunération EURL / SASU vs Micro 2026 (`/calculateur-eurl-sasu`)
 - **Validation SEO** : `simulateur eurl` = 720 vol/mois, **KD 7 %**, **CPC $2.53** ; `#1 kyonos.fr`, `#4 jurixa.fr`, `#6 jsaexpertise.com` tous à **0 backlink / Page AS 0** (`#2 mon-salaire-en-net.fr` prouve que ça ranke sur un site de paie !).
-- [ ] **Créer `src/components/EurlSasuCalculator.tsx`** + route `'eurl-sasu'` (`/calculateur-eurl-sasu`) dans `seoRoutes.ts` (placé juste à côté de `TJM Freelance`) :
+- [x] **Créer `src/components/EurlSasuCalculator.tsx`** + route `'eurl-sasu'` (`/calculateur-eurl-sasu`) dans `seoRoutes.ts` (placé juste à côté de `TJM Freelance`) :
   - **Entrées** : Chiffre d'affaires annuel HT (€), charges/frais professionnels annuels (€), statut à comparer (**Micro-entreprise BNC/BIC** vs **EURL à l'IS** vs **SASU à l'IS**), part rémunération vs dividendes.
   - **Calculs 100 % client-side** :
     - **Micro** : taux URSSAF 2026 (25,6 % BNC / 21,2 % BIC, alerte si CA > 83 600 €).
@@ -356,7 +356,7 @@ Validé par **Semrush Pro SERP Analysis (29/11/2026)** :
   - **Guide SEO associé** : `/guides/simulateur-eurl-sasu-micro-entreprise-comparatif-2026`.
 
 ### Tâche 2.3 — Quick Win SEO sur `/calculateur-conges-payes-assistante-maternelle` (`pajemploi simulation` — CPC $2.25)
-- [ ] Enrichir le `title`, `h1` et un H2 sur la page Assmat + le guide existant pour capter **`pajemploi simulation`** (2 400 vol/mois, KD 23 %, **CPC $2.25**).
+- [x] Enrichir le `title`, `h1` et un H2 sur la page Assmat + le guide existant pour capter **`pajemploi simulation`** (2 400 vol/mois, KD 23 %, **CPC $2.25**).
 
 ## 5. Vagues 3 & 4 (Backlog existant validé & conservé)
 
