@@ -140,7 +140,10 @@ export function GuideFaq({
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const currentRoute = ROUTE_SEO[activeTab];
-  const combinedFaqs = [...currentRoute.routeFaqs, ...GENERAL_FAQ_ITEMS];
+  const isHome = activeTab === 'week';
+  const displayedFaqs = isHome
+    ? [...currentRoute.routeFaqs, ...GENERAL_FAQ_ITEMS]
+    : currentRoute.routeFaqs;
   const matchingGuides = getGuidesForCalculator(activeTab);
 
   useEffect(() => {
@@ -203,115 +206,121 @@ export function GuideFaq({
         </div>
       </div>
 
-      {/* Editorial 3-column guide */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div className="space-y-2.5">
-          <h2 className="text-base font-semibold text-slate-900">
-            <span className="font-mono text-[#002395] mr-1.5">01.</span>Centièmes &amp; Brut / Net
-          </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            La paie française utilise les heures décimales (<span className="font-mono text-slate-900">7h45 = 7,75</span>)
-            et un ratio brut/net moyen de <span className="font-mono text-[#002395] font-medium">78%</span> pour les
-            non-cadres (<span className="font-mono text-slate-900">75%</span> cadres).
-          </p>
-        </div>
+      {isHome && (
+        <>
+          {/* Editorial 3-column guide */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="space-y-2.5">
+              <h2 className="text-base font-semibold text-slate-900">
+                <span className="font-mono text-[#002395] mr-1.5">01.</span>Centièmes &amp; Brut / Net
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                La paie française utilise les heures décimales (<span className="font-mono text-slate-900">7h45 = 7,75</span>)
+                et un ratio brut/net moyen de <span className="font-mono text-[#002395] font-medium">78%</span> pour les
+                non-cadres (<span className="font-mono text-slate-900">75%</span> cadres).
+              </p>
+            </div>
 
-        <div className="space-y-2.5">
-          <h2 className="text-base font-semibold text-slate-900">
-            <span className="font-mono text-slate-700 mr-1.5">02.</span>Heures sup, Congés &amp; RTT
-          </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Au-delà de <span className="font-mono text-slate-900">35h/semaine</span>, la majoration est de{' '}
-            <span className="font-mono text-[#002395]">+25%</span> puis{' '}
-            <span className="font-mono text-[#C9191E]">+50%</span>. Les congés s’acquièrent à{' '}
-            <span className="font-mono text-slate-900">2,5 jours/mois</span> (règle du 1/10e ou maintien).
-          </p>
-        </div>
+            <div className="space-y-2.5">
+              <h2 className="text-base font-semibold text-slate-900">
+                <span className="font-mono text-slate-700 mr-1.5">02.</span>Heures sup, Congés &amp; RTT
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Au-delà de <span className="font-mono text-slate-900">35h/semaine</span>, la majoration est de{' '}
+                <span className="font-mono text-[#002395]">+25%</span> puis{' '}
+                <span className="font-mono text-[#C9191E]">+50%</span>. Les congés s’acquièrent à{' '}
+                <span className="font-mono text-slate-900">2,5 jours/mois</span> (règle du 1/10e ou maintien).
+              </p>
+            </div>
 
-        <div className="space-y-2.5">
-          <h2 className="text-base font-semibold text-slate-900">
-            <span className="font-mono text-[#C9191E] mr-1.5">03.</span>Rupture &amp; Solde de tout compte
-          </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            L’indemnité légale suit le barème <span className="font-mono text-slate-900">1/4</span> puis{' '}
-            <span className="font-mono text-slate-900">1/3 de mois/an</span>, avec{' '}
-            <span className="font-mono text-slate-900">10%</span> de précarité en CDD et le paiement des congés non pris (ICCP).
-          </p>
-        </div>
-      </div>
+            <div className="space-y-2.5">
+              <h2 className="text-base font-semibold text-slate-900">
+                <span className="font-mono text-[#C9191E] mr-1.5">03.</span>Rupture &amp; Solde de tout compte
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                L’indemnité légale suit le barème <span className="font-mono text-slate-900">1/4</span> puis{' '}
+                <span className="font-mono text-slate-900">1/3 de mois/an</span>, avec{' '}
+                <span className="font-mono text-slate-900">10%</span> de précarité en CDD et le paiement des congés non pris (ICCP).
+              </p>
+            </div>
+          </div>
 
-      {/* Structured Reference Table (GEO & Scannability) */}
-      <div className="bg-white border border-slate-200/90 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200/90">
-          <h2 className="text-base font-semibold text-slate-900">
-            Barème officiel de référence — Paie &amp; Temps de travail (France 2026)
-          </h2>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr className="bg-slate-50/90 border-b border-slate-200/90 text-slate-600 font-semibold">
-                <th className="py-3 pl-6 pr-4">Indicateur</th>
-                <th className="py-3 px-4">Valeur de référence</th>
-                <th className="py-3 pl-4 pr-6">Base réglementaire</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-200/80">
-              {REFERENCE_ROWS.map((row) => (
-                <tr key={row.criterion} className="hover:bg-blue-50/25 transition-colors">
-                  <td className="py-3 pl-6 pr-4 font-medium text-slate-900">{row.criterion}</td>
-                  <td className="py-3 px-4 font-mono tabular-nums text-[#002395] font-medium">{row.value}</td>
-                  <td className="py-3 pl-4 pr-6 text-slate-500">{row.source}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+          {/* Structured Reference Table (GEO & Scannability) */}
+          <div className="bg-white border border-slate-200/90 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
+            <div className="px-6 py-4 border-b border-slate-200/90">
+              <h2 className="text-base font-semibold text-slate-900">
+                Barème officiel de référence — Paie &amp; Temps de travail (France 2026)
+              </h2>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="bg-slate-50/90 border-b border-slate-200/90 text-slate-600 font-semibold">
+                    <th className="py-3 pl-6 pr-4">Indicateur</th>
+                    <th className="py-3 px-4">Valeur de référence</th>
+                    <th className="py-3 pl-4 pr-6">Base réglementaire</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200/80">
+                  {REFERENCE_ROWS.map((row) => (
+                    <tr key={row.criterion} className="hover:bg-blue-50/25 transition-colors">
+                      <td className="py-3 pl-6 pr-4 font-medium text-slate-900">{row.criterion}</td>
+                      <td className="py-3 px-4 font-mono tabular-nums text-[#002395] font-medium">{row.value}</td>
+                      <td className="py-3 pl-4 pr-6 text-slate-500">{row.source}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </>
+      )}
 
       {/* FAQ Accordion */}
-      <div className="bg-white border border-slate-200/90 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] divide-y divide-slate-200/80">
-        <div className="px-6 py-4">
-          <h2 className="text-base font-semibold text-slate-900">
-            Questions fréquentes — {currentRoute.navLabel}
-          </h2>
-        </div>
+      {displayedFaqs.length > 0 && (
+        <div className="bg-white border border-slate-200/90 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] divide-y divide-slate-200/80">
+          <div className="px-6 py-4">
+            <h2 className="text-base font-semibold text-slate-900">
+              Questions fréquentes — {currentRoute.navLabel}
+            </h2>
+          </div>
 
-        {combinedFaqs.map((item, idx) => {
-          const isOpen = openIndex === idx;
-          return (
-            <div key={item.question}>
-              <button
-                type="button"
-                aria-expanded={isOpen}
-                onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-blue-50/35 transition-colors duration-150 cursor-pointer group"
-              >
-                <span
-                  className={`text-sm font-medium transition-colors ${
-                    isOpen ? 'text-[#002395] font-semibold' : 'text-slate-900 group-hover:text-[#002395]'
-                  }`}
+          {displayedFaqs.map((item, idx) => {
+            const isOpen = openIndex === idx;
+            return (
+              <div key={item.question}>
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-blue-50/35 transition-colors duration-150 cursor-pointer group"
                 >
-                  {item.question}
-                </span>
-                <ChevronDown
-                  className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
-                    isOpen
-                      ? 'rotate-180 text-[#002395]'
-                      : 'text-slate-500 group-hover:text-[#002395]'
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
-              {isOpen && (
-                <div className="px-6 pb-4 text-sm text-slate-600 leading-relaxed max-w-3xl">
-                  {item.answer}
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
+                  <span
+                    className={`text-sm font-medium transition-colors ${
+                      isOpen ? 'text-[#002395] font-semibold' : 'text-slate-900 group-hover:text-[#002395]'
+                    }`}
+                  >
+                    {item.question}
+                  </span>
+                  <ChevronDown
+                    className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                      isOpen
+                        ? 'rotate-180 text-[#002395]'
+                        : 'text-slate-500 group-hover:text-[#002395]'
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+                {isOpen && (
+                  <div className="px-6 pb-4 text-sm text-slate-600 leading-relaxed max-w-3xl">
+                    {item.answer}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 }

@@ -1,7 +1,12 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GUIDES_ARTICLES, type GuideArticle } from '../src/data/guidesData.ts';
+import {
+  getGuidesForCalculator,
+  GUIDES_ARTICLES,
+  type GuideArticle,
+  type GuideSection,
+} from '../src/data/guidesData.ts';
 import {
   isTrustTab,
   ROUTE_SEO,
@@ -208,6 +213,47 @@ function createStructuredData(
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 
+function renderGuideSectionHtml(section: GuideSection): string {
+  const paragraphsHtml = section.paragraphs
+    .map((p) => `<p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(p)}</p>`)
+    .join('');
+
+  const bulletsHtml =
+    section.bullets && section.bullets.length > 0
+      ? `<ul class="space-y-2 text-sm text-slate-700 leading-relaxed max-w-prose list-disc pl-5">${section.bullets
+          .map((bullet) => `<li>${escapeHtml(bullet)}</li>`)
+          .join('')}</ul>`
+      : '';
+
+  const tableHtml = section.table
+    ? `<div class="pt-1 space-y-2"><div class="overflow-x-auto border border-slate-200/90 rounded-lg"><table class="w-full text-left border-collapse text-xs sm:text-sm"><thead><tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold">${section.table.headers
+        .map((h, idx) => `<th class="py-2.5 px-3.5 ${idx === 0 ? 'pl-4' : ''}">${escapeHtml(h)}</th>`)
+        .join('')}</tr></thead><tbody class="divide-y divide-slate-200/80">${section.table.rows
+        .map(
+          (row) =>
+            `<tr>${row
+              .map(
+                (cell, cIdx) =>
+                  `<td class="py-2.5 px-3.5 ${cIdx === 0 ? 'pl-4 font-medium text-slate-900' : 'font-mono tabular-nums text-slate-700'}">${escapeHtml(cell)}</td>`,
+              )
+              .join('')}</tr>`,
+        )
+        .join('')}</tbody></table></div><p class="text-xs text-slate-500">${escapeHtml(section.table.caption)}</p></div>`
+    : '';
+
+  const exampleHtml = section.example
+    ? `<div class="bg-slate-50 border border-slate-200/90 rounded-lg p-4 space-y-2"><p class="text-xs font-semibold text-slate-900">${escapeHtml(section.example.title)}</p><ul class="space-y-1 text-xs text-slate-600 font-mono tabular-nums">${section.example.lines
+        .map((line) => `<li>${escapeHtml(line)}</li>`)
+        .join('')}</ul><p class="text-xs font-semibold text-[#002395] pt-2 border-t border-slate-200">${escapeHtml(section.example.result)}</p></div>`
+    : '';
+
+  const legalNoteHtml = section.legalNote
+    ? `<p class="text-xs text-slate-500 pt-2 border-t border-slate-100 leading-relaxed">${escapeHtml(section.legalNote)}</p>`
+    : '';
+
+  return `<section id="${escapeHtml(section.id)}" class="p-6 space-y-4"><h2 class="text-lg font-bold tracking-tight text-slate-900"><span class="font-mono text-[#002395] mr-2">${escapeHtml(section.number)}</span>${escapeHtml(section.heading)}</h2><div class="space-y-3 max-w-prose">${paragraphsHtml}</div>${bulletsHtml}${tableHtml}${exampleHtml}${legalNoteHtml}</section>`;
+}
+
 function createStaticContent(
   seo: RouteSeoConfig,
   article?: GuideArticle,
@@ -238,11 +284,48 @@ function createStaticContent(
     ? `<p class="inline-flex flex-wrap items-center gap-x-1.5 text-xs font-medium text-slate-600"><span class="text-[#002395]">Barèmes officiels 2026 vérifiés</span><span aria-hidden="true">·</span><span>100 % local (zéro donnée envoyée)</span></p>`
     : '';
 
-  const primaryBlockHtml = article
-    ? `<article class="bg-white border border-slate-200/90 rounded-xl p-6 space-y-4"><p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(article.excerpt)}</p><div class="rounded-lg bg-blue-50/70 border border-[#002395]/20 p-4 space-y-1.5"><p class="text-xs font-semibold text-[#002395]">L’essentiel à retenir</p><p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(article.takeaway)}</p></div></article>`
-    : isCalculatorRoute
-      ? `<section aria-label="Chargement du calculateur" class="bg-white border border-slate-200/90 rounded-xl p-6 space-y-4"><div class="h-5 w-56 max-w-full rounded bg-slate-200 animate-pulse"></div><div class="h-24 rounded-lg bg-slate-100 animate-pulse"></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="h-12 rounded-lg bg-slate-100 animate-pulse"></div><div class="h-12 rounded-lg bg-slate-100 animate-pulse"></div></div></section><div class="bg-white border border-slate-200/90 rounded-xl p-5 space-y-1.5"><p class="text-xs font-semibold text-[#002395]">À retenir · ${escapeHtml(seo.navLabel)} (France)</p><p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(seo.geoSummary)}</p></div>`
-      : `<div class="bg-white border border-slate-200/90 rounded-xl p-6 space-y-3"><p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(seo.geoSummary)}</p></div>`;
+  let primaryBlockHtml = '';
+  if (article) {
+    const primaryToolRoute = ROUTE_SEO[article.primaryTool.tab];
+    const relatedTabsUnique = [
+      article.primaryTool.tab,
+      ...article.relatedToolTabs.filter((tab) => tab !== article.primaryTool.tab),
+    ];
+    const relatedToolsLinksHtml = relatedTabsUnique
+      .map((tab) => {
+        const target = ROUTE_SEO[tab];
+        return `<a href="${escapeHtml(target.path)}" class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#002395] bg-blue-50/70 border border-[#002395]/20 rounded-md">${escapeHtml(target.navLabel)}</a>`;
+      })
+      .join('');
+
+    primaryBlockHtml = `<div class="space-y-6"><article class="bg-white border border-slate-200/90 rounded-xl p-6 space-y-4"><p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(article.excerpt)}</p><div class="rounded-lg bg-blue-50/70 border border-[#002395]/20 p-4 space-y-1.5"><p class="text-xs font-semibold text-[#002395]">L’essentiel à retenir (2026)</p><p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(article.takeaway)}</p></div><div class="pt-1"><a href="${escapeHtml(primaryToolRoute.path)}" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#002395] rounded-lg">${escapeHtml(article.primaryTool.label)}</a></div></article><div class="bg-white border border-slate-200/90 rounded-xl divide-y divide-slate-200/80">${article.sections
+      .map(renderGuideSectionHtml)
+      .join('')}</div><div class="bg-white border border-slate-200/90 rounded-xl p-5 flex flex-wrap items-center justify-between gap-3"><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-medium text-slate-500">Simulateurs associés :</span>${relatedToolsLinksHtml}</div><a href="/guides" class="text-xs font-semibold text-[#002395]">Tous les guides pratiques →</a></div></div>`;
+  } else if (isCalculatorRoute) {
+    const relatedToolsLinksHtml = seo.relatedTabs
+      .map((relKey) => {
+        const rel = ROUTE_SEO[relKey];
+        return `<a href="${escapeHtml(rel.path)}" class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#002395] bg-blue-50/70 border border-[#002395]/20 rounded-md">${escapeHtml(rel.navLabel)}</a>`;
+      })
+      .join('');
+    const matchingGuides = getGuidesForCalculator(seo.tab);
+    const matchingGuidesHtml = matchingGuides
+      .map(
+        (guide) =>
+          `<a href="/guides/${escapeHtml(guide.slug)}" class="font-medium text-slate-700 hover:text-[#002395]">${escapeHtml(guide.title.split(':')[0].trim())}</a>`,
+      )
+      .join('');
+
+    primaryBlockHtml = `<section aria-label="Chargement du calculateur" class="bg-white border border-slate-200/90 rounded-xl p-6 space-y-4"><div class="h-5 w-56 max-w-full rounded bg-slate-200 animate-pulse"></div><div class="h-24 rounded-lg bg-slate-100 animate-pulse"></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="h-12 rounded-lg bg-slate-100 animate-pulse"></div><div class="h-12 rounded-lg bg-slate-100 animate-pulse"></div></div></section><div class="bg-white border border-slate-200/90 rounded-xl p-5 space-y-3.5"><div class="space-y-1.5"><p class="text-xs font-semibold text-[#002395]">À retenir · ${escapeHtml(seo.navLabel)} (France)</p><p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(seo.geoSummary)}</p></div><div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2"><span class="text-xs font-medium text-slate-500 mr-1">Simulateurs associés :</span>${relatedToolsLinksHtml}</div><div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs"><div class="flex flex-wrap items-center gap-x-3 gap-y-1.5"><span class="font-medium text-slate-500">Guides pratiques associés :</span>${matchingGuidesHtml}</div><a href="/guides" class="font-semibold text-[#002395]">Tous les guides →</a></div></div>`;
+  } else if (seo.tab === 'guides') {
+    const guideLinksHtml = GUIDES_ARTICLES.map(
+      (g) =>
+        `<li><a href="/guides/${escapeHtml(g.slug)}" class="text-sm font-medium text-[#002395]">${escapeHtml(g.title)}</a></li>`,
+    ).join('');
+    primaryBlockHtml = `<div class="bg-white border border-slate-200/90 rounded-xl p-6 space-y-4"><p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(seo.geoSummary)}</p><ul class="space-y-2 list-disc pl-5">${guideLinksHtml}</ul></div>`;
+  } else {
+    primaryBlockHtml = `<div class="bg-white border border-slate-200/90 rounded-xl p-6 space-y-3"><p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(seo.geoSummary)}</p></div>`;
+  }
 
   const faqs = article?.faqs ?? seo.routeFaqs;
   const faqContent =
@@ -344,7 +427,7 @@ async function writePrerenderedPage(
   pathname: string,
   article?: GuideArticle,
 ): Promise<void> {
-  const relativePath = pathname === '/' ? 'index.html' : path.join(pathname.slice(1), 'index.html');
+  const relativePath = pathname === '/' ? 'index.html' : `${pathname.slice(1)}.html`;
   const outputPath = path.join(DIST_DIRECTORY, relativePath);
   await mkdir(path.dirname(outputPath), { recursive: true });
   await writeFile(outputPath, updatePageHtml(template, seo, pathname, article), 'utf8');
