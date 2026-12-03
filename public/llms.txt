@@ -81,9 +81,10 @@
 - [Temps partiel thérapeutique 2026 : calcul salaire et plafond IJSS 1,4 SMIC](https://baremepaie.com/guides/temps-partiel-therapeutique-salaire-ijss-2026): Part employeur + IJSS CPAM (max 42,97 € brut/j), écrêtement Art. L323-3 et prévoyance.
 - [Indemnité de départ à la retraite 2026 (privé) : barème et solde de tout compte](https://baremepaie.com/guides/solde-de-tout-compte-depart-retraite-indemnite-2026): Départ volontaire (Art. D1237-1) vs mise à la retraite (Art. L1237-7), fiscalité et solde complet.
 
-## Méthodologie, Mentions légales & Confidentialité
+## Méthodologie, Mentions légales, Confidentialité & Sitemap
 
 - [À propos & Méthodologie 2026](https://baremepaie.com/a-propos): Présentation des sources officielles françaises (Code du travail, Légifrance, URSSAF, Unédic, SMIC) et limites des simulations.
-- [Mentions légales (LCEN)](https://baremepaie.com/mentions-legales): Éditeur, hébergement Cloudflare Pages, propriété intellectuelle et clause de non-responsabilité.
-- [Politique de confidentialité (RGPD)](https://baremepaie.com/politique-confidentialite): Traitement 100 % local sans serveur distant, gestion et suppression du `localStorage`, conformité RGPD et CNIL.
+- [Mentions légales (LCEN)](https://baremepaie.com/mentions-legales): Éditeur indépendant (non affilié à l'État français, URSSAF, CAF ou impots.gouv.fr), contact (contact@baremepaie.com), hébergement Cloudflare Pages et limitation de responsabilité.
+- [Politique de confidentialité (RGPD)](https://baremepaie.com/politique-confidentialite): Traitement 100 % local (zéro envoi serveur), gestion et suppression du `localStorage`, conformité RGPD/CNIL et architecture prête CMP (TCF 2.2).
+- [Sitemap XML](https://baremepaie.com/sitemap.xml): Plan du site XML complet listant les 51 URLs canoniques (calculateurs, guides pratiques 2026 et pages légales).
 
