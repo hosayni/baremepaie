@@ -330,19 +330,25 @@ export function TrustPages({ activePage, onNavigateTab }: TrustPagesProps) {
 
             <section className="space-y-1.5">
               <h3 className="text-sm font-semibold text-slate-900">
-                3. Nature indicative des calculs &amp; responsabilité
+                3. Nature indicative des calculs &amp; limitation de responsabilité
               </h3>
               <p>
-                Les calculateurs, barèmes, exemples et contenus éditoriaux proposés sur BarèmePaie sont
-                fournis à titre strictement informatif et indicatif. Ils ne constituent en aucun cas un
-                conseil juridique, fiscal, social ou comptable personnalisé et ne sauraient se substituer
-                à un bulletin de paie officiel, une attestation France Travail, un expert-comptable ou un
-                avocat spécialisé en droit du travail.
+                <strong>baremepaie.com</strong> est un éditeur indépendant,{' '}
+                <strong>
+                  non affilié à l&apos;État français, à l&apos;URSSAF, à la CAF, à France Travail, à
+                  la CPAM (Ameli) ou à impots.gouv.fr
+                </strong>
+                . Les calculateurs, barèmes, exemples et contenus éditoriaux proposés sur BarèmePaie
+                sont fournis à titre purement indicatif sur la base des barèmes publics 2026. Ils ne
+                constituent en aucun cas un bulletin de paie officiel, une attestation administrative
+                ou un conseil juridique, fiscal, social ou comptable personnalisé.
               </p>
               <p>
-                Malgré le soin apporté à la mise à jour régulière des barèmes français (SMIC, URSSAF, Unédic,
-                Code du travail), l&apos;éditeur ne peut être tenu responsable des erreurs, omissions ou
-                décisions prises sur la seule base des résultats affichés.
+                Vérifiez toujours vos calculs auprès de votre employeur, de votre expert-comptable
+                ou des organismes officiels (URSSAF, impots.gouv.fr, CAF, Service-Public.fr). Malgré
+                le soin apporté à la mise à jour régulière des barèmes français, l&apos;éditeur
+                décline toute responsabilité en cas d&apos;erreur, d&apos;omission, de spécificité
+                conventionnelle ou de décision prise sur la seule base des résultats affichés.
               </p>
             </section>
 
@@ -395,14 +401,17 @@ export function TrustPages({ activePage, onNavigateTab }: TrustPagesProps) {
           <div className="p-6 space-y-6 text-sm text-slate-600 leading-relaxed">
             <section className="space-y-1.5">
               <h3 className="text-sm font-semibold text-slate-900">
-                1. Aucune collecte serveur de vos données salariales
+                1. Aucune collecte serveur de vos données salariales (100 % local)
               </h3>
               <p>
-                BarèmePaie fonctionne entièrement côté client dans votre navigateur. Tous les montants et
-                informations que vous saisissez (salaires bruts ou nets, horaires de travail, ancienneté,
-                dates de préavis, indemnités, noms de projet ou de salarié) sont calculés localement sur
-                votre appareil. <strong>Aucune donnée saisie n&apos;est envoyée, enregistrée ou revendue sur
-                un serveur distant.</strong>
+                BarèmePaie fonctionne entièrement côté client dans votre navigateur.{' '}
+                <strong>
+                  100 % des saisies restent en local dans votre navigateur (zéro envoi serveur)
+                </strong>{' '}
+                : tous les montants et informations que vous saisissez (salaires bruts ou nets,
+                horaires de travail, ancienneté, dates de préavis, indemnités, noms de projet ou de
+                salarié) sont calculés uniquement sur votre appareil et ne sont jamais transmis,
+                enregistrés ni revendus à un serveur distant.
               </p>
             </section>
 
@@ -440,16 +449,28 @@ export function TrustPages({ activePage, onNavigateTab }: TrustPagesProps) {
 
             <section className="space-y-1.5">
               <h3 className="text-sm font-semibold text-slate-900">
-                3. Cookies, mesure d&apos;audience et partenaires techniques
+                3. Cookies, mesure d&apos;audience, CMP (TCF 2.2) et liens partenaires
               </h3>
               <p>
                 BarèmePaie ne requiert aucun compte utilisateur et ne dépose pas de cookie de suivi
-                publicitaire sans votre consentement préalable. Si une mesure d&apos;audience agrégée sans
-                cookie (telle que Cloudflare Web Analytics) est activée, elle ne collecte aucune donnée
-                nominative ni empreinte individuelle, conformément à l&apos;exemption CNIL. En cas
-                d&apos;intégration ultérieure de services tiers nécessitant des cookies (par exemple régie
-                publicitaire), un bandeau de recueil de consentement conforme au RGPD vous permettra
-                d&apos;accepter ou de refuser librement.
+                publicitaire sans votre consentement préalable. Si une mesure d&apos;audience agrégée
+                sans cookie (telle que Cloudflare Web Analytics) est activée, elle ne collecte aucune
+                donnée nominative ni empreinte individuelle, conformément à l&apos;exemption CNIL.
+              </p>
+              <p>
+                L&apos;architecture technique du site est prête pour l&apos;intégration d&apos;une{' '}
+                <strong>
+                  bannière de gestion du consentement (CMP) conforme au standard IAB TCF 2.2
+                </strong>{' '}
+                et aux recommandations de la CNIL préalablement à toute activation de régie
+                publicitaire, vous permettant d&apos;accepter, de paramétrer ou de refuser librement
+                les traceurs. Le cas échéant, les liens partenaires ou sponsorisés sont identifiés
+                explicitement par la mention « Lien partenaire · Publicité » et munis de
+                l&apos;attribut{' '}
+                <span className="font-mono text-xs text-slate-800">
+                  rel=&quot;sponsored noopener noreferrer&quot;
+                </span>
+                .
               </p>
             </section>
 

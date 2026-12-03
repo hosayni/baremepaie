@@ -3,6 +3,7 @@ import { ChevronDown, Printer, Search, X } from 'lucide-react';
 import type { DepartureType } from './components/RuptureSoldeCalculator';
 import { GuideFaq } from './components/GuideFaq';
 import { GuidesHub } from './components/GuidesHub';
+import { ToolDisclaimer } from './components/ToolDisclaimer';
 import { TrustPages } from './components/TrustPages';
 import { getGuideBySlug } from './data/guidesData';
 import {
@@ -1177,6 +1178,8 @@ export default function App() {
 
               {activeTab === 'jours-ouvres' && <JoursOuvresCalculator />}
             </Suspense>
+
+            <ToolDisclaimer />
 
             {/* SEO & GEO Editorial Guide, Reference Table & FAQ */}
             <GuideFaq

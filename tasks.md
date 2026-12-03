@@ -383,9 +383,19 @@ Validé par **Semrush Pro SERP Analysis (29/11/2026)** :
 
 > **Écartés (ne pas perdre de temps)** : `calcul frais kilometrique` (Top 10 verrouillé DR 80–91 : `impots.gouv.fr`, `qonto.com`, `economie.gouv.fr`), `rupture conventionnelle btp` (<100 vol), `solde de tout compte décès` (<100 vol).
 
+### Vague 5B — Silo Indépendants & Facturation (Backlog)
+- [ ] **`/calculateur-marge-commerciale`** + guide pratique associé
+- [ ] **`/calculateur-tva`** + guide pratique associé
+- [ ] **`/generateur-facture-freelance`** + guide pratique associé
+
+### Passe de sécurisation juridique & conformité
+- [x] **Créer `src/components/ToolDisclaimer.tsx` et l'intégrer dans `src/App.tsx`** sous le calculateur actif (routes calculateurs uniquement, sans duplication dans `scripts/prerender-routes.ts`).
+- [x] **Mettre à jour `src/components/PartnerCallout.tsx`** : badge `Lien partenaire · Publicité` + attributs forcés `rel="sponsored noopener noreferrer"` et `target="_blank"` sur tous les liens sortants affiliés.
+- [x] **Renforcer `src/components/TrustPages.tsx`** : clause « Nature indicative des calculs & limitation de responsabilité » (non-affiliation État / URSSAF / CAF / impots.gouv.fr) dans `/mentions-legales` et mention explicite du traitement 100 % local + architecture prête pour une CMP conforme IAB TCF 2.2 dans `/politique-confidentialite`.
+
 ## 7. Checklist de Validation avant chaque Push GitHub
 
 - [ ] `npm run lint` (`tsc --noEmit`) → **0 erreur TypeScript**.
-- [ ] `npm run build` → génère `dist/` + **1 fichier `index.html` pré-rendu par route** (vérifier `dist/calculateur-salaire-interim/index.html` contient le bon `<title>` et `<link rel="canonical">`).
-- [ ] `public/sitemap.xml` et `public/llms.txt` à jour avec le nombre exact d'URLs.
+- [ ] `npm run build` → génère `dist/` + **1 fichier `.html` plat pré-rendu par route (sans trailing slash)** : `dist/index.html` pour `/` et `dist/<route>.html` pour chaque sous-page (ex. `dist/calculateur-salaire-interim.html`, `dist/guides.html`, `dist/guides/<slug>.html`), contenant le bon `<title>` et `<link rel="canonical">`.
+- [ ] `dist/sitemap.xml` (et `public/sitemap.xml` / `public/llms.txt`) à jour avec le nombre exact d'URLs sans trailing slash.
 - [ ] Après déploiement Cloudflare Pages : vérifier 2 URLs en navigation privée (`Ctrl+U` afficher le code source HTML brut pour confirmer le prerendering) → soumettre `sitemap.xml` dans **Google Search Console** + demander indexation des nouvelles pages.
