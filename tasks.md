@@ -373,7 +373,7 @@ Validé par **Semrush Pro SERP Analysis (29/11/2026)** :
 
 | Outil / Feature à créer | Volume / CPC (Semrush FR) | Trafic `travail-industrie.com` (0 BL) | Priorité |
 | :--- | :--- | :--- | :--- |
-| **Simulateur Prime d'activité 2026** (`/calculateur-prime-activite`) | **4 400+** (13K+ cluster) · KD 18 % · **CPC $4.48** | **10.8K / mois** (0 BL) | **#1 Scaling** |
+| **Simulateur Prime d'activité 2026** (`/calculateur-prime-activite`) | **4 400+** (13K+ cluster) · KD 18 % · **CPC $4.48** | **10.8K / mois** (0 BL) | **#1 Scaling** `[x]` |
 | **Simulateur APL 2026** (`/calculateur-apl`) | **135K + 74K** · **CPC $0.88** | **9.5K / mois** (0 BL) | **#2 Scaling** |
 | **Calendriers "Dates de versement 2026"** (4 pages statiques : France Travail, Paie fonctionnaires, Agirc-Arrco, CNRACL) | Fort trafic récurrent mensuel | **~6.0K / mois** (0 BL) | **#3 Quick Win statique** |
 | **Simulateur Arrêt Maladie IJSS** (`/calculateur-arret-maladie-ijss`) | Plafond 1,4 SMIC 2026 | **1.0K / mois** (0 BL) | **#4** |

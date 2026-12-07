@@ -250,8 +250,17 @@ function renderGuideSectionHtml(section: GuideSection): string {
   const legalNoteHtml = section.legalNote
     ? `<p class="text-xs text-slate-500 pt-2 border-t border-slate-100 leading-relaxed">${escapeHtml(section.legalNote)}</p>`
     : '';
+  const legalSourcesHtml =
+    section.legalSources && section.legalSources.length > 0
+      ? `<ul class="space-y-1 pt-1 text-xs">${section.legalSources
+          .map(
+            (src) =>
+              `<li><a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer" class="text-[#002395] hover:underline">${escapeHtml(src.label)}</a></li>`,
+          )
+          .join('')}</ul>`
+      : '';
 
-  return `<section id="${escapeHtml(section.id)}" class="p-6 space-y-4"><h2 class="text-lg font-bold tracking-tight text-slate-900"><span class="font-mono text-[#002395] mr-2">${escapeHtml(section.number)}</span>${escapeHtml(section.heading)}</h2><div class="space-y-3 max-w-prose">${paragraphsHtml}</div>${bulletsHtml}${tableHtml}${exampleHtml}${legalNoteHtml}</section>`;
+  return `<section id="${escapeHtml(section.id)}" class="p-6 space-y-4"><h2 class="text-lg font-bold tracking-tight text-slate-900"><span class="font-mono text-[#002395] mr-2">${escapeHtml(section.number)}</span>${escapeHtml(section.heading)}</h2><div class="space-y-3 max-w-prose">${paragraphsHtml}</div>${bulletsHtml}${tableHtml}${exampleHtml}${legalNoteHtml}${legalSourcesHtml}</section>`;
 }
 
 function createStaticContent(

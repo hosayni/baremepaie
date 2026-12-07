@@ -76,6 +76,11 @@ const PreavisCalculator = lazy(() =>
     default: module.PreavisCalculator,
   })),
 );
+const PrimeActiviteCalculator = lazy(() =>
+  import('./components/PrimeActiviteCalculator').then((module) => ({
+    default: module.PrimeActiviteCalculator,
+  })),
+);
 const PrimeAncienneteCalculator = lazy(() =>
   import('./components/PrimeAncienneteCalculator').then((module) => ({
     default: module.PrimeAncienneteCalculator,
@@ -230,6 +235,11 @@ const MORE_DESKTOP_GROUPS: Array<{
         desc: 'Métallurgie A1–E10 & conventions',
       },
       {
+        key: 'prime-activite',
+        label: 'Prime d’activité 2026',
+        desc: 'Barème CAF avril 2026 & Net Social',
+      },
+      {
         key: 'conges-assmat',
         label: 'Congés payés Assmat',
         desc: 'Année incomplète, 10% & Pajemploi',
@@ -302,6 +312,7 @@ const MOBILE_TOOL_GROUPS: Array<{
       'conges-rtt',
       'conges-assmat',
       'conge-maternite',
+      'prime-activite',
       'rtt',
       'preavis-demission',
       'preavis-licenciement',
@@ -356,7 +367,14 @@ const TOOL_SEARCH_GROUPS: Array<{ heading: string; keys: ActiveTab[] }> = [
   },
   {
     heading: 'Aides CAF & Famille',
-    keys: ['conges-rtt', 'conges-assmat', 'conge-maternite', 'temps-partiel-therapeutique', 'rtt'],
+    keys: [
+      'prime-activite',
+      'conges-rtt',
+      'conges-assmat',
+      'conge-maternite',
+      'temps-partiel-therapeutique',
+      'rtt',
+    ],
   },
 ];
 
@@ -367,6 +385,7 @@ const TOOL_SEARCH_TERMS: Partial<Record<ActiveTab, string>> = {
   'conges-assmat': 'nounou pajemploi assistante maternelle simulation',
   'conge-maternite': 'grossesse dpa accouchement ijss cpam prenatal postnatal pathologique',
   'temps-partiel-therapeutique': 'mi-temps therapeutique arret maladie ijss cpam 1.4 smic',
+  'prime-activite': 'prime activite caf montant net social apl bonification parent isole etudiant apprenti 2026',
   'chomage-are': 'allocation chômage france travail',
   'salaire-interim': 'intérimaire ifm icp panier',
   'tjm-freelance': 'micro entrepreneur urssaf revenu indépendant',
@@ -390,6 +409,7 @@ const FOOTER_GROUPS: Array<{ heading: string; keys: ActiveTab[] }> = [
       'tjm-freelance',
       'eurl-sasu',
       'temps-partiel-therapeutique',
+      'prime-activite',
       'conges-rtt',
       'conges-assmat',
       'conge-maternite',
@@ -803,6 +823,7 @@ export default function App() {
     activeTab === 'eurl-sasu' ||
     activeTab === 'conge-maternite' ||
     activeTab === 'temps-partiel-therapeutique' ||
+    activeTab === 'prime-activite' ||
     isRuptureRoute;
 
   return (
@@ -1171,6 +1192,8 @@ export default function App() {
               {activeTab === 'temps-partiel-therapeutique' && (
                 <TempsPartielTherapeutiqueCalculator />
               )}
+
+              {activeTab === 'prime-activite' && <PrimeActiviteCalculator />}
 
               {activeTab === 'centiemes' && <CentiemesConverter />}
 

@@ -440,6 +440,22 @@ function GuideArticleView({
                 {section.legalNote && (
                   <p className="text-xs text-slate-500 leading-relaxed pt-1">{section.legalNote}</p>
                 )}
+                {section.legalSources && section.legalSources.length > 0 && (
+                  <ul className="space-y-1 pt-1 text-xs">
+                    {section.legalSources.map((src) => (
+                      <li key={src.url}>
+                        <a
+                          href={src.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[#002395] hover:underline"
+                        >
+                          {src.label} ↗
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </section>
             ))}
           </div>

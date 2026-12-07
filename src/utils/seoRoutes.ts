@@ -21,6 +21,7 @@ export type ActiveTab =
   | 'tjm-freelance'
   | 'eurl-sasu'
   | 'temps-partiel-therapeutique'
+  | 'prime-activite'
   | 'centiemes'
   | 'durations'
   | 'jours-ouvres'
@@ -124,7 +125,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
           'Le salaire net avant impôt correspond au brut diminué des cotisations salariales (~22% non-cadre, ~25% cadre). Le net versé sur votre compte bancaire déduit ensuite votre taux de prélèvement à la source (PAS).',
       },
     ],
-    relatedTabs: ['tjm-freelance', 'salaire-interim', 'temps-partiel-therapeutique', 'chomage-are'],
+    relatedTabs: ['tjm-freelance', 'salaire-interim', 'temps-partiel-therapeutique', 'chomage-are', 'prime-activite'],
   },
   'conges-rtt': {
     tab: 'conges-rtt',
@@ -453,7 +454,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
           'Si vous placez votre IFM (10 %) sur le CET de votre agence d’intérim (Adecco, Manpower, Randstad, Synergie…), elle n’est pas versée sur votre virement mensuel mais épargnée en brut (avec rémunération selon l’accord d’agence). L’ICP de 10 % reste néanmoins calculée sur la base Brut + IFM.',
       },
     ],
-    relatedTabs: ['solde-cdd', 'heures-sup', 'brut-net', 'week'],
+    relatedTabs: ['solde-cdd', 'heures-sup', 'brut-net', 'week', 'prime-activite'],
   },
   'tjm-freelance': {
     tab: 'tjm-freelance',
@@ -826,6 +827,50 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     ],
     relatedTabs: ['brut-net', 'conge-maternite', 'conges-rtt', 'chomage-are'],
   },
+  'prime-activite': {
+    tab: 'prime-activite',
+    path: '/calculateur-prime-activite',
+    navLabel: 'Prime d’activité 2026',
+    title: 'Simulateur Prime d’activité 2026 (Barème CAF avril 2026) – BarèmePaie',
+    description:
+      'Calculez gratuitement votre Prime d’activité 2026 (Décret n° 2026-222) : montant forfaitaire 638,28 €, bonification individuelle jusqu’à 240,63 €, forfait logement, parent isolé et Montant Net Social.',
+    h1: 'Simulateur Prime d’activité 2026 (Barème CAF officiel)',
+    subtitleParts: [
+      'Décret n° 2026-222 (avril 2026 – mars 2027)',
+      'Base 638,28 € · Bonification max 240,63 €',
+      'Calcul sur Montant Net Social · Export CSV & PDF',
+    ],
+    geoSummary:
+      'Selon le Décret n° 2026-222 du 30 mars 2026 (barème CAF avril 2026–mars 2027), la Prime d’activité est égale à (Montant forfaitaire 638,28 € pour une personne seule + 59,85 % des revenus professionnels + bonification individuelle jusqu’à 240,63 € entre 726,29 € et 1 698,78 €) moins l’ensemble des ressources du foyer et le forfait logement (76,59 €, 153,19 € ou 189,57 €), avec versement à partir de 15 €/mois et seuil étudiant/apprenti à 1 117,26 €/mois.',
+    routeFaqs: [
+      {
+        question: 'Comment calculer la Prime d’activité en 2026 selon le barème CAF ?',
+        answer:
+          'La formule légale (Décret n° 2026-222) additionne le montant forfaitaire de base (638,28 € pour une personne seule, 957,42 € pour un couple), 59,85 % des revenus professionnels du foyer et les bonifications individuelles (jusqu’à 240,63 € par actif), puis soustrait la totalité des ressources du foyer (revenus pro, autres aides/pensions et forfait logement si APL ou propriétaire sans prêt). Si le résultat est inférieur à 15 €, la prime n’est pas versée.',
+      },
+      {
+        question: 'Quel montant de salaire déclarer à la CAF : net à payer ou Montant Net Social ?',
+        answer:
+          'Vous devez impérativement utiliser le Montant Net Social (MNS) inscrit sur votre bulletin de paie et pré-rempli dans votre déclaration trimestrielle CAF. Il correspond au brut diminué des cotisations sociales obligatoires (incluant la part patronale de mutuelle en réintégration sociale, mais avant prélèvement à la source et avant saisie sur salaire ou titres-restaurant).',
+      },
+      {
+        question: 'Comment fonctionne la bonification individuelle de 240,63 € en 2026 ?',
+        answer:
+          'Calculée séparément pour chaque travailleur du foyer, la bonification individuelle est nulle en dessous de 726,29 € de revenu professionnel mensuel (59 × SMIC horaire), augmente de manière linéaire jusqu’à 1 698,78 € (138 × SMIC), puis atteint son plafond de 240,63 €/mois à partir de 1 698,78 €.',
+      },
+      {
+        question: 'Quand le forfait logement est-il déduit de la Prime d’activité ?',
+        answer:
+          'Si vous percevez une aide au logement (APL, ALF, ALS), êtes logé gratuitement ou êtes propriétaire sans prêt immobilier en cours, la CAF déduit un forfait logement de 76,59 € (1 personne), 153,19 € (2 personnes) ou 189,57 € (3 personnes ou plus). Ce forfait n’est pas déduit si vous payez un loyer sans APL ou remboursez un crédit immobilier.',
+      },
+      {
+        question: 'Un étudiant ou apprenti peut-il toucher la Prime d’activité en 2026 ?',
+        answer:
+          'Oui, à condition de percevoir un revenu professionnel mensuel (Montant Net Social) supérieur à 1 117,26 € sur chacun des 3 mois de la période de référence, ou d’assumer seul la charge d’au moins un enfant (statut de parent isolé ouvrant droit à la majoration de 819,63 € + 273,21 € par enfant).',
+      },
+    ],
+    relatedTabs: ['brut-net', 'salaire-interim', 'conge-maternite', 'chomage-are'],
+  },
 };
 
 export function resolveTabFromPath(pathname: string): ActiveTab {
@@ -849,6 +894,7 @@ export function resolveTabFromPath(pathname: string): ActiveTab {
   if (normalized === '/calculateur-tjm-freelance') return 'tjm-freelance';
   if (normalized === '/calculateur-eurl-sasu') return 'eurl-sasu';
   if (normalized === '/calculateur-temps-partiel-therapeutique') return 'temps-partiel-therapeutique';
+  if (normalized === '/calculateur-prime-activite') return 'prime-activite';
   if (normalized === '/convertisseur-heures-centiemes') return 'centiemes';
   if (normalized === '/calculateur-duree') return 'durations';
   if (normalized === '/calculateur-jours-ouvres') return 'jours-ouvres';

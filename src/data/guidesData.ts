@@ -25,6 +25,7 @@ export interface GuideSection {
     result: string;
   };
   legalNote?: string;
+  legalSources?: Array<{ label: string; url: string }>;
 }
 
 export interface GuideFaqItem {
@@ -2297,6 +2298,154 @@ export const GUIDES_ARTICLES: GuideArticle[] = [
         question: 'Doit-on remettre un reçu pour solde de tout compte lors d’un départ à la retraite ?',
         answer:
           'Oui. L’employeur remet obligatoirement le certificat de travail, le dernier bulletin de paie et le reçu pour solde de tout compte (contestable pendant 6 mois après signature, ou 3 ans pour les rappels de salaire s’il n’est pas signé).',
+      },
+    ],
+  },
+  {
+    slug: 'calcul-prime-activite-2026-bareme-caf-montant-net-social',
+    title: 'Prime d’activité 2026 : barème CAF d’avril 2026, Montant Net Social et exemples chiffrés',
+    metaTitle: 'Calcul Prime d’activité 2026 : barème CAF et Montant Net Social | BarèmePaie',
+    metaDescription:
+      'Tout savoir sur le calcul de la Prime d’activité 2026 (Décret n° 2026-222) : montant forfaitaire 638,28 €, bonification jusqu’à 240,63 €, forfait logement, Montant Net Social et 2 exemples chiffrés.',
+    excerpt:
+      'Depuis le 1er avril 2026 (Décret n° 2026-222), le barème CAF de la Prime d’activité retient une base de 638,28 €, une part de 59,85 % des revenus professionnels, une bonification maximale de 240,63 € et le Montant Net Social pré-rempli.',
+    category: 'Salaires & Impôts',
+    readingTimeMin: 6,
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-07',
+    updatedLabel: 'Décembre 2026',
+    keyBenchmark: 'Base 638,28 € · +59,85 % rev. pro · Bonif. max 240,63 € · Seuil versement 15 €',
+    primaryKeyword: 'calcul prime d activite 2026',
+    primaryTool: {
+      tab: 'prime-activite',
+      label: 'Simuler ma Prime d’activité 2026',
+      description:
+        'Estimez votre prime mensuelle et trimestrielle en 10 secondes avec les montants forfaitaires, la bonification individuelle et le forfait logement d’avril 2026.',
+    },
+    relatedToolTabs: ['prime-activite', 'brut-net', 'salaire-interim', 'conge-maternite'],
+    takeaway:
+      'Pour la période du 1er avril 2026 au 31 mars 2027 (Décret n° 2026-222), la Prime d’activité se calcule sur le Montant Net Social via la formule : (Montant forfaitaire [638,28 € seul, 957,42 € couple] + 59,85 % × revenus pro + bonification individuelle jusqu’à 240,63 € par actif) − (revenus pro + autres ressources + forfait logement). Elle n’est pas versée en dessous de 15 €/mois.',
+    sections: [
+      {
+        id: 'formule-et-montant-forfaitaire-2026',
+        number: '01.',
+        heading: 'Formule légale 2026 et barème des montants forfaitaires CAF',
+        paragraphs: [
+          'La Prime d’activité est calculée par la CAF ou la MSA chaque trimestre à partir de la moyenne mensuelle de vos ressources des 3 mois précédents, puis versée à montant constant pendant les 3 mois suivants.',
+          'La formule réglementaire applicable du 1er avril 2026 au 31 mars 2027 est : Prime = (Montant forfaitaire [éventuellement majoré pour parent isolé] + 59,85 % × Revenus professionnels du foyer + Bonifications individuelles) − (Revenus professionnels + Autres ressources + Forfait logement si applicable).',
+        ],
+        table: {
+          caption: 'Montants forfaitaires mensuels de la Prime d’activité (1er avril 2026 – 31 mars 2027)',
+          headers: ['Composition du foyer', 'Barème non majoré', 'Majoration parent isolé', 'Enfant suppl. (≥ 3e)'],
+          rows: [
+            ['0 enfant (ou grossesse isolée)', '638,28 € (seul) · 957,42 € (couple)', '819,63 € (grossesse)', '—'],
+            ['1 enfant à charge', '957,42 € (seul) · 1 148,90 € (couple)', '1 092,84 €', '—'],
+            ['2 enfants à charge', '1 148,90 € (seul) · 1 340,38 € (couple)', '1 366,05 €', '+255,31 € (base) / +273,21 € (isolé)'],
+            ['3 enfants à charge', '1 404,21 € (seul) · 1 595,69 € (couple)', '1 639,26 €', '+255,31 € (base) / +273,21 € (isolé)'],
+          ],
+        },
+        legalNote:
+          'Sources officielles & références légales (2026) : Décret n° 2026-222 du 30 mars 2026 (barèmes en vigueur du 1er avril 2026 au 31 mars 2027) et articles L842-3 et D843-1 du Code de la sécurité sociale.',
+        legalSources: [
+          {
+            label: "CAF — Barème officiel Prime d'activité (1er avril 2026)",
+            url: 'https://www.caf.fr/professionnels/offres-et-services/accompagnement-des-allocataires/bareme-prime-d-activite',
+          },
+          {
+            label: "Service-Public.gouv.fr — Fiche Prime d'activité (F2882)",
+            url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F2882',
+          },
+          {
+            label: 'Economie.gouv.fr — Conditions et calcul 2026',
+            url: 'https://www.economie.gouv.fr/particuliers/vie-en-entreprise/prime-dactivite-pouvez-vous-en-beneficier',
+          },
+        ],
+      },
+      {
+        id: 'bonification-et-forfait-logement-2026',
+        number: '02.',
+        heading: 'Bonification individuelle (max 240,63 €) et forfait logement 2026',
+        paragraphs: [
+          'En plus des 59,85 % appliqués sur les revenus d’activité du foyer, chaque travailleur perçoit une bonification individuelle dès que son revenu professionnel atteint 59 × SMIC horaire (soit 726,29 €/mois avec le SMIC horaire à 12,31 €). Elle croît linéairement jusqu’à 138 × SMIC (1 698,78 €/mois), où elle atteint son plafond de 240,63 €/mois.',
+          'Par ailleurs, si le foyer perçoit une aide au logement (APL, ALF, ALS), est logé gratuitement ou est propriétaire sans prêt immobilier en cours, la CAF déduit un forfait logement mensuel fixe selon la taille du foyer.',
+        ],
+        table: {
+          caption: 'Bonification individuelle par actif et forfait logement déduit (barème 2026)',
+          headers: ['Critère / Tranche 2026', 'Règle de calcul CAF', 'Montant mensuel 2026'],
+          rows: [
+            ['Bonification : revenu < 726,29 €/mois', 'En dessous de 59 × SMIC horaire', '0,00 € / actif'],
+            ['Bonification : 726,29 € à 1 698,78 €', 'Interpolation linéaire : 240,63 × (rev − 726,29) ÷ 972,49', 'De 0,01 € à 240,62 € / actif'],
+            ['Bonification : revenu ≥ 1 698,78 €/mois', 'Plafond atteint dès 138 × SMIC horaire', '240,63 € / actif (max)'],
+            ['Forfait logement : 1 personne', 'Déduit uniquement si APL, logé gratuit ou proprio sans prêt', '− 76,59 € / mois'],
+            ['Forfait logement : 2 personnes', 'Couple sans enfant ou parent + 1 enfant', '− 153,19 € / mois'],
+            ['Forfait logement : 3 personnes ou plus', 'Couple + 1 enfant ou plus / personne seule + 2 enfants ou plus', '− 189,57 € / mois'],
+          ],
+        },
+      },
+      {
+        id: 'montant-net-social-et-etudiants',
+        number: '03.',
+        heading: 'Montant Net Social (MNS), conditions étudiants/apprentis et seuil de 15 €',
+        paragraphs: [
+          'Depuis 2024 et généralisé en 2026 dans la déclaration trimestrielle pré-remplie CAF, le revenu salarié à retenir est exclusivement le Montant Net Social affiché sur votre bulletin de paie.',
+        ],
+        bullets: [
+          'Montant Net Social (MNS) ≠ Net à payer : le MNS est calculé avant prélèvement à la source (PAS), avant retenues titres-restaurant ou saisie sur salaire, mais intègre la part salariale (et patronale en réintégration) des cotisations sociales légales.',
+          'Étudiants, apprentis et stagiaires : pour être éligible sans être parent isolé, chaque mois de la période de référence doit afficher un revenu professionnel supérieur à 1 117,26 € net social.',
+          'Seuil minimal de versement : si le calcul final aboutit à un montant strictement inférieur à 15 € par mois, la Prime d’activité n’est pas versée (0 €).',
+          'Revenu d’activité obligatoire : un foyer sans aucun revenu professionnel (0 €) ne peut pas percevoir la Prime d’activité.',
+        ],
+      },
+      {
+        id: 'exemples-chiffres-prime-activite-2026',
+        number: '04.',
+        heading: 'Deux exemples chiffrés complets (barème avril 2026)',
+        paragraphs: [
+          'Voici deux cas concrets comparant une personne seule au SMIC sans APL et un couple avec 1 enfant percevant les APL.',
+        ],
+        table: {
+          caption: 'Détail comparatif : Célibataire SMIC sans APL vs Couple + 1 enfant avec APL (2026)',
+          headers: ['Poste de calcul CAF', 'Ex. 1 : Célibataire (1 480 € MNS, sans APL)', 'Ex. 2 : Couple + 1 enf. (1 500 € + 1 200 €, avec APL)'],
+          rows: [
+            ['Montant forfaitaire retenu', '638,28 € (1 pers.)', '1 148,90 € (couple + 1 enf.)'],
+            ['+ 59,85 % des revenus pro', '+ 885,78 € (59,85 % × 1 480 €)', '+ 1 615,95 € (59,85 % × 2 700 €)'],
+            ['+ Bonification(s) individuelle(s)', '+ 186,50 € (actif 1)', '+ 308,65 € (191,44 € + 117,21 €)'],
+            ['− Revenus professionnels', '− 1 480,00 €', '− 2 700,00 €'],
+            ['− Forfait logement CAF', '0,00 € (sans APL)', '− 189,57 € (3 personnes avec APL)'],
+            ['= Prime mensuelle versée (et trimestrielle)', '230,56 € / mois (691,68 € / trim.)', '183,93 € / mois (551,79 € / trim.)'],
+          ],
+        },
+        example: {
+          title: 'Impact APL pour un célibataire à 1 480 € Montant Net Social (2026)',
+          lines: [
+            'Base forfaitaire (638,28 €) + 59,85 % revenu (885,78 €) + Bonification (186,50 €) = 1 710,56 €',
+            'Sans APL (ou proprio avec crédit) : 1 710,56 € − 1 480,00 € = 230,56 € / mois',
+            'Avec APL (forfait logement 1 pers. = 76,59 €) : 1 710,56 € − 1 480,00 € − 76,59 € = 153,97 € / mois',
+          ],
+          result: 'Versement trimestriel (× 3) : 691,68 € sans APL ou 461,91 € avec APL',
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: 'Quel est le montant maximum de la Prime d’activité pour une personne seule en 2026 ?',
+        answer:
+          'Pour une personne seule sans enfant et sans APL (ni autres ressources), le montant maximal est atteint juste avant la baisse liée à la déduction intégrale du revenu, autour de 726 € à 1 698 € : à titre d’exemple, à 726 € de Montant Net Social sans bonification, la prime vaut 638,28 − 40,15 % × 726 = 346,79 €, tandis qu’à 1 480 € (SMIC net social) avec la bonification de 186,50 €, elle atteint 230,56 €/mois.',
+      },
+      {
+        question: 'L’indemnité chômage ARE ou les pensions sont-elles déduites de la Prime d’activité ?',
+        answer:
+          'Oui. Les allocations chômage (ARE), les indemnités journalières (IJSS), les pensions alimentaires reçues et la plupart des autres revenus de remplacement sont déduits à 100 % des ressources du foyer, sans bénéficier de l’abattement de 59,85 % ni de la bonification individuelle.',
+      },
+      {
+        question: 'Quand le montant de ma Prime d’activité est-il révisé ?',
+        answer:
+          'Votre droit est calculé sur la moyenne des 3 mois déclarés lors de votre Déclaration Trimestrielle de Ressources (DTR) et reste fixe pendant les 3 mois suivants, même si votre salaire varie entre-temps, jusqu’à la DTR suivante.',
+      },
+      {
+        question: 'La Prime d’activité est-elle imposable à l’impôt sur le revenu ?',
+        answer:
+          'Non. La Prime d’activité est totalement exonérée d’impôt sur le revenu et de cotisations sociales ; elle n’entre pas dans le calcul de votre taux de prélèvement à la source.',
       },
     ],
   },

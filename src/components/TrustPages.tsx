@@ -70,6 +70,11 @@ const OFFICIAL_SOURCES = [
     benchmark: 'Plafond 2 613,83 €/mois (1,4 SMIC) · Max 42,97 € brut/j · Non-cumul',
   },
   {
+    domain: 'Prime d’activité (Barème avril 2026)',
+    reference: 'Décret n° 2026-222 du 30 mars 2026 · CAF / Service-Public.gouv.fr',
+    benchmark: 'Base 638,28 € · +59,85 % rev. pro · Bonif. max 240,63 € · Seuil 15 €',
+  },
+  {
     domain: 'Départ & Mise à la retraite / Syntec',
     reference: 'Code du travail Art. D1237-1, L1237-7 & CCN Syntec IDCC 1486',
     benchmark: 'Départ retraite 0,5 à 2 mois (≥ 10 ans) · Syntec Cadre 1/3 dès 2 ans',
@@ -93,6 +98,7 @@ const LOCAL_STORAGE_KEYS = [
   'baremepaie_conge_maternite_v1',
   'baremepaie_eurl_sasu_v1',
   'baremepaie_tpt_v1',
+  'baremepaie_prime_activite_v1',
 ];
 
 const FEATURED_TOOLS: ActiveTab[] = [
