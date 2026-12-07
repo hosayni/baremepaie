@@ -122,7 +122,12 @@ function createStructuredData(
     '@id': organizationId,
     name: 'BarèmePaie',
     url: `${SITE_ORIGIN}/`,
-    logo: `${SITE_ORIGIN}/logo.png`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_ORIGIN}/logo.png`,
+    },
+    description:
+      'Calculateurs de paie, temps de travail et droit social France 2026 (100 % local)',
   };
   const website = {
     '@type': 'WebSite',
@@ -176,10 +181,6 @@ function createStructuredData(
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'All',
       inLanguage: 'fr-FR',
-      areaServed: {
-        '@type': 'Country',
-        name: 'France',
-      },
       offers: {
         '@type': 'Offer',
         price: '0',
@@ -347,7 +348,9 @@ function createStaticContent(
           .join('')}</section>`
       : '';
 
-  return `<div class="min-h-screen flex flex-col bg-[#F6F7FB] text-slate-900">${headerHtml}<main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-7"><div class="space-y-1.5 max-w-3xl"><h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">${escapeHtml(title)}</h1>${subtitleHtml}${trustLineHtml}</div>${primaryBlockHtml}${faqContent}</main></div>`;
+  const footerHtml = `<footer class="border-t border-slate-200 bg-white mt-14 py-6 text-xs text-slate-500"><div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4"><p>© 2026 BarèmePaie · Calculs exécutés localement dans votre navigateur.</p><nav aria-label="Liens légaux et méthodologie" class="flex flex-wrap items-center gap-x-4 gap-y-1.5"><a href="/guides" class="text-slate-600 hover:text-[#002395] whitespace-nowrap">Guides pratiques 2026</a><a href="/a-propos" class="text-slate-600 hover:text-[#002395] whitespace-nowrap">À propos &amp; Méthodologie</a><a href="/mentions-legales" class="text-slate-600 hover:text-[#002395] whitespace-nowrap">Mentions légales</a><a href="/politique-confidentialite" class="text-slate-600 hover:text-[#002395] whitespace-nowrap">Confidentialité (RGPD)</a></nav></div></footer>`;
+
+  return `<div class="min-h-screen flex flex-col bg-[#F6F7FB] text-slate-900">${headerHtml}<main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-7"><div class="space-y-1.5 max-w-3xl"><h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">${escapeHtml(title)}</h1>${subtitleHtml}${trustLineHtml}</div>${primaryBlockHtml}${faqContent}</main>${footerHtml}</div>`;
 }
 
 function updatePageHtml(

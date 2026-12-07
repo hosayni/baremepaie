@@ -77,7 +77,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
           'Soustrayez vos pauses non rémunérées à votre amplitude quotidienne (heure de fin moins heure de début), additionnez les 5 à 7 jours de la semaine, puis comparez le total au seuil légal de 35 heures (151,67 heures mensuelles).',
       },
     ],
-    relatedTabs: ['heures-sup', 'salaire-interim', 'brut-net', 'centiemes'],
+    relatedTabs: ['heures-sup', 'salaire-interim', 'brut-net', 'centiemes', 'durations'],
   },
   'heures-sup': {
     tab: 'heures-sup',
@@ -101,7 +101,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
           'Sur une base légale de 35h hebdomadaires (à défaut d’accord de branche), les heures effectuées de la 36e à la 43e heure sont majorées à +25 %, et toutes les heures à partir de la 44e heure sont majorées à +50 %.',
       },
     ],
-    relatedTabs: ['week', 'salaire-interim', 'brut-net', 'rtt'],
+    relatedTabs: ['week', 'salaire-interim', 'brut-net', 'rtt', 'prime-anciennete'],
   },
   'brut-net': {
     tab: 'brut-net',
@@ -125,7 +125,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
           'Le salaire net avant impôt correspond au brut diminué des cotisations salariales (~22% non-cadre, ~25% cadre). Le net versé sur votre compte bancaire déduit ensuite votre taux de prélèvement à la source (PAS).',
       },
     ],
-    relatedTabs: ['tjm-freelance', 'salaire-interim', 'temps-partiel-therapeutique', 'chomage-are', 'prime-activite'],
+    relatedTabs: ['tjm-freelance', 'salaire-interim', 'temps-partiel-therapeutique', 'chomage-are', 'prime-activite', 'prime-anciennete'],
   },
   'conges-rtt': {
     tab: 'conges-rtt',
@@ -592,7 +592,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     geoSummary:
       'En France, les jours ouvrés couvrent les 5 jours travaillés (lundi–vendredi) hors fériés chômés, soit 17 à 23 jours/mois. Les jours ouvrables couvrent 6 jours (lundi–samedi) pour le décompte des congés payés.',
     routeFaqs: [],
-    relatedTabs: ['preavis-demission', 'rtt', 'tjm-freelance', 'conges-rtt'],
+    relatedTabs: ['preavis-demission', 'rtt', 'tjm-freelance', 'conges-rtt', 'durations'],
   },
   guides: {
     tab: 'guides',
