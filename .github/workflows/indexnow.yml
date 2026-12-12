@@ -1,0 +1,68 @@
+name: IndexNow Submit
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'scripts/**'
+      - 'index.html'
+  workflow_dispatch:
+
+jobs:
+  notify-indexnow:
+    runs-on: ubuntu-latest
+    env:
+      INDEXNOW_KEY: 74e23e80af11bc73db3ede1bb12245bc
+      SITE_HOST: baremepaie.com
+    steps:
+      - name: Wait for Cloudflare Pages deployment
+        run: sleep 90
+
+      - name: Fetch sitemap and notify IndexNow
+        run: |
+          set -euo pipefail
+
+          curl -fsSL "https://${SITE_HOST}/sitemap.xml" -o sitemap.xml
+
+          python3 - <<'PY'
+          import json, os, re
+
+          with open("sitemap.xml", encoding="utf-8") as f:
+              xml = f.read()
+
+          urls = re.findall(r"<loc>(.*?)</loc>", xml)
+          if not urls:
+              raise SystemExit("No URLs found in sitemap.xml")
+
+          key = os.environ["INDEXNOW_KEY"]
+          host = os.environ["SITE_HOST"]
+          payload = {
+              "host": host,
+              "key": key,
+              "keyLocation": f"https://{host}/{key}.txt",
+              "urlList": urls,
+          }
+          with open("payload.json", "w", encoding="utf-8") as f:
+              json.dump(payload, f)
+
+          print(f"Prepared IndexNow payload with {len(urls)} URLs")
+          PY
+
+          HTTP_CODE=$(curl -sS -o response.txt -w "%{http_code}" \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            --data-binary @payload.json)
+
+          echo "IndexNow HTTP status: ${HTTP_CODE}"
+          if [ -s response.txt ]; then
+            cat response.txt
+            echo ""
+          fi
+
+          if [ "${HTTP_CODE}" != "200" ] && [ "${HTTP_CODE}" != "202" ]; then
+            echo "IndexNow submission failed with HTTP ${HTTP_CODE}"
+            exit 1
+          fi
