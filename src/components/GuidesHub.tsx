@@ -15,7 +15,7 @@ import {
   GuideCategory,
   getGuideBySlug,
 } from '../data/guidesData';
-import { ActiveTab, ROUTE_SEO } from '../utils/seoRoutes';
+import { ActiveTab, ROUTE_SEO, resolveRouteFromPath } from '../utils/seoRoutes';
 
 interface GuidesHubProps {
   guideSlug: string | null;
@@ -297,6 +297,15 @@ function GuideArticleView({
     [article.slug],
   );
 
+  const handleInternalLinkClick = (href: string) => (e: MouseEvent) => {
+    const resolved = resolveRouteFromPath(href);
+    if (resolved.tab === 'guides') {
+      onOpenGuide(resolved.guideSlug, true)(e);
+      return;
+    }
+    onNavigateTab(resolved.tab, true)(e);
+  };
+
   return (
     <article aria-label={article.title} className="space-y-6">
       {/* Clean Breadcrumb Bar */}
@@ -425,7 +434,7 @@ function GuideArticleView({
 
                 {section.example && (
                   <div className="bg-slate-50/85 border border-slate-200/90 rounded-lg p-4 sm:p-5 space-y-2.5">
-                    <p className="text-xs font-semibold text-slate-900">{section.example.title}</p>
+                    <h3 className="text-xs font-semibold text-slate-900">{section.example.title}</h3>
                     <ul className="space-y-1 text-xs sm:text-sm text-slate-600 font-mono tabular-nums">
                       {section.example.lines.map((line, idx) => (
                         <li key={idx}>{line}</li>
@@ -435,6 +444,23 @@ function GuideArticleView({
                       {section.example.result}
                     </p>
                   </div>
+                )}
+
+                {section.relatedLinks && section.relatedLinks.length > 0 && (
+                  <ul className="space-y-1.5 pt-2 border-t border-slate-100 text-xs">
+                    {section.relatedLinks.map((link) => (
+                      <li key={link.href} className="text-slate-600">
+                        {link.context ? `${link.context} ` : ''}
+                        <a
+                          href={link.href}
+                          onClick={handleInternalLinkClick(link.href)}
+                          className="font-medium text-[#002395] hover:underline"
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 )}
 
                 {section.legalNote && (

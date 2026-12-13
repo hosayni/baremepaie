@@ -26,6 +26,7 @@ export interface GuideSection {
   };
   legalNote?: string;
   legalSources?: Array<{ label: string; url: string }>;
+  relatedLinks?: Array<{ label: string; href: string; context?: string }>;
 }
 
 export interface GuideFaqItem {
@@ -584,7 +585,7 @@ export const GUIDES_ARTICLES: GuideArticle[] = [
       label: 'Ouvrir le simulateur TJM Freelance 2026',
       description: 'Convertissez votre TJM en net mensuel (ou trouvez le TJM idéal) avec les taux BNC/BIC, ACRE et versement libératoire.',
     },
-    relatedToolTabs: ['tjm-freelance', 'brut-net', 'jours-ouvres'],
+    relatedToolTabs: ['tjm-freelance', 'marge-commerciale', 'eurl-sasu', 'brut-net', 'jours-ouvres'],
     takeaway:
       'En 2026, un freelance en micro-entreprise BNC (conseil, informatique, design) paie 25,6 % de cotisations URSSAF (+ 0,2 % CFP et éventuellement 2,2 % de versement libératoire), avec un plafond annuel de chiffre d’affaires fixé à 83 600 €.',
     sections: [
@@ -606,6 +607,18 @@ export const GUIDES_ARTICLES: GuideArticle[] = [
         },
         legalNote:
           'ACRE 2026 : pour les créations d’activité à compter du 1er juillet 2026, la réduction ACRE sur les cotisations sociales est de 25 % (contre 50 % pour les créations antérieures au 1er juillet 2026).',
+        relatedLinks: [
+          {
+            context: 'Pour vendre des produits ou fixer vos prix après cotisations :',
+            label: 'Calculateur Marge Commerciale 2027 (0 % TVA & URSSAF)',
+            href: '/calculateur-marge-commerciale',
+          },
+          {
+            context: 'Approfondir le calcul de rentabilité :',
+            label: 'Guide : Calcul marge commerciale, taux de marque et coefficient',
+            href: '/guides/calcul-marge-commerciale-taux-de-marque-coefficient',
+          },
+        ],
       },
       {
         id: 'grille-tjm-net-mensuel',
@@ -1781,7 +1794,7 @@ export const GUIDES_ARTICLES: GuideArticle[] = [
       label: 'Comparer Micro, EURL et SASU avec mon CA',
       description: 'Ajustez votre chiffre d’affaires, vos frais annuels et votre répartition rémunération/dividendes pour voir le statut le plus rentable.',
     },
-    relatedToolTabs: ['eurl-sasu', 'tjm-freelance', 'brut-net'],
+    relatedToolTabs: ['eurl-sasu', 'marge-commerciale', 'tjm-freelance', 'brut-net'],
     takeaway:
       'Sous le plafond de 83 600 € de CA et avec peu de frais (< 20 % du CA), la micro-entreprise reste imbattable en net immédiat malgré la hausse BNC à 25,6 % en 2026. Au-delà, l’EURL à l’IS (cotisations TNS ~45 % du net) permet généralement de conserver 6 % à 10 % de revenu net annuel en plus par rapport à la SASU à l’IS, tandis que la SASU se distingue par son statut assimilé salarié et ses dividendes exonérés de cotisations sociales (PFU 30 %).',
     sections: [
@@ -1804,6 +1817,18 @@ export const GUIDES_ARTICLES: GuideArticle[] = [
             ['Net total annuel estimé', '54 780 € (si éligible)', '~48 825 € (~4 069 €/mois)', '~44 256 € (~3 688 €/mois)'],
           ],
         },
+        relatedLinks: [
+          {
+            context: 'Calculez vos marges HT/TTC avant de choisir votre statut :',
+            label: 'Calculateur Marge Commerciale 2027 (Taux de marque & coefficient)',
+            href: '/calculateur-marge-commerciale',
+          },
+          {
+            context: 'Méthode complète :',
+            label: 'Guide : Calcul marge commerciale, taux de marque et TVA 2027',
+            href: '/guides/calcul-marge-commerciale-taux-de-marque-coefficient',
+          },
+        ],
       },
       {
         id: 'tns-eurl-vs-assimile-sasu',
@@ -2488,6 +2513,13 @@ export const GUIDES_ARTICLES: GuideArticle[] = [
           'Marge brute globale sur une période = Chiffre d’affaires HT − Coût d’achat HT des marchandises vendues (hors variations de stocks non vendus).',
           'Marge nette = Marge commerciale brute − Ensemble des charges fixes, frais généraux, dotations aux amortissements et charges financières.',
         ],
+        relatedLinks: [
+          {
+            context: 'Appliquez ces formules en ligne :',
+            label: 'Calculateur Marge Commerciale, Taux de Marque & Coefficient 2027',
+            href: '/calculateur-marge-commerciale',
+          },
+        ],
       },
       {
         id: 'taux-de-marge-vs-taux-de-marque',
@@ -2502,6 +2534,13 @@ export const GUIDES_ARTICLES: GuideArticle[] = [
           'Formule pour passer du taux de marque (M) au taux de marge (m) : m = M ÷ (1 − M) — ainsi, un taux de marque de 50 % équivaut à un taux de marge de 100 % (coefficient multiplicateur HT de 2,00).',
           'Formule pour passer du taux de marge (m) au taux de marque (M) : M = m ÷ (1 + m) — ainsi, un taux de marge de 50 % correspond à un taux de marque de 33,33 %.',
           'Pour fixer un prix de vente HT depuis un taux de marque cible (M < 100 %), divisez le coût d’achat HT par (1 − M / 100), et non en multipliant par (1 + M / 100).',
+        ],
+        relatedLinks: [
+          {
+            context: 'Pour fixer votre tarif journalier ou prestations de services :',
+            label: 'Simulateur TJM Freelance & Micro-entreprise URSSAF 2026',
+            href: '/calculateur-tjm-freelance',
+          },
         ],
       },
       {
@@ -2547,6 +2586,18 @@ export const GUIDES_ARTICLES: GuideArticle[] = [
           ],
           result: 'Marge commerciale HT : 30,00 € / unité · Taux de marge 75,00 % · Taux de marque 42,86 %',
         },
+        relatedLinks: [
+          {
+            context: 'Comparez l’impact de vos charges et de votre statut sur votre revenu net :',
+            label: 'Comparateur EURL, SASU vs Micro-entreprise',
+            href: '/calculateur-eurl-sasu',
+          },
+          {
+            context: 'Dossier complet sur les statuts d’indépendant :',
+            label: 'Guide : EURL, SASU ou Micro-entreprise (comparatif chiffré)',
+            href: '/guides/simulateur-eurl-sasu-micro-entreprise-comparatif-2026',
+          },
+        ],
         legalNote:
           'Sources officielles & références comptables et fiscales (2026–2027) : Bpifrance Création (taux de marque et de marge), article L442-5 du Code de commerce (revente à perte), Service-Public Entreprendre (réforme TVA au 1er janvier 2027) et Economie.gouv.fr (cotisations URSSAF micro-entreprise).',
         legalSources: [
@@ -2603,5 +2654,5 @@ export function getGuideBySlug(slug: string | null): GuideArticle | undefined {
 export function getGuidesForCalculator(tab: ActiveTab): GuideArticle[] {
   return GUIDES_ARTICLES.filter(
     (article) => article.primaryTool.tab === tab || article.relatedToolTabs.includes(tab),
-  ).slice(0, 3);
+  ).slice(0, 4);
 }
