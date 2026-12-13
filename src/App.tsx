@@ -71,6 +71,11 @@ const JoursOuvresCalculator = lazy(() =>
     default: module.JoursOuvresCalculator,
   })),
 );
+const MargeCommercialeCalculator = lazy(() =>
+  import('./components/MargeCommercialeCalculator').then((module) => ({
+    default: module.MargeCommercialeCalculator,
+  })),
+);
 const PreavisCalculator = lazy(() =>
   import('./components/PreavisCalculator').then((module) => ({
     default: module.PreavisCalculator,
@@ -230,6 +235,11 @@ const MORE_DESKTOP_GROUPS: Array<{
         desc: 'TNS vs assimilé salarié & IS 2026',
       },
       {
+        key: 'marge-commerciale',
+        label: 'Marge commerciale 2027',
+        desc: 'Taux de marge, marque & coef HT/TTC',
+      },
+      {
         key: 'prime-anciennete',
         label: 'Prime d’ancienneté',
         desc: 'Métallurgie A1–E10 & conventions',
@@ -303,6 +313,7 @@ const MOBILE_TOOL_GROUPS: Array<{
       'salaire-interim',
       'tjm-freelance',
       'eurl-sasu',
+      'marge-commerciale',
       'temps-partiel-therapeutique',
     ],
   },
@@ -350,7 +361,7 @@ const TOOL_SEARCH_GROUPS: Array<{ heading: string; keys: ActiveTab[] }> = [
   },
   {
     heading: 'Salaires & Indépendants',
-    keys: ['brut-net', 'prime-anciennete', 'salaire-interim', 'tjm-freelance', 'eurl-sasu'],
+    keys: ['brut-net', 'prime-anciennete', 'salaire-interim', 'tjm-freelance', 'eurl-sasu', 'marge-commerciale'],
   },
   {
     heading: 'Fin de contrat & Chômage',
@@ -390,6 +401,7 @@ const TOOL_SEARCH_TERMS: Partial<Record<ActiveTab, string>> = {
   'salaire-interim': 'intérimaire ifm icp panier',
   'tjm-freelance': 'micro entrepreneur urssaf revenu indépendant',
   'eurl-sasu': 'eurl sasu micro entreprise societe tns assimile salarie dividendes is pfu',
+  'marge-commerciale': 'marge commerciale brute taux de marque coefficient multiplicateur ht ttc tva 2027 micro entreprise',
   'rupture-conventionnelle': 'syntec cadre etam indemnite arret maladie',
   'rupture-solde': 'depart retraite mise retraite syntec',
   centiemes: 'base 60 base 100 minutes heures',
@@ -408,6 +420,7 @@ const FOOTER_GROUPS: Array<{ heading: string; keys: ActiveTab[] }> = [
       'salaire-interim',
       'tjm-freelance',
       'eurl-sasu',
+      'marge-commerciale',
       'temps-partiel-therapeutique',
       'prime-activite',
       'conges-rtt',
@@ -821,6 +834,7 @@ export default function App() {
     activeTab === 'brut-net' ||
     activeTab === 'tjm-freelance' ||
     activeTab === 'eurl-sasu' ||
+    activeTab === 'marge-commerciale' ||
     activeTab === 'conge-maternite' ||
     activeTab === 'temps-partiel-therapeutique' ||
     activeTab === 'prime-activite' ||
@@ -1188,6 +1202,8 @@ export default function App() {
               {activeTab === 'tjm-freelance' && <TjmFreelanceCalculator />}
 
               {activeTab === 'eurl-sasu' && <EurlSasuCalculator />}
+
+              {activeTab === 'marge-commerciale' && <MargeCommercialeCalculator />}
 
               {activeTab === 'temps-partiel-therapeutique' && (
                 <TempsPartielTherapeutiqueCalculator />

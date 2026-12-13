@@ -29,6 +29,7 @@
 - [Calculateur salaire Intérim (IFM 10% + ICP 10%)](https://baremepaie.com/calculateur-salaire-interim): Calcul exact en cascade (IFM 10% puis ICP 10% sur brut + IFM = +21% exact), heures sup +25%/+50% et estimation nette.
 - [Simulateur TJM Freelance & Micro-entrepreneur URSSAF 2026](https://baremepaie.com/calculateur-tjm-freelance): Conversion bidirectionnelle TJM ↔ Net mensuel lissé avec barèmes URSSAF 2026 (BNC 25,6%, BIC services 21,2%, vente 12,3%), plafonds CA 2026 (83 600 € / 203 100 €), ACRE (-25% / -50%) et versement libératoire.
 - [Simulateur Rémunération EURL / SASU vs Micro-entreprise 2026](https://baremepaie.com/calculateur-eurl-sasu): Comparatif net annuel/mensuel 2026 entre Micro-entreprise (25,6 % BNC / 21,2 % BIC), EURL à l'IS (TNS ~45 % + règle 10 % capital) et SASU à l'IS (assimilé salarié ~80 % + dividendes PFU 30 %), avec IS 15 % (≤ 42 500 €) puis 25 %.
+- [Calculateur Marge Commerciale 2027 : Taux de Marge, Marque & Coefficient](https://baremepaie.com/calculateur-marge-commerciale): Calcul 100 % local de la marge commerciale HT, taux de marge, taux de marque, coefficient multiplicateur HT/TTC (TVA 20 %, 10 %, 5,5 %, 2,1 % ou micro-entreprise 0 %) et fixation de prix depuis un objectif.
 - [Calculateur de jours ouvrés et fériés France](https://baremepaie.com/calculateur-jours-ouvres): Décompte des jours ouvrés (lun-ven), ouvrables (lun-sam) et calendaires avec les 11 jours fériés légaux français (13 en Alsace-Moselle).
 - [Convertisseur heures en centièmes](https://baremepaie.com/convertisseur-heures-centiemes): Conversion bidirectionnelle base 60 (HH:MM) ↔ base 100 (centièmes de paie) avec barème de référence.
 - [Calculatrice de durées et additions d'heures](https://baremepaie.com/calculateur-duree): Calcul d'écart entre deux heures (passage minuit inclus) et cumul addition/soustraction de plusieurs plages horaires.
@@ -83,11 +84,12 @@
 - [Temps partiel thérapeutique 2026 : calcul salaire et plafond IJSS 1,4 SMIC](https://baremepaie.com/guides/temps-partiel-therapeutique-salaire-ijss-2026): Part employeur + IJSS CPAM (max 42,97 € brut/j), écrêtement Art. L323-3 et prévoyance.
 - [Indemnité de départ à la retraite 2026 (privé) : barème et solde de tout compte](https://baremepaie.com/guides/solde-de-tout-compte-depart-retraite-indemnite-2026): Départ volontaire (Art. D1237-1) vs mise à la retraite (Art. L1237-7), fiscalité et solde complet.
 - [Prime d'activité 2026 : barème CAF, Montant Net Social et exemples](https://baremepaie.com/guides/calcul-prime-activite-2026-bareme-caf-montant-net-social): Formule avril 2026 (Décret n° 2026-222), tableaux montants forfaitaires, bonification 240,63 €, forfait logement et 2 cas chiffrés.
+- [Calcul marge commerciale 2027 : taux de marque, coefficient et TVA](https://baremepaie.com/guides/calcul-marge-commerciale-taux-de-marque-coefficient): Formules HT/TTC, différence taux de marge vs taux de marque, tableau des coefficients multiplicateurs, réforme TVA 2027 (suppression RSI) et micro-entreprise 0 %.
 
 ## Méthodologie, Mentions légales, Confidentialité & Sitemap
 
 - [À propos & Méthodologie 2026](https://baremepaie.com/a-propos): Présentation des sources officielles françaises (Code du travail, Légifrance, URSSAF, Unédic, SMIC) et limites des simulations.
 - [Mentions légales (LCEN)](https://baremepaie.com/mentions-legales): Éditeur indépendant (non affilié à l'État français, URSSAF, CAF ou impots.gouv.fr), contact (contact@baremepaie.com), hébergement Cloudflare Pages et limitation de responsabilité.
 - [Politique de confidentialité (RGPD)](https://baremepaie.com/politique-confidentialite): Traitement 100 % local (zéro envoi serveur), gestion et suppression du `localStorage`, conformité RGPD/CNIL et architecture prête CMP (TCF 2.2).
-- [Sitemap XML](https://baremepaie.com/sitemap.xml): Plan du site XML complet listant les 53 URLs canoniques (calculateurs, guides pratiques 2026 et pages légales).
+- [Sitemap XML](https://baremepaie.com/sitemap.xml): Plan du site XML complet listant les 55 URLs canoniques (calculateurs, guides pratiques 2026 et pages légales).
 

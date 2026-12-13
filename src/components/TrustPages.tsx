@@ -75,6 +75,11 @@ const OFFICIAL_SOURCES = [
     benchmark: 'Base 638,28 € · +59,85 % rev. pro · Bonif. max 240,63 € · Seuil 15 €',
   },
   {
+    domain: 'Marge commerciale, taux de marque & TVA 2027',
+    reference: 'Bpifrance Création · Code de commerce Art. L442-5 · Service-Public A19171',
+    benchmark: 'Calcul HT · TVA 20 / 10 / 5,5 / 2,1 / 0 % · Suppression RSI au 01/01/2027',
+  },
+  {
     domain: 'Départ & Mise à la retraite / Syntec',
     reference: 'Code du travail Art. D1237-1, L1237-7 & CCN Syntec IDCC 1486',
     benchmark: 'Départ retraite 0,5 à 2 mois (≥ 10 ans) · Syntec Cadre 1/3 dès 2 ans',
@@ -99,6 +104,7 @@ const LOCAL_STORAGE_KEYS = [
   'baremepaie_eurl_sasu_v1',
   'baremepaie_tpt_v1',
   'baremepaie_prime_activite_v1',
+  'baremepaie_marge_commerciale_v1',
 ];
 
 const FEATURED_TOOLS: ActiveTab[] = [

@@ -20,6 +20,7 @@ export type ActiveTab =
   | 'salaire-interim'
   | 'tjm-freelance'
   | 'eurl-sasu'
+  | 'marge-commerciale'
   | 'temps-partiel-therapeutique'
   | 'prime-activite'
   | 'centiemes'
@@ -483,7 +484,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
           'Additionnez votre revenu net mensuel souhaité et vos frais professionnels mensuels, divisez le tout par le taux de conservation après URSSAF/CFP/impôt (ex. 1 − 0,28 = 0,72 en BNC avec versement libératoire), puis divisez par votre nombre moyen de jours facturés par mois (souvent 17 à 19 jours).',
       },
     ],
-    relatedTabs: ['eurl-sasu', 'brut-net', 'jours-ouvres', 'chomage-are', 'salaire-interim'],
+    relatedTabs: ['eurl-sasu', 'marge-commerciale', 'brut-net', 'jours-ouvres', 'chomage-are', 'salaire-interim'],
   },
   'eurl-sasu': {
     tab: 'eurl-sasu',
@@ -522,7 +523,7 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
           'Les PME éligibles bénéficient du taux réduit d’IS à 15 % sur les premiers 42 500 € de bénéfice fiscal annuel, puis du taux normal de 25 % sur la fraction supérieure à 42 500 €.',
       },
     ],
-    relatedTabs: ['tjm-freelance', 'brut-net', 'chomage-are', 'salaire-interim'],
+    relatedTabs: ['tjm-freelance', 'marge-commerciale', 'brut-net', 'chomage-are', 'salaire-interim'],
   },
   centiemes: {
     tab: 'centiemes',
@@ -871,6 +872,45 @@ export const ROUTE_SEO: Record<ActiveTab, RouteSeoConfig> = {
     ],
     relatedTabs: ['brut-net', 'salaire-interim', 'conge-maternite', 'chomage-are'],
   },
+  'marge-commerciale': {
+    tab: 'marge-commerciale',
+    path: '/calculateur-marge-commerciale',
+    navLabel: 'Marge commerciale',
+    title: 'Calculateur Marge Commerciale 2027 : Taux de Marge, Marque & Coefficient – BarèmePaie',
+    description:
+      'Calculez gratuitement votre marge commerciale brute, taux de marge, taux de marque et coefficient multiplicateur HT/TTC en 2027 (TVA 20 %, 10 %, 5,5 % ou micro-entreprise 0 %).',
+    h1: 'Calculateur Marge Commerciale 2027 : Taux de Marge, Taux de Marque & Coefficient',
+    subtitleParts: [
+      'Marge HT, taux de marge & taux de marque',
+      'Coefficient multiplicateur HT / TTC',
+      'TVA 2027 (20 % à 0 % micro) & export CSV',
+    ],
+    geoSummary:
+      'En comptabilité française, la marge commerciale se calcule toujours hors taxes : Marge HT = Prix de vente HT − Coût d’achat HT. Le taux de marge rapporte la marge au coût d’achat HT ((Marge ÷ Coût HT) × 100), tandis que le taux de marque la rapporte au prix de vente HT ((Marge ÷ Vente HT) × 100). Le coefficient multiplicateur HT vaut Prix de vente HT ÷ Coût d’achat HT, et le coefficient TTC vaut Prix de vente TTC ÷ Coût d’achat HT.',
+    routeFaqs: [
+      {
+        question: 'Quelle est la différence entre taux de marge et taux de marque ?',
+        answer:
+          'Les deux utilisent la même marge commerciale HT au numérateur, mais pas le même dénominateur : le taux de marge divise la marge par le coût d’achat HT ((Marge ÷ Coût HT) × 100), tandis que le taux de marque divise la marge par le prix de vente HT ((Marge ÷ Prix de vente HT) × 100). Le taux de marque est donc toujours inférieur à 100 % et plus bas que le taux de marge.',
+      },
+      {
+        question: 'Comment calculer le coefficient multiplicateur HT et TTC ?',
+        answer:
+          'Le coefficient multiplicateur HT est égal à Prix de vente HT ÷ Coût d’achat HT (soit 1 + Taux de marge / 100). Le coefficient TTC inclut la TVA applicable : Coefficient TTC = Prix de vente TTC ÷ Coût d’achat HT = Coefficient HT × (1 + Taux de TVA). Par exemple, un coefficient HT de 1,75 avec une TVA à 20 % donne un coefficient TTC de 2,10.',
+      },
+      {
+        question: 'Pourquoi faut-il toujours calculer sa marge commerciale en HT et non en TTC ?',
+        answer:
+          'Pour une entreprise assujettie à la TVA, la TVA collectée sur les ventes est reversée à l’État et la TVA sur les achats est récupérée : la TVA est neutre sur la rentabilité. Calculer sa marge sur le TTC gonflerait artificiellement le prix de vente avec une taxe qui ne vous appartient pas.',
+      },
+      {
+        question: 'Comment calculer sa marge en micro-entreprise (franchise en base de TVA) en 2027 ?',
+        answer:
+          'En micro-entreprise sans TVA (sélectionnez 0 %), votre prix de vente HT égale votre prix facturé au client, mais vous ne récupérez pas la TVA sur vos achats (saisissez donc votre coût d’achat TTC comme coût de revient). Pensez ensuite à déduire les cotisations URSSAF calculées sur le chiffre d’affaires (12,3 % en achat-revente BIC, 21,2 % en services BIC, 25,6 % en BNC) et tenez compte de la suppression du régime simplifié de TVA (RSI) au 1er janvier 2027 si vous dépassez les seuils de franchise.',
+      },
+    ],
+    relatedTabs: ['eurl-sasu', 'tjm-freelance', 'brut-net', 'prime-activite'],
+  },
 };
 
 export function resolveTabFromPath(pathname: string): ActiveTab {
@@ -893,6 +933,7 @@ export function resolveTabFromPath(pathname: string): ActiveTab {
   if (normalized === '/calculateur-salaire-interim') return 'salaire-interim';
   if (normalized === '/calculateur-tjm-freelance') return 'tjm-freelance';
   if (normalized === '/calculateur-eurl-sasu') return 'eurl-sasu';
+  if (normalized === '/calculateur-marge-commerciale') return 'marge-commerciale';
   if (normalized === '/calculateur-temps-partiel-therapeutique') return 'temps-partiel-therapeutique';
   if (normalized === '/calculateur-prime-activite') return 'prime-activite';
   if (normalized === '/convertisseur-heures-centiemes') return 'centiemes';

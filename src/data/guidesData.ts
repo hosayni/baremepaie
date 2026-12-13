@@ -2449,6 +2449,150 @@ export const GUIDES_ARTICLES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: 'calcul-marge-commerciale-taux-de-marque-coefficient',
+    title: 'Calcul marge commerciale 2027 : taux de marque, coefficient multiplicateur et TVA',
+    metaTitle: 'Calcul Marge Commerciale 2027 : Taux de Marque & Coefficient | BarèmePaie',
+    metaDescription:
+      'Comment calculer une marge commerciale brute en 2027 ? Formules HT/TTC, différence taux de marge vs taux de marque, tableau des coefficients multiplicateurs, micro-entreprise sans TVA et réforme TVA 2027.',
+    excerpt:
+      'Maîtriser le calcul de la marge commerciale, du taux de marque et du coefficient multiplicateur est indispensable pour fixer des prix rentables en France sans confondre montant hors taxes (HT) et toutes taxes comprises (TTC), notamment avec les changements TVA 2027 et les cotisations URSSAF en micro-entreprise.',
+    category: 'Intérim & Freelance',
+    readingTimeMin: 7,
+    publishedAt: '2026-12-13',
+    updatedAt: '2026-12-13',
+    updatedLabel: 'Décembre 2026 · Barème 2027',
+    keyBenchmark: 'Marge HT = Vente HT − Achat HT · Taux de marge ≠ Taux de marque · Réforme TVA 01/01/2027',
+    primaryKeyword: 'calculer une marge commerciale',
+    primaryTool: {
+      tab: 'marge-commerciale',
+      label: 'Calculer ma marge & fixer mon prix 2027',
+      description:
+        'Calculez instantanément votre marge brute HT, taux de marge, taux de marque et coefficient multiplicateur HT/TTC (TVA 20 % à 0 % micro) ou fixez votre prix depuis un objectif.',
+    },
+    relatedToolTabs: ['marge-commerciale', 'eurl-sasu', 'tjm-freelance'],
+    takeaway:
+      'Pour calculer une marge commerciale fiable, raisonnez toujours hors taxes (HT) : Marge brute HT = Prix de vente HT − Coût d’achat HT. Le taux de marge rapporte cette marge au coût d’achat HT, tandis que le taux de marque la rapporte au prix de vente HT. En micro-entreprise sans TVA (0 %), déduisez impérativement vos cotisations URSSAF (12,3 % à 25,6 % du CA) pour connaître votre marge nette réelle.',
+    sections: [
+      {
+        id: 'marge-commerciale-brute-formule-ht',
+        number: '01.',
+        heading: 'Marge commerciale et marge brute : définition et formule HT',
+        paragraphs: [
+          'En gestion commerciale et en comptabilité française, la marge commerciale représente la richesse brute dégagée par la vente d’une marchandise ou d’une prestation après déduction de son coût d’achat direct. La formule fondamentale est : Marge commerciale HT = Prix de vente HT − Coût d’achat HT (également appelé coût de revient des marchandises vendues, incluant le prix d’achat net, les frais de transport sur achat et les éventuels droits de douane).',
+          'Il est impératif de toujours effectuer ce calcul de la marge hors taxes (HT) pour toute entreprise assujettie à la TVA. En effet, la TVA facturée à vos clients est simplement collectée pour le compte de l’État, tandis que la TVA payée à vos fournisseurs est récupérée dans votre déclaration. Intégrer la TVA dans le calcul fausserait artificiellement votre rentabilité en gonflant votre chiffre d’affaires apparent.',
+          'Attention également à ne pas confondre la marge brute calcul (ou marge commerciale) avec la marge nette. La marge commerciale brute ne couvre que le coût direct du produit vendu : elle doit encore financer vos charges fixes et de structure (loyer, salaires, cotisations sociales, logiciels, frais bancaires, assurance et impôts) pour dégager votre bénéfice net réel.',
+        ],
+        bullets: [
+          'Marge commerciale unitaire HT = Prix de vente unitaire HT − Coût d’achat unitaire HT.',
+          'Marge brute globale sur une période = Chiffre d’affaires HT − Coût d’achat HT des marchandises vendues (hors variations de stocks non vendus).',
+          'Marge nette = Marge commerciale brute − Ensemble des charges fixes, frais généraux, dotations aux amortissements et charges financières.',
+        ],
+      },
+      {
+        id: 'taux-de-marge-vs-taux-de-marque',
+        number: '02.',
+        heading: 'Taux de marge vs Taux de marque : ne plus les confondre',
+        paragraphs: [
+          'La confusion entre taux de marge et taux de marque est l’erreur de tarification la plus fréquente chez les créateurs d’entreprise, commerçants et freelances. Pourtant, la nuance est simple : les deux ratios utilisent exactement la même marge commerciale HT au numérateur, mais ils ne la divisent pas par le même montant.',
+          'Le taux de marge mesure la rentabilité par rapport au coût d’achat HT du produit : Taux de marge (%) = (Marge commerciale HT ÷ Coût d’achat HT) × 100. Il répond à la question « Quel pourcentage est-ce que j’ajoute à mon prix d’achat fournisseur ? » et peut dépasser 100 % (par exemple si vous achetez 20 € HT et revendez 50 € HT, votre taux de marge est de 150 %).',
+          'À l’inverse, le calcul taux de marque mesure la part de marge contenue dans le prix de vente HT facturé au client : Taux de marque (%) = (Marge commerciale HT ÷ Prix de vente HT) × 100. Comme le souligne la fiche de référence de Bpifrance Création, le taux de marque est toujours strictement inférieur à 100 % et reste mathématiquement inférieur au taux de marge. Il sert notamment à comparer vos performances aux moyennes sectorielles et à fixer votre remise commerciale maximale sans vendre à perte.',
+        ],
+        bullets: [
+          'Formule pour passer du taux de marque (M) au taux de marge (m) : m = M ÷ (1 − M) — ainsi, un taux de marque de 50 % équivaut à un taux de marge de 100 % (coefficient multiplicateur HT de 2,00).',
+          'Formule pour passer du taux de marge (m) au taux de marque (M) : M = m ÷ (1 + m) — ainsi, un taux de marge de 50 % correspond à un taux de marque de 33,33 %.',
+          'Pour fixer un prix de vente HT depuis un taux de marque cible (M < 100 %), divisez le coût d’achat HT par (1 − M / 100), et non en multipliant par (1 + M / 100).',
+        ],
+      },
+      {
+        id: 'coefficient-multiplicateur-ht-et-ttc',
+        number: '03.',
+        heading: 'Coefficient multiplicateur HT et TTC : fixer ses prix rapidement',
+        paragraphs: [
+          'Dans le commerce de détail, l’e-commerce et la restauration, les professionnels utilisent le coefficient multiplicateur pour passer directement du prix d’achat HT fournisseur au prix de vente final. Il existe deux variantes complémentaires : le coefficient multiplicateur HT (= Prix de vente HT ÷ Coût d’achat HT = 1 + Taux de marge / 100) et le coefficient multiplicateur TTC (= Prix de vente TTC ÷ Coût d’achat HT = Coefficient HT × (1 + Taux de TVA)).',
+          'Le tableau de correspondance ci-dessous permet de convertir immédiatement un coefficient HT en taux de marge, taux de marque et coefficient TTC au taux normal de TVA de 20 %. Par exemple, appliquer un coefficient HT de 2,00 revient à doubler le prix d’achat HT (taux de marge de 100 %, taux de marque de 50 %), ce qui donne un coefficient TTC de 2,40 une fois la TVA à 20 % ajoutée.',
+        ],
+        table: {
+          caption: 'Tableau de correspondance : Coefficient multiplicateur HT, Taux de marge, Taux de marque & Coefficient TTC (TVA 20 %)',
+          headers: ['Coefficient HT', 'Taux de marge (%)', 'Taux de marque (%)', 'Coefficient TTC (TVA 20 %)'],
+          rows: [
+            ['× 1,25', '25,00 %', '20,00 %', '× 1,50'],
+            ['× 1,40', '40,00 %', '28,57 %', '× 1,68'],
+            ['× 1,50', '50,00 %', '33,33 %', '× 1,80'],
+            ['× 1,75', '75,00 %', '42,86 %', '× 2,10'],
+            ['× 2,00', '100,00 %', '50,00 %', '× 2,40'],
+            ['× 2,50', '150,00 %', '60,00 %', '× 3,00'],
+            ['× 3,00', '200,00 %', '66,67 %', '× 3,60'],
+          ],
+        },
+      },
+      {
+        id: 'tva-2027-micro-entreprise-revente-perte',
+        number: '04.',
+        heading: 'Nouveautés TVA 2027, micro-entreprise et seuil de revente à perte (art. L442-5)',
+        paragraphs: [
+          'Sur le plan fiscal, l’année 2027 marque une évolution importante pour la gestion de trésorerie des TPE et PME : au 1er janvier 2027, le régime réel simplifié d’imposition de TVA (RSI, qui permettait une déclaration annuelle CA12 avec deux acomptes) est supprimé au profit d’un régime déclaratif unique. Les entreprises concernées basculent automatiquement vers des déclarations de TVA CA3 trimestrielles lorsque leur chiffre d’affaires annuel reste inférieur à 1 M€, ou mensuelles au-delà (source Service-Public Entreprendre). Même si la TVA reste neutre sur votre marge brute HT, ce rythme trimestriel ou mensuel impose de suivre précisément votre marge HT dès la facturation.',
+          'Pour calculer sa marge commerciale en micro-entreprise sans TVA (régime de la franchise en base, TVA à 0 %), deux règles pratiques s’appliquent : d’abord, comme vous ne récupérez pas la TVA payée à vos fournisseurs, votre coût de revient unitaire correspond au prix d’achat TTC. Ensuite, les cotisations sociales URSSAF étant prélevées directement sur le chiffre d’affaires brut (en 2026–2027 : 12,3 % pour l’achat-revente de marchandises BIC, 21,2 % pour les prestations commerciales/artisanales BIC et 25,6 % pour les prestations libérales BNC, hors CFP et versement libératoire), vous devez impérativement déduire ces cotisations de votre marge brute pour vérifier que votre opération reste bénéficiaire.',
+          'Enfin, quel que soit votre statut juridique, l’article L442-5 du Code de commerce interdit strictement en France la revente à perte, c’est-à-dire la vente d’un produit en l’état à un prix inférieur à son prix d’achat effectif HT (hors exceptions très encadrées comme les soldes réglementaires, les produits périssables menacés d’altération rapide ou la cessation d’activité).',
+        ],
+        example: {
+          title: 'Exemple chiffré complet : produit acheté 40,00 € HT, revendu 70,00 € HT (TVA 20 %)',
+          lines: [
+            'Coût d’achat unitaire HT : 40,00 € · Prix de vente HT : 70,00 € · TVA (20 %) : 14,00 € → Prix TTC : 84,00 €',
+            'Marge commerciale unitaire HT : 70,00 € − 40,00 € = 30,00 € HT',
+            'Taux de marge : (30,00 € ÷ 40,00 €) × 100 = 75,00 %',
+            'Taux de marque : (30,00 € ÷ 70,00 €) × 100 = 42,86 %',
+            'Coefficient multiplicateur HT : 70,00 ÷ 40,00 = × 1,750 · Coefficient TTC : 84,00 ÷ 40,00 = × 2,100',
+            'En micro-entreprise achat-revente (0 % TVA, achat 48 € TTC → vente 84 €) : marge brute 36,00 € − URSSAF (12,3 % × 84 € = 10,33 €) = 25,67 € net avant impôt',
+          ],
+          result: 'Marge commerciale HT : 30,00 € / unité · Taux de marge 75,00 % · Taux de marque 42,86 %',
+        },
+        legalNote:
+          'Sources officielles & références comptables et fiscales (2026–2027) : Bpifrance Création (taux de marque et de marge), article L442-5 du Code de commerce (revente à perte), Service-Public Entreprendre (réforme TVA au 1er janvier 2027) et Economie.gouv.fr (cotisations URSSAF micro-entreprise).',
+        legalSources: [
+          {
+            label: 'Bpifrance Création — Définition taux de marque & marge',
+            url: 'https://bpifrance-creation.fr/taux-marque',
+          },
+          {
+            label: 'Service-Public Entreprendre — TVA au 1er janvier 2027 (suppression RSI)',
+            url: 'https://entreprendre.service-public.gouv.fr/actualites/A19171',
+          },
+          {
+            label: 'Economie.gouv.fr — Montant des cotisations sociales micro-entreprise',
+            url: 'https://www.economie.gouv.fr/entreprises/gerer-sa-micro-entreprise/micro-entreprises-quel-est-le-montant-de-vos-cotisations-sociales',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Quelle est la différence entre marge brute et marge nette ?',
+        answer:
+          'La marge commerciale brute mesure uniquement la différence entre le prix de vente HT et le coût d’achat HT des marchandises vendues. La marge nette va plus loin en retranchant toutes les autres charges d’exploitation de l’entreprise (loyers, salaires, cotisations sociales, frais marketing, assurances, amortissements et impôts) pour obtenir le résultat net final.',
+      },
+      {
+        question: 'Un taux de marque de 50 % correspond à quel taux de marge ?',
+        answer:
+          'Un taux de marque de 50 % correspond exactement à un taux de marge de 100 % et à un coefficient multiplicateur HT de 2,00. En effet, si vous achetez un produit 50 € HT et le revendez 100 € HT, votre marge de 50 € représente 100 % du prix d’achat (taux de marge) mais 50 % du prix de vente (taux de marque).',
+      },
+      {
+        question: 'Comment calculer sa marge en micro-entreprise sans TVA ?',
+        answer:
+          'En franchise en base de TVA (0 %), retenez votre prix d’achat TTC comme coût de revient (puisque vous ne récupérez pas la TVA) et comparez-le à votre prix de vente facturé. Déduisez ensuite les cotisations URSSAF calculées sur la totalité du chiffre d’affaires encaissé (12,3 % en achat-revente BIC, 21,2 % en services BIC, 25,6 % en BNC) ainsi que le versement libératoire éventuel pour connaître votre marge nette avant impôt.',
+      },
+      {
+        question: 'Quel est l’impact de la réforme TVA 2027 sur le coefficient multiplicateur ?',
+        answer:
+          'La suppression du régime simplifié de TVA (RSI) au 1er janvier 2027 modifie la périodicité des déclarations (passage en CA3 trimestrielle sous 1 M€ de CA ou mensuelle au-delà), mais ne change pas les taux de TVA (20 %, 10 %, 5,5 %, 2,1 %). Vos coefficients multiplicateurs HT et TTC restent donc identiques, tout en exigeant un suivi plus régulier de la TVA collectée et déductible.',
+      },
+      {
+        question: 'Quand parle-t-on de revente à perte en France ?',
+        answer:
+          'Selon l’article L442-5 du Code de commerce, il y a revente à perte lorsqu’un commerçant revend un produit en l’état à un prix inférieur à son prix d’achat effectif HT (tel qu’il figure sur la facture d’achat, minoré des remises acquises et majoré des taxes sur le produit et frais de transport). Cette pratique est sanctionnée, sauf exceptions légales strictes (soldes, fin de saison, produits périssables ou cessation d’activité).',
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string | null): GuideArticle | undefined {

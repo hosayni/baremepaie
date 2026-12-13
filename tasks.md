@@ -384,7 +384,7 @@ Validé par **Semrush Pro SERP Analysis (29/11/2026)** :
 > **Écartés (ne pas perdre de temps)** : `calcul frais kilometrique` (Top 10 verrouillé DR 80–91 : `impots.gouv.fr`, `qonto.com`, `economie.gouv.fr`), `rupture conventionnelle btp` (<100 vol), `solde de tout compte décès` (<100 vol).
 
 ### Vague 5B — Silo Indépendants & Facturation (Backlog)
-- [ ] **`/calculateur-marge-commerciale`** + guide pratique associé
+- [x] **`/calculateur-marge-commerciale`** + guide pratique associé
 - [ ] **`/calculateur-tva`** + guide pratique associé
 - [ ] **`/generateur-facture-freelance`** + guide pratique associé
 
