@@ -350,6 +350,7 @@ export function PreavisCalculator({
                   Date de notification (1ère présentation LRAR ou remise)
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="pv-date"
                   type="date"
                   value={notificationDateStr}
@@ -375,6 +376,7 @@ export function PreavisCalculator({
                 </label>
                 <div className="flex items-center gap-2">
                   <input
+                    data-clarity-mask="true"
                     id="pv-duration"
                     type="text"
                     inputMode="numeric"
@@ -442,6 +444,7 @@ export function PreavisCalculator({
                   Congés payés validés AVANT notification (jours)
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="pv-cp-before"
                   type="text"
                   inputMode="numeric"
@@ -480,6 +483,7 @@ export function PreavisCalculator({
                   Congés demandés APRÈS notification (jours)
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="pv-cp-after"
                   type="text"
                   inputMode="numeric"
@@ -516,6 +520,7 @@ export function PreavisCalculator({
 
             <label className="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer">
               <input
+                data-clarity-mask="true"
                 type="checkbox"
                 checked={alsaceMoselle}
                 onChange={(e) => setAlsaceMoselle(e.target.checked)}

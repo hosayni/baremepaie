@@ -327,6 +327,7 @@ export function JoursOuvresCalculator() {
                       Date de début (incluse)
                     </label>
                     <input
+                      data-clarity-mask="true"
                       id="jo-start"
                       type="date"
                       value={rangeStartStr}
@@ -344,6 +345,7 @@ export function JoursOuvresCalculator() {
                       Date de fin (incluse)
                     </label>
                     <input
+                      data-clarity-mask="true"
                       id="jo-end"
                       type="date"
                       value={rangeEndStr}
@@ -376,6 +378,7 @@ export function JoursOuvresCalculator() {
               <div className="space-y-2.5">
                 <label className="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer">
                   <input
+                    data-clarity-mask="true"
                     type="checkbox"
                     checked={includeHolidays}
                     onChange={(e) => setIncludeHolidays(e.target.checked)}
@@ -390,6 +393,7 @@ export function JoursOuvresCalculator() {
                   }`}
                 >
                   <input
+                    data-clarity-mask="true"
                     type="checkbox"
                     checked={includeAlsaceMoselle}
                     disabled={!includeHolidays}
@@ -424,6 +428,7 @@ export function JoursOuvresCalculator() {
                     </button>
                   ))}
                   <input
+                    data-clarity-mask="true"
                     id="jo-daily-hours"
                     type="text"
                     inputMode="decimal"

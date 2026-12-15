@@ -173,6 +173,7 @@ export function CentiemesConverter() {
                     }`}
                   >
                     <input
+                      data-clarity-mask="true"
                       type="text"
                       inputMode="numeric"
                       value={hoursInput}
@@ -193,6 +194,7 @@ export function CentiemesConverter() {
                     }`}
                   >
                     <input
+                      data-clarity-mask="true"
                       type="text"
                       inputMode="numeric"
                       value={minutesInput}
@@ -258,6 +260,7 @@ export function CentiemesConverter() {
                 }`}
               >
                 <input
+                  data-clarity-mask="true"
                   id="centiemes-input"
                   type="text"
                   inputMode="decimal"

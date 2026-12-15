@@ -363,6 +363,7 @@ export function InterimSalaryCalculator() {
                   }`}
                 >
                   <input
+                    data-clarity-mask="true"
                     id="int-rate"
                     type="text"
                     inputMode="decimal"
@@ -396,6 +397,7 @@ export function InterimSalaryCalculator() {
                   Heures normales travaillées (base 100)
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="int-normal"
                   type="text"
                   inputMode="decimal"
@@ -431,6 +433,7 @@ export function InterimSalaryCalculator() {
                   Heures supplémentaires +25%
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="int-h25"
                   type="text"
                   inputMode="decimal"
@@ -466,6 +469,7 @@ export function InterimSalaryCalculator() {
                   Heures supplémentaires +50%
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="int-h50"
                   type="text"
                   inputMode="decimal"
@@ -501,6 +505,7 @@ export function InterimSalaryCalculator() {
                   Primes soumises à IFM/ICP (€ brut)
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="int-primes"
                   type="text"
                   inputMode="decimal"
@@ -536,6 +541,7 @@ export function InterimSalaryCalculator() {
                   Primes exonérées nettes (panier, trajet, repas — € net)
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="int-primes-exonerees"
                   type="text"
                   inputMode="decimal"
@@ -578,6 +584,7 @@ export function InterimSalaryCalculator() {
                     Charges (%)
                   </label>
                   <input
+                    data-clarity-mask="true"
                     id="int-charges"
                     type="text"
                     inputMode="decimal"
@@ -606,6 +613,7 @@ export function InterimSalaryCalculator() {
                     Impôt PAS (%)
                   </label>
                   <input
+                    data-clarity-mask="true"
                     id="int-pas"
                     type="text"
                     inputMode="decimal"
@@ -641,6 +649,7 @@ export function InterimSalaryCalculator() {
 
             <label className="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer pt-1">
               <input
+                data-clarity-mask="true"
                 type="checkbox"
                 checked={includeIfm}
                 onChange={(e) => {
@@ -657,6 +666,7 @@ export function InterimSalaryCalculator() {
               }`}
             >
               <input
+                data-clarity-mask="true"
                 type="checkbox"
                 checked={placeIfmOnCet}
                 disabled={!includeIfm}

@@ -329,6 +329,7 @@ export function AssmatCongesCalculator() {
                   Semaines travaillées (1er juin – 31 mai)
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="assmat-worked-weeks"
                   type="text"
                   inputMode="decimal"
@@ -370,6 +371,7 @@ export function AssmatCongesCalculator() {
                   Mois travaillés (1er juin – 31 mai)
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="assmat-worked-months"
                   type="text"
                   inputMode="decimal"
@@ -412,6 +414,7 @@ export function AssmatCongesCalculator() {
                 Enfants &lt; 15 ans de l’assmat
               </label>
               <input
+                data-clarity-mask="true"
                 id="assmat-children"
                 type="text"
                 inputMode="numeric"
@@ -487,6 +490,7 @@ export function AssmatCongesCalculator() {
                   Heures d’accueil / semaine
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="assmat-weekly-hours"
                   type="text"
                   inputMode="decimal"
@@ -521,6 +525,7 @@ export function AssmatCongesCalculator() {
                   Taux horaire ({amountMode === 'brut' ? '€ brut/h' : '€ net/h'})
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="assmat-hourly-rate"
                   type="text"
                   inputMode="decimal"
@@ -566,6 +571,7 @@ export function AssmatCongesCalculator() {
                 </button>
               </div>
               <input
+                data-clarity-mask="true"
                 id="assmat-total-ref"
                 type="text"
                 inputMode="decimal"
@@ -633,6 +639,7 @@ export function AssmatCongesCalculator() {
               Régime local Alsace-Moselle (coefficient net 76,82 % au lieu de 78,12 %)
             </span>
             <input
+              data-clarity-mask="true"
               type="checkbox"
               checked={alsaceMoselle}
               onChange={(e) => setAlsaceMoselle(e.target.checked)}

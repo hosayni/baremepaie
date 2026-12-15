@@ -468,6 +468,7 @@ export function PrimeActiviteCalculator() {
           {situation === 'seul' && (
             <label className="flex items-start gap-2.5 p-3 rounded-lg border border-slate-200 bg-slate-50/60 cursor-pointer">
               <input
+                data-clarity-mask="true"
                 type="checkbox"
                 checked={isSingleParent}
                 onChange={(e) => setIsSingleParent(e.target.checked)}
@@ -523,6 +524,7 @@ export function PrimeActiviteCalculator() {
                   Nombre exact d’enfants à charge (5 à 10) :
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="pa-children-exact"
                   type="number"
                   min={5}
@@ -547,6 +549,7 @@ export function PrimeActiviteCalculator() {
                 Revenu mensuel net social — Actif 1 (€)
               </label>
               <input
+                data-clarity-mask="true"
                 id="pa-income1"
                 type="text"
                 inputMode="decimal"
@@ -576,6 +579,7 @@ export function PrimeActiviteCalculator() {
                   Revenu mensuel net social — Conjoint(e) (€)
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="pa-income2"
                   type="text"
                   inputMode="decimal"
@@ -607,6 +611,7 @@ export function PrimeActiviteCalculator() {
               Autres ressources mensuelles du foyer (€)
             </label>
             <input
+              data-clarity-mask="true"
               id="pa-other"
               type="text"
               inputMode="decimal"
@@ -680,6 +685,7 @@ export function PrimeActiviteCalculator() {
           <div className="space-y-2">
             <label className="flex items-start gap-2.5 p-3 rounded-lg border border-slate-200 bg-slate-50/60 cursor-pointer">
               <input
+                data-clarity-mask="true"
                 type="checkbox"
                 checked={isStudentApprentice}
                 onChange={(e) => setIsStudentApprentice(e.target.checked)}

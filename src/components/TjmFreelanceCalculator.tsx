@@ -399,6 +399,7 @@ export function TjmFreelanceCalculator() {
                     }`}
                   >
                     <input
+                      data-clarity-mask="true"
                       id="tjm-rate"
                       type="text"
                       inputMode="decimal"
@@ -439,6 +440,7 @@ export function TjmFreelanceCalculator() {
                     }`}
                   >
                     <input
+                      data-clarity-mask="true"
                       id="tjm-target"
                       type="text"
                       inputMode="decimal"
@@ -480,6 +482,7 @@ export function TjmFreelanceCalculator() {
                   }`}
                 >
                   <input
+                    data-clarity-mask="true"
                     id="tjm-expenses"
                     type="text"
                     inputMode="decimal"
@@ -513,6 +516,7 @@ export function TjmFreelanceCalculator() {
                   Jours facturés / mois (1–25)
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="tjm-days"
                   type="text"
                   inputMode="decimal"
@@ -548,6 +552,7 @@ export function TjmFreelanceCalculator() {
                   Mois facturés / an (hors congés, 1–12)
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="tjm-months"
                   type="text"
                   inputMode="decimal"
@@ -611,6 +616,7 @@ export function TjmFreelanceCalculator() {
 
               <label className="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer">
                 <input
+                  data-clarity-mask="true"
                   type="checkbox"
                   checked={versementLiberatoire}
                   onChange={(e) => setVersementLiberatoire(e.target.checked)}

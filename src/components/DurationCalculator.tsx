@@ -267,6 +267,7 @@ export function DurationCalculator() {
                 Début
               </label>
               <input
+                data-clarity-mask="true"
                 id="span-start"
                 type="text"
                 inputMode="numeric"
@@ -287,6 +288,7 @@ export function DurationCalculator() {
                 Fin
               </label>
               <input
+                data-clarity-mask="true"
                 id="span-end"
                 type="text"
                 inputMode="numeric"
@@ -307,6 +309,7 @@ export function DurationCalculator() {
                 Pause (min)
               </label>
               <input
+                data-clarity-mask="true"
                 id="span-break"
                 type="text"
                 inputMode="numeric"
@@ -409,6 +412,7 @@ export function DurationCalculator() {
                 }`}
               >
                 <input
+                  data-clarity-mask="true"
                   type="text"
                   inputMode="numeric"
                   value={row.hoursRaw}
@@ -428,6 +432,7 @@ export function DurationCalculator() {
                 }`}
               >
                 <input
+                  data-clarity-mask="true"
                   type="text"
                   inputMode="numeric"
                   value={row.minutesRaw}
@@ -440,6 +445,7 @@ export function DurationCalculator() {
               </div>
 
               <input
+                data-clarity-mask="true"
                 type="text"
                 value={row.label}
                 onChange={(e) => handleRowLabelChange(row.id, e.target.value)}

@@ -336,6 +336,7 @@ export function ChomageAreCalculator() {
                   }`}
                 >
                   <input
+                    data-clarity-mask="true"
                     id="are-gross"
                     type="text"
                     inputMode="decimal"
@@ -369,6 +370,7 @@ export function ChomageAreCalculator() {
                   Mois travaillés sur la période de référence (6–36)
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="are-months"
                   type="text"
                   inputMode="numeric"
@@ -441,6 +443,7 @@ export function ChomageAreCalculator() {
                   }`}
                 >
                   <input
+                    data-clarity-mask="true"
                     id="are-iccp"
                     type="text"
                     inputMode="decimal"
@@ -481,6 +484,7 @@ export function ChomageAreCalculator() {
                   }`}
                 >
                   <input
+                    data-clarity-mask="true"
                     id="are-supra"
                     type="text"
                     inputMode="decimal"
@@ -514,6 +518,7 @@ export function ChomageAreCalculator() {
                   Date de fin du contrat de travail
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="are-end-date"
                   type="date"
                   value={contractEndDateStr}
@@ -538,6 +543,7 @@ export function ChomageAreCalculator() {
                   Prélèvement à la source (PAS %)
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="are-pas"
                   type="text"
                   inputMode="decimal"
@@ -571,6 +577,7 @@ export function ChomageAreCalculator() {
 
             <label className="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer">
               <input
+                data-clarity-mask="true"
                 type="checkbox"
                 checked={isEcoLicenciement}
                 onChange={(e) => setIsEcoLicenciement(e.target.checked)}

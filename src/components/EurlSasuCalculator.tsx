@@ -330,6 +330,7 @@ export function EurlSasuCalculator() {
                 }`}
               >
                 <input
+                  data-clarity-mask="true"
                   id="eurl-ca"
                   type="text"
                   inputMode="decimal"
@@ -388,6 +389,7 @@ export function EurlSasuCalculator() {
                   }`}
                 >
                   <input
+                    data-clarity-mask="true"
                     id="eurl-expenses"
                     type="text"
                     inputMode="decimal"
@@ -428,6 +430,7 @@ export function EurlSasuCalculator() {
                   }`}
                 >
                   <input
+                    data-clarity-mask="true"
                     id="eurl-capital"
                     type="text"
                     inputMode="decimal"
@@ -496,6 +499,7 @@ export function EurlSasuCalculator() {
                 </span>
               </div>
               <input
+                data-clarity-mask="true"
                 id="eurl-rem-share"
                 type="range"
                 min={0}

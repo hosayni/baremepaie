@@ -518,6 +518,7 @@ export function RuptureSoldeCalculator({
                   }`}
                 >
                   <input
+                    data-clarity-mask="true"
                     id="rs-avg12"
                     type="text"
                     inputMode="decimal"
@@ -558,6 +559,7 @@ export function RuptureSoldeCalculator({
                   }`}
                 >
                   <input
+                    data-clarity-mask="true"
                     id="rs-avg3"
                     type="text"
                     inputMode="decimal"
@@ -597,6 +599,7 @@ export function RuptureSoldeCalculator({
                     Ancienneté — Années (0–50)
                   </label>
                   <input
+                    data-clarity-mask="true"
                     id="rs-years"
                     type="text"
                     inputMode="numeric"
@@ -632,6 +635,7 @@ export function RuptureSoldeCalculator({
                     Mois supplémentaires (0–11)
                   </label>
                   <input
+                    data-clarity-mask="true"
                     id="rs-months"
                     type="text"
                     inputMode="numeric"
@@ -678,6 +682,7 @@ export function RuptureSoldeCalculator({
                     }`}
                   >
                     <input
+                      data-clarity-mask="true"
                       id="rs-cdd-gross"
                       type="text"
                       inputMode="decimal"
@@ -782,6 +787,7 @@ export function RuptureSoldeCalculator({
                 Jours ouvrés travaillés sur le dernier mois (0–23)
               </label>
               <input
+                data-clarity-mask="true"
                 id="rs-worked-days"
                 type="text"
                 inputMode="decimal"
@@ -817,6 +823,7 @@ export function RuptureSoldeCalculator({
                 Congés payés acquis non pris (jours ouvrés, 0–60)
               </label>
               <input
+                data-clarity-mask="true"
                 id="rs-cp-days"
                 type="text"
                 inputMode="decimal"

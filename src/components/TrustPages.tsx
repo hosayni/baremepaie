@@ -470,6 +470,15 @@ export function TrustPages({ activePage, onNavigateTab }: TrustPagesProps) {
                 donnée nominative ni empreinte individuelle, conformément à l&apos;exemption CNIL.
               </p>
               <p>
+                Le site utilise également <strong>Microsoft Clarity</strong> à des fins d&apos;analyse
+                ergonomique anonyme (cartes de chaleur et parcours d&apos;interaction agrégés) pour
+                améliorer l&apos;expérience utilisateur des simulateurs. Tous les champs de saisie
+                financière sont masqués (<span className="font-mono text-xs text-slate-800">data-clarity-mask=&quot;true&quot;</span>) :
+                l&apos;ensemble des calculs de paie, cotisations et impôts reste exécuté 100 %
+                localement dans votre navigateur et aucune donnée financière saisie n&apos;est
+                transmise à un serveur backend.
+              </p>
+              <p>
                 L&apos;architecture technique du site est prête pour l&apos;intégration d&apos;une{' '}
                 <strong>
                   bannière de gestion du consentement (CMP) conforme au standard IAB TCF 2.2

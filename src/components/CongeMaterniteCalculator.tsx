@@ -415,6 +415,7 @@ export function CongeMaterniteCalculator() {
                   Date prévue d&apos;accouchement (DPA)
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="maternite-dpa"
                   type="date"
                   value={dpaDateStr}
@@ -496,6 +497,7 @@ export function CongeMaterniteCalculator() {
             <div className="space-y-2">
               <label className="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
                 <input
+                  data-clarity-mask="true"
                   type="checkbox"
                   checked={includePathoPrenatal}
                   onChange={(e) => setIncludePathoPrenatal(e.target.checked)}
@@ -599,6 +601,7 @@ export function CongeMaterniteCalculator() {
                       }`}
                     >
                       <input
+                        data-clarity-mask="true"
                         id={field.id}
                         type="text"
                         inputMode="decimal"

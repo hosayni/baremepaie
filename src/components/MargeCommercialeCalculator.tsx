@@ -425,6 +425,7 @@ export function MargeCommercialeCalculator() {
               Coût d’achat ou coût de revient unitaire HT (€)
             </label>
             <input
+              data-clarity-mask="true"
               id="marge-cost-ht"
               type="text"
               inputMode="decimal"
@@ -477,6 +478,7 @@ export function MargeCommercialeCalculator() {
                   </div>
                 </div>
                 <input
+                  data-clarity-mask="true"
                   id="marge-sale-price"
                   type="text"
                   inputMode="decimal"
@@ -543,6 +545,7 @@ export function MargeCommercialeCalculator() {
                       : 'Coefficient multiplicateur HT cible'}
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="marge-target-val"
                   type="text"
                   inputMode="decimal"
@@ -589,6 +592,7 @@ export function MargeCommercialeCalculator() {
               Quantité mensuelle estimée (optionnel)
             </label>
             <input
+              data-clarity-mask="true"
               id="marge-quantity"
               type="text"
               inputMode="numeric"

@@ -371,6 +371,7 @@ export function WorkWeekCalculator({
                       <td className="py-2.5 pl-5 pr-3 whitespace-nowrap">
                         <label className="inline-flex items-center gap-2.5 cursor-pointer select-none">
                           <input
+                            data-clarity-mask="true"
                             type="checkbox"
                             checked={day.enabled}
                             onChange={(e) => onUpdateDay(day.id, { enabled: e.target.checked })}
@@ -385,6 +386,7 @@ export function WorkWeekCalculator({
 
                       <td className="py-2.5 px-2.5">
                         <input
+                          data-clarity-mask="true"
                           type="text"
                           inputMode="numeric"
                           placeholder="08:30"
@@ -404,6 +406,7 @@ export function WorkWeekCalculator({
                       <td className="py-2.5 px-2.5">
                         <div className="flex items-center gap-1.5">
                           <input
+                            data-clarity-mask="true"
                             type="text"
                             inputMode="numeric"
                             placeholder="17:00"
@@ -428,6 +431,7 @@ export function WorkWeekCalculator({
 
                       <td className="py-2.5 px-2.5">
                         <input
+                          data-clarity-mask="true"
                           type="text"
                           inputMode="numeric"
                           value={breakDrafts[day.id] ?? String(day.breakMinutes)}
@@ -596,6 +600,7 @@ export function WorkWeekCalculator({
                   }`}
                 >
                   <input
+                    data-clarity-mask="true"
                     type="text"
                     inputMode="decimal"
                     value={baseHoursDraft}
@@ -645,6 +650,7 @@ export function WorkWeekCalculator({
                   </button>
                 </div>
                 <input
+                  data-clarity-mask="true"
                   id="hourly-rate"
                   type="text"
                   inputMode="decimal"
@@ -674,6 +680,7 @@ export function WorkWeekCalculator({
                   Période (export)
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="period-label"
                   type="text"
                   value={settings.periodLabel}
@@ -716,6 +723,7 @@ export function WorkWeekCalculator({
                 Salarié / Projet (optionnel, pour PDF &amp; Excel)
               </label>
               <input
+                data-clarity-mask="true"
                 id="employee-name"
                 type="text"
                 value={settings.employeeName}
@@ -747,6 +755,7 @@ export function WorkWeekCalculator({
               <h3 className="text-sm font-semibold text-slate-900">Ventilation paie (France)</h3>
               <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
                 <input
+                  data-clarity-mask="true"
                   type="checkbox"
                   checked={settings.showPayEstimate}
                   onChange={(e) => onUpdateSettings({ showPayEstimate: e.target.checked })}

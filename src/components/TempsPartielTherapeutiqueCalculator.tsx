@@ -292,6 +292,7 @@ export function TempsPartielTherapeutiqueCalculator() {
                 }`}
               >
                 <input
+                  data-clarity-mask="true"
                   id="tpt-gross"
                   type="text"
                   inputMode="decimal"
@@ -398,6 +399,7 @@ export function TempsPartielTherapeutiqueCalculator() {
                 </span>
               </div>
               <input
+                data-clarity-mask="true"
                 id="tpt-pct"
                 type="range"
                 min={20}

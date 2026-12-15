@@ -400,6 +400,7 @@ export function BrutNetCalculator() {
                         }`}
                       >
                         <input
+                          data-clarity-mask="true"
                           id={item.field}
                           type="text"
                           inputMode="decimal"
@@ -449,6 +450,7 @@ export function BrutNetCalculator() {
                         }`}
                       >
                         <input
+                          data-clarity-mask="true"
                           id={item.field}
                           type="text"
                           inputMode="decimal"
@@ -567,6 +569,7 @@ export function BrutNetCalculator() {
                   Taux de cotisations salariales (%)
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="bn-custom-charges"
                   type="text"
                   inputMode="decimal"
@@ -605,6 +608,7 @@ export function BrutNetCalculator() {
                 </label>
                 <div className="flex items-center gap-1.5">
                   <input
+                    data-clarity-mask="true"
                     id="bn-worktime"
                     type="text"
                     inputMode="decimal"
@@ -696,6 +700,7 @@ export function BrutNetCalculator() {
                 </button>
               ))}
               <input
+                data-clarity-mask="true"
                 id="bn-pas"
                 type="text"
                 inputMode="decimal"
@@ -768,6 +773,7 @@ export function BrutNetCalculator() {
                     </button>
                   ))}
                   <input
+                    data-clarity-mask="true"
                     id="bn-mutuelle"
                     type="text"
                     inputMode="decimal"

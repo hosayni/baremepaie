@@ -345,6 +345,7 @@ export function PrimeAncienneteCalculator() {
                     Valeur du point territorial (€)
                   </label>
                   <input
+                    data-clarity-mask="true"
                     id="metal-point"
                     type="text"
                     inputMode="decimal"
@@ -386,6 +387,7 @@ export function PrimeAncienneteCalculator() {
                     Ancienneté dans l’entreprise (ans)
                   </label>
                   <input
+                    data-clarity-mask="true"
                     id="metal-years"
                     type="text"
                     inputMode="numeric"
@@ -428,6 +430,7 @@ export function PrimeAncienneteCalculator() {
                       Heures contrat / mois
                     </label>
                     <input
+                      data-clarity-mask="true"
                       id="metal-hours"
                       type="text"
                       inputMode="decimal"
@@ -461,6 +464,7 @@ export function PrimeAncienneteCalculator() {
                       Heures sup +25 %
                     </label>
                     <input
+                      data-clarity-mask="true"
                       id="metal-hs25"
                       type="text"
                       inputMode="decimal"
@@ -486,6 +490,7 @@ export function PrimeAncienneteCalculator() {
                       Heures sup +50 %
                     </label>
                     <input
+                      data-clarity-mask="true"
                       id="metal-hs50"
                       type="text"
                       inputMode="decimal"
@@ -545,6 +550,7 @@ export function PrimeAncienneteCalculator() {
                     Salaire brut de référence (€/mois)
                   </label>
                   <input
+                    data-clarity-mask="true"
                     id="conv-salary"
                     type="text"
                     inputMode="decimal"
@@ -571,6 +577,7 @@ export function PrimeAncienneteCalculator() {
                       Taux d’ancienneté (%)
                     </label>
                     <input
+                      data-clarity-mask="true"
                       id="conv-rate"
                       type="text"
                       inputMode="decimal"
@@ -596,6 +603,7 @@ export function PrimeAncienneteCalculator() {
                       Ancienneté (années complètes)
                     </label>
                     <input
+                      data-clarity-mask="true"
                       id="conv-years"
                       type="text"
                       inputMode="numeric"
@@ -623,6 +631,7 @@ export function PrimeAncienneteCalculator() {
                   Statut Cadre (estimation nette ~75 % au lieu de ~78 %)
                 </span>
                 <input
+                  data-clarity-mask="true"
                   type="checkbox"
                   checked={isCadre}
                   onChange={(e) => setIsCadre(e.target.checked)}

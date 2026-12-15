@@ -295,6 +295,7 @@ export function CongesRttCalculator({
                   Mois travaillés (période réf. 0–12)
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="cp-months"
                   type="text"
                   inputMode="decimal"
@@ -330,6 +331,7 @@ export function CongesRttCalculator({
                   Jours de congés pris / soldés ({unitDisplay})
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="cp-taken"
                   type="text"
                   inputMode="decimal"
@@ -373,6 +375,7 @@ export function CongesRttCalculator({
                   }`}
                 >
                   <input
+                    data-clarity-mask="true"
                     id="cp-ref-gross"
                     type="text"
                     inputMode="decimal"
@@ -413,6 +416,7 @@ export function CongesRttCalculator({
                   }`}
                 >
                   <input
+                    data-clarity-mask="true"
                     id="cp-monthly"
                     type="text"
                     inputMode="decimal"
@@ -566,6 +570,7 @@ export function CongesRttCalculator({
                   Jours du forfait annuel (plafond légal : 218 j)
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="rtt-forfait"
                   type="text"
                   inputMode="numeric"
@@ -601,6 +606,7 @@ export function CongesRttCalculator({
                   Durée hebdomadaire travaillée (ex: 37h, 39h)
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="rtt-weekly"
                   type="text"
                   inputMode="decimal"
@@ -634,6 +640,7 @@ export function CongesRttCalculator({
 
             <label className="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer">
               <input
+                data-clarity-mask="true"
                 type="checkbox"
                 checked={alsaceMoselle}
                 onChange={(e) => setAlsaceMoselle(e.target.checked)}
